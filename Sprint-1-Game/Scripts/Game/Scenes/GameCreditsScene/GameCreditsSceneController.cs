@@ -13,6 +13,7 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
 
     public void Init()
     {
+        Gum.GumService.Default.Root.Children.Clear();
         audioManager.PlaySong(SoundNames.Song);
         ExitGameButton = new ExitGameButton(sceneManager, textureAtlas);
         ExitGameButton.Init(ExitGameButtonX, ExitGameButtonY, mouseInput, true);
