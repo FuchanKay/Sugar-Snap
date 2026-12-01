@@ -173,4 +173,9 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Gum.GumService.Default.Root.Children.Clear();
         LevelEditorPalette.CreateLevelEditorPanel();
     }
+
+    private void Save()
+    {
+        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+    }
 }
