@@ -64,8 +64,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
     protected void LaserBlastAttack(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate startCoord, EffectIds laserColorId, IAudioManager audioManager)
     {
         var direction = gridPointer.GetObject(startCoord).Direction;
-        var laserPath = Pathfinder.GetLineOfSight(gridPointer, startCoord, direction);
-        var endCoord = laserPath.Peek();
+        var endCoord = Pathfinder.GetNextObjectCoord(gridPointer, startCoord, direction);
 
         var lizard = gridPointer.GetObject(startCoord);
 
@@ -81,37 +80,13 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
         var dirCoord = startCoord + Coordinate.ToCoordinate(direction);
         var startDirCoord = dirCoord;
         var dirGrid = gridPointer.GetGrid(dirCoord);
+        
         while (dirCoord != endCoord)
         {
             spriteGrid.AddIterableEffectSprite(laserColorId, startDirCoord, dirCoord, rotation);
 
-            if (dirGrid.Object.Id == ObjectIds.Player)
-            {
-                subEventStack.Push(new PlayerDeathSubEvent());
-            }
-            else if (dirGrid.Object is IEnemy)
-            {
-                subEventStack.Push(new EnemyDamageSubEvent(dirCoord));
-            }
-            else if (dirGrid.Object.IsDestructible)
-            {
-                gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
-                spriteGrid.RemoveObjectSprite(dirCoord);
-            }
-
             dirCoord += Coordinate.ToCoordinate(direction);
             dirGrid = gridPointer.GetGrid(dirCoord);
-        }
-
-        if (dirGrid.Object.IsDestructible)
-        {
-            gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
-            spriteGrid.RemoveObjectSprite(dirCoord);
-        }
-
-        if (dirGrid.Object.Id == ObjectIds.Player)
-        {
-            subEventStack.Push(new PlayerDeathSubEvent());
         }
 
         var laserImpactEffect = EffectIds.RedLaserImpact;
@@ -120,15 +95,29 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
         spriteGrid.StartIterableEffect(startDirCoord);
         audioManager.PlaySound(SoundNames.LaserBeam);
 
+        if (dirGrid.Object.Id == ObjectIds.Player)
+        {
+            subEventStack.Push(new PlayerDeathSubEvent());
+        }
+        else if (dirGrid.Object is IEnemy)
+        {
+            subEventStack.Push(new EnemyDamageSubEvent(dirCoord));
+        }
+        else if (dirGrid.Object.IsDestructible)
+        {
+            gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
+            spriteGrid.RemoveObjectSprite(dirCoord);
+        }
+
         subEventStack.Push(new RemoveLasersSubEvent());
     }
 
     private static bool ShouldLaserBlast(SpriteGrid spriteGrid, GridPointer gridPointer, List<LevelStateHistory> levelStateHistory, Coordinate lizardCoord)
     {
         var lizardDirection = gridPointer.GetObject(lizardCoord).Direction;
+        var nextObjCoord = Pathfinder.GetNextObjectCoord(gridPointer, lizardCoord, lizardDirection);
+        var currentObjAhead = gridPointer.GetObject(nextObjCoord);
 
-        Stack<Coordinate> lineOfSight = Pathfinder.GetLineOfSight(gridPointer, lizardCoord, lizardDirection);
-        var currentObjAhead = gridPointer.GetObject(lineOfSight.Peek());
         var seesPlayer = currentObjAhead.Id == ObjectIds.Player;
         var seesDestructible = currentObjAhead.IsDestructible;
         var seesEnemy = currentObjAhead is IEnemy && currentObjAhead.Id != ObjectIds.RedLizard;

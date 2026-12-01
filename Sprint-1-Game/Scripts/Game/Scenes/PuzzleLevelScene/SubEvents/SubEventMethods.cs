@@ -93,6 +93,13 @@ public class SubEventMethods()
         spriteGrid.StartObjectAnimation(coord);
     }
 
+    public static void AddIterableTileSprite(GridPointer gridPointer, SpriteGrid spriteGrid, Coordinate keyCoord, Coordinate currCoord, Directions direction, float rotation, ITile tile)
+    {
+        tile.Direction = direction;
+        gridPointer.SetTile(currCoord, tile);
+        spriteGrid.AddIterableTileSprite(tile, keyCoord, currCoord, rotation);
+    }
+
     public static void AddToJustMovedObjects(GridPointer gridPointer, Directions direction, Coordinate coord, IObject obj)
     {
         if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new Dictionary<Coordinate, IObject>();
