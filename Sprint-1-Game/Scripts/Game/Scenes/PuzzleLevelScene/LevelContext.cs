@@ -15,6 +15,7 @@ public class LevelContext
     public bool PlayerIsDead { get; set; }
     public bool LevelIsCompleted { get; set; }
     public bool LevelEditorMode { get; set; }
+    public bool FogOfWar { get; set; }
     public LevelContext Clone()
     {
         return new LevelContext
@@ -29,7 +30,8 @@ public class LevelContext
             GridScale = GridScale,
             PlayerIsDead = PlayerIsDead,
             LevelIsCompleted = LevelIsCompleted,
-            LevelEditorMode = LevelEditorMode
+            LevelEditorMode = LevelEditorMode,
+            FogOfWar = FogOfWar
         };
     }
 }

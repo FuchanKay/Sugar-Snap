@@ -4,7 +4,7 @@ using Scripts.GameComponents;
 
 namespace Scripts.Game;
 
-public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, LevelFileParser levelFileParser, IAudioManager audioManager, GameLayoutManager gameLayoutManager)
+public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, LevelFileParser levelFileParser, IAudioManager audioManager, ShaderManager shaderManager, GameLayoutManager gameLayoutManager)
 {
     public readonly List<ILevelEvent> EventQueue = [];
     public LevelContext Context;
@@ -13,7 +13,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     public IAudioManager AudioManager = audioManager;
     public List<LevelState> UndoHistory = [];
     private readonly int UndoHistoryMaxLength = 200;
-    public readonly SpriteGrid SpriteGrid = new(objectSpriteFactory, tileSpriteFactory, effectSpriteFactory);
+    public readonly SpriteGrid SpriteGrid = new(objectSpriteFactory, tileSpriteFactory, effectSpriteFactory, shaderManager);
     private readonly int MaxEventsQueued = 2;
     public ILevelEvent CurrentEvent = new MovePlayerEvent(Directions.East, false);
     private string[] LevelFile;
@@ -34,17 +34,20 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             PuzzleOffsetY = 50,
             PlayerIsDead = false,
             LevelIsCompleted = false,
-            LevelEditorMode = false
+            LevelEditorMode = false,
         };
+
         var levelFileName = FileNames.LevelFileNames[levelIndex];
         LevelFile = LevelFileParser.ParseLevelFile(levelFileName);
         Context.LevelName = levelFileParser.GetLevelName(LevelFile);
         Context.LevelWidth = levelFileParser.GetLevelWidth(LevelFile);
         Context.LevelHeight = levelFileParser.GetLevelHeight(LevelFile);
+        Context.FogOfWar = levelFileParser.GetFogOfWar(LevelFile);
 
         gameLayoutManager.LevelLayout(Context);
         CurrentLevelState = new LevelState(levelFileParser.CreateGrids(LevelFile), new InventoryManager(), Context);
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
+        SpriteGrid.FogOfWarInit();
     }
 
     public void Init(GridPointer grid, LevelContext context)
@@ -135,6 +138,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
+        SpriteGrid.FogOfWarInit();
 
         CurrentEvent.SubEventStack.Clear();
         EventQueue.Clear();

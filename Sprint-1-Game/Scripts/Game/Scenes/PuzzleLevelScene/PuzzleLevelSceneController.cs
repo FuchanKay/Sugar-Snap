@@ -1,9 +1,14 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
+using Gum;
+using Gum.Managers;
+using Gum.Wireframe;
+using GUMProject.Screens;
+
 namespace Scripts.Game;
 
-public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ITextureAtlas textureAtlas, SpriteFontManager spriteFontManager, GameWindow window) : ISceneController
+public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window) : ISceneController
 {
     private PuzzleLevel Level;
     private LevelFileParser LevelFileParser;
@@ -11,11 +16,10 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
     private readonly EffectSpriteFactory EffectSpriteFactory = new(textureAtlas);
     private GameLayoutManager GameLayoutManager = new();
-    private UIManager UIManager = new(spriteFontManager);
     private readonly IAudioManager AudioManager = audioManager;
+    private readonly ShaderManager ShaderManager = shaderManager;
     private ILevelTransition LevelTransition;
     public int CurrentLevelIndex = 0;
-    private BasicSpriteFontWriter DeathMessage = new(spriteFontManager);
     private readonly int MovementInputBufferMs = 200;
     private readonly (string Primary, string Alternate, Directions Direction, int BufferTimer)[] DirectionalInputs =
     [
@@ -24,35 +28,33 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         (InputNames.MoveSouth, InputNames.MoveSouthAlt, Directions.South, 200),
         (InputNames.MoveWest, InputNames.MoveWestAlt, Directions.West, 200)
     ];
+    // Loading a SpriteFont Description using the content pipeline
+    private GraphicalUiElement Screen;
+    private UIFont DeathMessage = new(uIFontAtlas);
 
     public void Init()
     {
+        Gum.GumService.Default.Root.Children.Clear();
         GameLayoutManager.Init(window);
         LevelFileParser = new LevelFileParser();
-        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, GameLayoutManager);
+        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
         Level.Init(CurrentLevelIndex);
-        UIManager.Init(Level);
         LevelTransition = new WipeTransition(Level);
+        Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
+        Screen.AddToRoot();
         InitDeathMessage();        
     }
 
     public void Init(GridPointer grid, LevelContext level)
     {
+        Gum.GumService.Default.Root.Children.Clear();
         GameLayoutManager.Init(window);
-        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, GameLayoutManager);
+        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
         Level.Init(grid, level);
-        UIManager.Init(Level);
         LevelTransition = new WipeTransition(Level);
+        Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
+        Screen.AddToRoot();
         InitDeathMessage();
-    }
-
-    private void InitDeathMessage()
-    {
-        string deathMessageText = "Press Z to Undo, or R to Restart";
-        Vector2 messageSize = spriteFontManager.GetFont(FontNames.DungeonFont).MeasureString(deathMessageText);
-        float LevelScreenRatio = 4f/5f;
-        Vector2 DeathMessagePosition = new Vector2(window.ClientBounds.Width * (LevelScreenRatio / 2f) - messageSize.X/2f, window.ClientBounds.Height/2f + messageSize.Y/2f);
-        DeathMessage.Init(FontNames.DungeonFont, DeathMessagePosition, deathMessageText, Color.DarkRed);
     }
 
     public void Update(int dtMs)
@@ -114,8 +116,6 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         }
 
         Level.Update(dtMs);
-        UIManager.Update(dtMs);
-
         // Exits to the main menu upon a levels completion
         if (Level.Context.LevelIsCompleted && Level.Context.LevelEditorMode)
         {
@@ -131,11 +131,19 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
                 LevelTransition.StartLevelTransition(CurrentLevelIndex);
             }
         }
+        foreach(var item in GumService.Default.Root.Children)
+        {
+            if(item is InteractiveGue asInteractiveGue)
+            {
+                (asInteractiveGue.FormsControlAsObject as ILevelScreen)?.FetchLevel(Level);
+                (asInteractiveGue.FormsControlAsObject as IUpdateScreen)?.Update(dtMs);
+                
+            }
+        }
     }
     public void Draw(SpriteBatch sb)
     {
         Level.Draw(sb);
-        UIManager.Draw(sb);
         if(Level.Context.PlayerIsDead) DeathMessage.Draw(sb);
         if(LevelTransition.IsActive) LevelTransition.Draw(sb);
     }
@@ -170,5 +178,15 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         
         directionToMove = Directions.North;
         return false;
+    }
+
+    private void InitDeathMessage()
+    {
+        DeathMessage.Init(FontNames.DungeonFont);
+        DeathMessage.Text = "Press Z to Undo, or R to Restart";
+        DeathMessage.Color = Color.DarkRed;
+        DeathMessage.OriginEnum = UIFont.GenericOrigin.Center;
+        float LevelScreenRatio = 4f/5f;
+        DeathMessage.Pos = new Vector2(window.ClientBounds.Width * (LevelScreenRatio / 2f), window.ClientBounds.Height/2f);
     }
 }
