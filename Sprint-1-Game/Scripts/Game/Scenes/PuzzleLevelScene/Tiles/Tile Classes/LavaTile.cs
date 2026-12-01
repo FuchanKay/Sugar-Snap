@@ -13,6 +13,6 @@ public class LavaTile : ITile
     public string RegionName => RegionNames.LavaTile;
     public bool IsWalkable => false;
     public bool IsRotatable => false;
-
     public Directions Direction { get; set; }
+    public Coordinate Position { get; set; }
 }

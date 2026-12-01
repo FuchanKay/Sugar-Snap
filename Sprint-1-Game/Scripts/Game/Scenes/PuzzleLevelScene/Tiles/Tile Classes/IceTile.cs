@@ -16,4 +16,5 @@ public class IceTile : ITile
     public bool IsWalkable => true;
     public bool IsRotatable => false;
     public Directions Direction { get; set; }
+    public Coordinate Position { get; set; }
 }

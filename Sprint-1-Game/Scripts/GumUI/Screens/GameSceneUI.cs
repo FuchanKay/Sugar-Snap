@@ -47,7 +47,7 @@ namespace GUMProject.Screens
             Clock += dtMs;
             TimeSpan formattedClock = TimeSpan.FromMilliseconds(Clock);
             GameSceneHUDInstance.TimeMenuInstance.TimeText = $"{formattedClock:hh\\:mm\\:ss}";
-            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.LevelStateHistory.GridPointer.EnemyCollection.Count}";
+            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.LevelStateHistory.GridPointer.EnemyReferences.Count}";
 
         }
     }

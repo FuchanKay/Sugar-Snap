@@ -8,4 +8,5 @@ public interface ITile
     bool IsWalkable { get; }
     bool IsRotatable { get; }
     Directions Direction { get; set; }
+    Coordinate Position { get; set; }
 }

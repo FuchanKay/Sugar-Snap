@@ -38,8 +38,8 @@ public class DirectionalInputSubEvent(Directions direction) : ILevelSubEvent
             MovePlayerSprite(spriteGrid, gridPointer, playerCoord, direction, true);
             enemiesMove.Execute(spriteGrid, gridPointer, inventoryManager, context, audioManager);
 
-            if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new Dictionary<Coordinate, IObject>();
-            gridPointer.ObjectsJustMoved[direction].Add(onePastDestinationCoord, destinationObject);
+            if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new List<IObject>();
+            gridPointer.ObjectsJustMoved[direction].Add(destinationObject);
         }
         else if (destinationCoordIsWithinBounds && CanMove(playerObj, gridPointer.GetGrid(destinationCoord)))
         {
@@ -59,8 +59,8 @@ public class DirectionalInputSubEvent(Directions direction) : ILevelSubEvent
             }
         }
 
-        if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new Dictionary<Coordinate, IObject>();
-        gridPointer.ObjectsJustMoved[direction].Add(gridPointer.GetPlayerCoord(), playerObj);
+        if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new List<IObject>();
+        gridPointer.ObjectsJustMoved[direction].Add(playerObj);
     }
 
     private void MovePlayerSprite(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate playerCoord, Directions direction, bool isPushing)

@@ -6,21 +6,21 @@ public class CheckNonWalkableTilesSubEvent(Stack<ILevelSubEvent> subEventStack) 
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var lavaCoords = gridPointer.GetTilePointers(TileIds.Lava).Keys;
-        var waterCoords = gridPointer.GetTilePointers(TileIds.Water).Keys;
-        var pitCoords = gridPointer.GetTilePointers(TileIds.Pit).Keys;
+        var lavaTiles = gridPointer.GetTilePointers(TileIds.Lava);
+        var waterTiles = gridPointer.GetTilePointers(TileIds.Water);
+        var pitTiles = gridPointer.GetTilePointers(TileIds.Pit);
 
-        foreach (var coord in lavaCoords)
+        foreach (var lavaTile in lavaTiles)
         {
-            CheckLava(spriteGrid, gridPointer, subEventStack, coord, audioManager);
+            CheckLava(spriteGrid, gridPointer, subEventStack, lavaTile.Position, audioManager);
         }
-        foreach (var coord in waterCoords)
+        foreach (var waterTile in waterTiles)
         {
-            CheckWater(spriteGrid, gridPointer, subEventStack, coord, audioManager);
+            CheckWater(spriteGrid, gridPointer, subEventStack, waterTile.Position, audioManager);
         }
-        foreach (var coord in pitCoords)
+        foreach (var pitTile in pitTiles)
         {
-            CheckPit(spriteGrid, gridPointer, subEventStack, coord);
+            CheckPit(spriteGrid, gridPointer, subEventStack, pitTile.Position);
         }
     }
 

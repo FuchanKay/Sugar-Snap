@@ -9,13 +9,13 @@ public class BugRotateSubEvent() : ILevelSubEvent
         var clockwiseBugs = gridPointer.GetTilePointers(TileIds.Bug);
         var counterclockwiseBugs = gridPointer.GetTilePointers(TileIds.CCBug);
 
-        foreach (var bugCoord in clockwiseBugs.Keys)
+        foreach (var bug in clockwiseBugs)
         {
-            RotateClockwise(spriteGrid, gridPointer, bugCoord);
+            RotateClockwise(spriteGrid, gridPointer, bug.Position);
         }
-        foreach (var bugCoord in counterclockwiseBugs.Keys)
+        foreach (var ccbug in counterclockwiseBugs)
         {
-            RotateCounterclockwise(spriteGrid, gridPointer, bugCoord);
+            RotateCounterclockwise(spriteGrid, gridPointer, ccbug.Position);
         }
     }
 

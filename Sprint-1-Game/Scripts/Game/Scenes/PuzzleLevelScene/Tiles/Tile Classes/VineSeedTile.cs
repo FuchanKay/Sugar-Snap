@@ -14,4 +14,5 @@ public class VineSeedTile : ITile
     public bool IsRotatable => true;
     public bool IsWalkable => true;
     public Directions Direction { get; set; } = Directions.North;
+    public Coordinate Position { get; set; }
 }

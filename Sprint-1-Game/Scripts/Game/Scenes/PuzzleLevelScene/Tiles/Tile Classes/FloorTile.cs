@@ -15,4 +15,5 @@ public class FloorTile : ITile
     public bool IsWalkable => true;
     public bool IsRotatable => true;
     public Directions Direction { get; set; }
+    public Coordinate Position { get; set; }
 }

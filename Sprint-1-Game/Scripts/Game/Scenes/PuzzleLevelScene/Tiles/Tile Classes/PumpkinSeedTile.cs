@@ -14,4 +14,5 @@ public class PumpkinSeedTile : ITile
     public bool IsRotatable => true;
     public bool IsWalkable => true;
     public Directions Direction { get; set; }
+    public Coordinate Position { get; set; }
 }

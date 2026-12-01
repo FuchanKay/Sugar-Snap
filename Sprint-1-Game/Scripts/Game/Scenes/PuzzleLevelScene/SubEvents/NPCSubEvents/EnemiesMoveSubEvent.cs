@@ -101,10 +101,10 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
 
         foreach (var movedObjects in gridPointer.ObjectsJustMoved.Values)
         {
-            movedObjects.Remove(enemyCoord);
+            movedObjects.Remove(enemyObj);
         }
 
-        if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new Dictionary<Coordinate, IObject>();
-        gridPointer.ObjectsJustMoved[direction].Add(destinationCoord, enemyObj);
+        if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new List<IObject>();
+        gridPointer.ObjectsJustMoved[direction].Add(enemyObj);
     }
 }
