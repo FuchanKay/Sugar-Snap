@@ -6,5 +6,5 @@ namespace Scripts.Game;
 public interface ILevelEvent
 {
     public Stack<ILevelSubEvent> SubEventStack { get; }
-    void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager, List<LevelState> undoHistory);
+    void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager);
 }

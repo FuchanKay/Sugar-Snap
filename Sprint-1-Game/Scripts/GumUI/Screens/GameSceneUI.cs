@@ -12,7 +12,7 @@ namespace GUMProject.Screens
         partial void CustomInitialize()
         {
             InventorySetup = new();
-                Clock = 0;
+            Clock = 0;
         }
         public void FetchLevel(PuzzleLevel puzzleLevel)
         {
@@ -33,6 +33,7 @@ namespace GUMProject.Screens
         public void Update(int dtMs)
         {
             SetSlotFromLevel();
+            GameSceneHUDInstance.LevelTitleMenuInstance.LevelTitleText = $"{PuzzleLevel.Context.LevelName}";
             GameSceneHUDInstance.InventoryMenuInstance.HandleKeyboardInput();
             Clock += dtMs;
             TimeSpan formattedClock = TimeSpan.FromMilliseconds(Clock);
