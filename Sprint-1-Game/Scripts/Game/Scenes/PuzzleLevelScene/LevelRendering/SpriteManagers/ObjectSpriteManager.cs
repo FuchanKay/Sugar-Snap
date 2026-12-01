@@ -10,7 +10,7 @@ public class ObjectSpriteManager
 {
     public readonly Dictionary<Vector2, ISprite> ObjectSprites = [];
     public ISprite PlayerSprite;
-    public readonly List<ISprite> AnimatingObjectSprites = [];
+    public readonly List<ISprite> NonIdleObjectSprites = [];
     private LevelContext Context;
     private ObjectSpriteFactory ObjectSpriteFactory;
     private bool ShouldReset = true;
@@ -22,7 +22,7 @@ public class ObjectSpriteManager
         ShouldReset = true;
 
         ObjectSprites.Clear();
-        AnimatingObjectSprites.Clear();
+        NonIdleObjectSprites.Clear();
 
         for (int y = 0; y < context.LevelHeight; y++)
         {
@@ -95,12 +95,12 @@ public class ObjectSpriteManager
     public void StartObjectAnimation(Coordinate coord)
     {
         var sprite = GetObjectSprite(coord);
-        AnimatingObjectSprites.Add(sprite);
+        NonIdleObjectSprites.Add(sprite);
     }
 
     public void Update(int dtMs)
     {
-        UpdateAnimatingObjects(dtMs);
+        UpdateNonIdleAnimations(dtMs);
         UpdateIdleObjects(dtMs);
     }
 
@@ -117,14 +117,14 @@ public class ObjectSpriteManager
     {
         foreach(var sprite in ObjectSprites.Values)
         {
-            if(AnimatingObjectSprites.Contains(sprite)) continue;
+            if(NonIdleObjectSprites.Contains(sprite)) continue;
             sprite.Update(dtMs);
         }
     }
 
-    private void UpdateAnimatingObjects(int dtMs)
+    private void UpdateNonIdleAnimations(int dtMs)
     {
-        foreach (var sprite in AnimatingObjectSprites)
+        foreach (var sprite in NonIdleObjectSprites)
         {
             var isPlayer = sprite.CurrentPosition == PlayerSprite.CurrentPosition;
 
@@ -138,9 +138,9 @@ public class ObjectSpriteManager
                 ShouldReset = false;
             }
         }
-        var finishedSprites = AnimatingObjectSprites.FindAll(sprite => sprite.IsFinished);
+        var finishedSprites = NonIdleObjectSprites.FindAll(sprite => sprite.IsFinished);
         if(ShouldReset) ResetToIdle(finishedSprites);
-        AnimatingObjectSprites.RemoveAll(sprite => sprite.IsFinished);
+        NonIdleObjectSprites.RemoveAll(sprite => sprite.IsFinished);
     }
 
     private void ResetToIdle(List<ISprite> finishedSprites)

@@ -9,7 +9,7 @@ namespace Scripts.Game;
 public class TileSpriteManager
 {
     public readonly Dictionary<Vector2, ISprite> TileSprites = [];
-    public readonly List<ISprite> AnimatingTileSprites = [];
+    public readonly List<ISprite> NonIdleTileSprites = [];
     public readonly Dictionary<Vector2, List<ISprite>> IterableTileSprites = [];
     public readonly List<List<ISprite>> IteratingTileSprites = [];
     private int IterableTimer;
@@ -22,7 +22,7 @@ public class TileSpriteManager
         TileSpriteFactory = tileSpriteFactory;
 
         TileSprites.Clear();
-        AnimatingTileSprites.Clear();
+        NonIdleTileSprites.Clear();
         IterableTileSprites.Clear();
         IteratingTileSprites.Clear();
 
@@ -75,7 +75,7 @@ public class TileSpriteManager
     {
         var sprite = GetTileSprite(coord);
 
-        AnimatingTileSprites.Add(sprite);
+        NonIdleTileSprites.Add(sprite);
     }
 
     public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord, float rotation)
@@ -108,7 +108,7 @@ public class TileSpriteManager
     public void Update(int dtMs)
     {
         IterableTimer++;
-        UpdateAnimatingTiles(dtMs);
+        UpdateNonIdleAnimations(dtMs);
         UpdateIdleTiles(dtMs);
         if (IterableTimer % 4 == 0)
         {
@@ -125,15 +125,15 @@ public class TileSpriteManager
         }
     }
 
-    private void UpdateAnimatingTiles(int dtMs)
+    private void UpdateNonIdleAnimations(int dtMs)
     {
-        foreach (var sprite in AnimatingTileSprites)
+        foreach (var sprite in NonIdleTileSprites)
         {
             TileSprites.Remove(sprite.CurrentPosition);
             sprite.Update(dtMs);
             TileSprites[sprite.CurrentPosition] = sprite;
         }
-        var finishedSprites = AnimatingTileSprites.FindAll(sprite => sprite.IsFinished);
+        var finishedSprites = NonIdleTileSprites.FindAll(sprite => sprite.IsFinished);
         ResetToIdle(finishedSprites);
     }
 
@@ -141,7 +141,7 @@ public class TileSpriteManager
     {
         foreach (var sprite in TileSprites.Values)
         {
-            if(AnimatingTileSprites.Contains(sprite)) continue;
+            if(NonIdleTileSprites.Contains(sprite)) continue;
             sprite.Update(dtMs);
         }
     }
@@ -150,7 +150,7 @@ public class TileSpriteManager
     {
         foreach (var sprite in finishedSprites)
         {
-            AnimatingTileSprites.Remove(sprite);
+            NonIdleTileSprites.Remove(sprite);
 
             ISprite idleSprite;
             if(sprite.IdleName.Contains('-'))
