@@ -5,7 +5,7 @@ namespace Scripts.Game;
 public class GridPointer
 {
     private readonly Dictionary<Coordinate, Grid> CoordToGrid = [];
-    private readonly Dictionary<ObjectIds, Dictionary<Coordinate, IObject>> ObjectPointersCollection = [];
+    private readonly Dictionary<ObjectIds, List<IObject>> ObjectPointersCollection = [];
     private readonly Dictionary<TileIds, Dictionary<Coordinate, ITile>> TilePointersCollection = [];
     public readonly Dictionary<Coordinate, IEnemy> EnemyCollection = [];
     public Dictionary<Directions, Dictionary<Coordinate, IObject>> ObjectsJustMoved = [];
@@ -29,7 +29,7 @@ public class GridPointer
             var oldObjPointer = ObjectPointersCollection[oldGrid.Object.Id];
             var oldTilePointer = TilePointersCollection[oldGrid.Tile.Id];
 
-            oldObjPointer.Remove(coord);
+            oldObjPointer.Remove(GetObject(coord));
             oldTilePointer.Remove(coord);
             CoordToGrid.Remove(coord);
 
@@ -39,7 +39,8 @@ public class GridPointer
         var newObjPointers = ObjectPointersCollection[grid.Object.Id];
         var newTilePointers = TilePointersCollection[grid.Tile.Id];
 
-        newObjPointers[coord] = grid.Object;
+        grid.Object.Position = coord;
+        newObjPointers.Add(grid.Object);
         newTilePointers[coord] = grid.Tile;
         CoordToGrid[coord] = grid;
 
@@ -50,11 +51,12 @@ public class GridPointer
     {
         var gridToSetObj = CoordToGrid[coord];
         var oldObjPointers = ObjectPointersCollection[gridToSetObj.Object.Id];
-        oldObjPointers.Remove(coord);
+        oldObjPointers.Remove(GetObject(coord));
         if (gridToSetObj.Object is IEnemy) EnemyCollection.Remove(coord);
 
         var newObjPointers = ObjectPointersCollection[obj.Id];
-        newObjPointers[coord] = obj;
+        obj.Position = coord;
+        newObjPointers.Add(obj);
         if (obj is IEnemy) EnemyCollection[coord] = obj as IEnemy;
 
         CoordToGrid[coord].Object = obj;
@@ -99,9 +101,9 @@ public class GridPointer
         return grid.Tile;
     }
 
-    public Dictionary<Coordinate, IObject> GetObjectPointers(ObjectIds id)
+    public List<IObject> GetObjectPointers(ObjectIds id)
     {
-        return ObjectPointersCollection[id];
+        return new List<IObject>(ObjectPointersCollection[id]);
     }
 
     public Dictionary<Coordinate, ITile> GetTilePointers(TileIds id)
@@ -114,7 +116,7 @@ public class GridPointer
         var playerPointers = ObjectPointersCollection[ObjectIds.Player];
         foreach (var coordToObj in playerPointers)
         {
-            return coordToObj.Key;
+            return coordToObj.Position;
         }
         return Coordinate.Zero;
     }

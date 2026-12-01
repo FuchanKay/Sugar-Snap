@@ -18,14 +18,13 @@ public class RemoveLasersSubEvent() : ILevelSubEvent
             if (sprite.IdleName == RegionNames.LaserBeam) effectSprites.Remove(pair.Key);
         }
 
-        var redLizCoords = gridPointer.GetObjectPointers(ObjectIds.RedLizard).Keys.ToList();
-        var blueLizCoords = gridPointer.GetObjectPointers(ObjectIds.BlueLizard).Keys.ToList();
-        List<Coordinate> lizardCoords = [.. redLizCoords, .. blueLizCoords];
+        var redLizards = gridPointer.GetObjectPointers(ObjectIds.RedLizard);
+        var blueLizards = gridPointer.GetObjectPointers(ObjectIds.BlueLizard);
+        List<IObject> allLizards = [.. redLizards, .. blueLizards];
 
-        foreach (var lizardCoord in lizardCoords)
+        foreach (var lizard in allLizards)
         {
-            var lizard = gridPointer.GetObject(lizardCoord);
-            var lizardSprite = spriteGrid.GetObjectSprite(lizardCoord);
+            var lizardSprite = spriteGrid.GetObjectSprite(lizard.Position);
             lizardSprite.SetState(RegionNames.ToIdleRegionName(lizard.Direction));
             lizardSprite.IdleName = RegionNames.ToIdleRegionName(lizard.Direction);
         }

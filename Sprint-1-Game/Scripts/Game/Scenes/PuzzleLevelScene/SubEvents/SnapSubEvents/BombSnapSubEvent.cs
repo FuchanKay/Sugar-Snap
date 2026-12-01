@@ -3,14 +3,14 @@ namespace Scripts.Game;
 
 using Scripts.GameComponents;
 
-public class BombSnapSubEvent(List<Coordinate> bombCoords, Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
+public class BombSnapSubEvent(List<IObject> bombs, Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
 {
-    protected List<Coordinate> BombCoords = bombCoords;
+    protected List<IObject> Bombs = bombs;
     public virtual void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        foreach (var bombCoord in BombCoords)
+        foreach (var bomb in Bombs)
         {
-            ExplodeBomb(bombCoord, spriteGrid, gridPointer, context, audioManager);
+            ExplodeBomb(bomb.Position, spriteGrid, gridPointer, context, audioManager);
         }
     }
 

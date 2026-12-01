@@ -11,6 +11,7 @@ public class BombObject : IObject
     }
     public ObjectIds Id => ObjectIds.Bomb;
     public Directions Direction { get; set; } = Directions.South;
+    public Coordinate Position { get; set; }
     public string RegionName => RegionNames.Bomb;
     public bool IsPushable => true;
     public bool IsDestructible => false;

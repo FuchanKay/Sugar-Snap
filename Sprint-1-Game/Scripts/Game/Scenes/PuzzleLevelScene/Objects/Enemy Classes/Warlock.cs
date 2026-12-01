@@ -15,6 +15,7 @@ public class Warlock : IEnemy
     }
     public ObjectIds Id => ObjectIds.Warlock;
     public Directions Direction { get; set; } = Directions.South;
+    public Coordinate Position { get; set; }
     public string RegionName => RegionNames.Warlock;
     public bool IsPushable => true;
     public bool IsDestructible => true;

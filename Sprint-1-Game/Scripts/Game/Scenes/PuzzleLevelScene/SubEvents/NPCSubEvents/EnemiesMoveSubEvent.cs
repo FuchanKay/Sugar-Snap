@@ -8,15 +8,15 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
 {
     public virtual void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var batCoords = gridPointer.GetObjectPointers(ObjectIds.Bat).Keys.ToList();
-        var zombieCoords = gridPointer.GetObjectPointers(ObjectIds.Zombie).Keys.ToList();
-        foreach (var batCoord in batCoords)
+        var bats = gridPointer.GetObjectPointers(ObjectIds.Bat);
+        var zombies = gridPointer.GetObjectPointers(ObjectIds.Zombie);
+        foreach (var bat in bats)
         {
-            PathFindToPlayer(spriteGrid, gridPointer, batCoord);
+            PathFindToPlayer(spriteGrid, gridPointer, bat.Position);
         }
-        foreach (var zombieCoord in zombieCoords)
+        foreach (var zombie in zombies)
         {
-            MoveHorizontal(spriteGrid, gridPointer, zombieCoord);
+            MoveHorizontal(spriteGrid, gridPointer, zombie.Position);
         }
     }
 

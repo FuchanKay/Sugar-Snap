@@ -12,6 +12,7 @@ public class TimedBombObject : IObject
     }
     public ObjectIds Id => ObjectIds.TimedBomb;
     public Directions Direction { get; set; } = Directions.South;
+    public Coordinate Position { get; set; }
     public string RegionName => RegionNames.TimedBomb;
     public int TimeRemaining { get; set; } = 3;
     public bool IsPushable => true;

@@ -20,7 +20,7 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord) : ILevelSubEvent
     {
         spriteGrid.PlayEffect(EffectIds.EnemyDeath, enemyCoord);
         var doorPointers = gridPointer.GetObjectPointers(ObjectIds.Door);
-        var door = doorPointers.First().Value as DoorObject;
+        var door = doorPointers.First() as DoorObject;
         bool closedDoorExists = doorPointers.Count > 0 && !door.IsOpen;
         if (gridPointer.EnemyCollection.Count == 1 && closedDoorExists)
         {

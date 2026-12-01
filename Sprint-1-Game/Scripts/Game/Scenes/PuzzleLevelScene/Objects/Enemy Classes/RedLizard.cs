@@ -17,6 +17,7 @@ public class RedLizard : IEnemy
     }
     public ObjectIds Id => ObjectIds.RedLizard;
     public Directions Direction { get; set; } = Directions.South;
+    public Coordinate Position { get; set; }
     public string RegionName => RegionNames.ToIdleRegionName(Directions.South);
     public bool IsPushable => true;
     public bool IsDestructible => false;
