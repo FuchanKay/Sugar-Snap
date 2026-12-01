@@ -20,24 +20,10 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
         }
     }
 
-    private void MoveRandom(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate enemyCoord)
-    {
-        List<Directions> validDirections = Pathfinder.GetValidDirections(gridPointer, enemyCoord);
-        int randomInt = Random.Shared.Next(0, validDirections.Count);
-        var destinationDirection = validDirections[randomInt];
-        if (gridPointer.GetObject(enemyCoord + Coordinate.ToCoordinate(destinationDirection)).Id == ObjectIds.Player) return;
-        gridPointer.GetObject(enemyCoord).Direction = destinationDirection;
-        MoveEnemySprite(spriteGrid, gridPointer, enemyCoord, destinationDirection);
-    }
-
     private void MoveHorizontal(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate enemyCoord)
     {
         var enemyObj = gridPointer.GetObject(enemyCoord);
-        bool isFacingHorizontal = enemyObj.Direction == Directions.East || enemyObj.Direction == Directions.West;
-        if (!isFacingHorizontal) enemyObj.Direction = Directions.East;
-
-        var oppositeDirection = Directions.West;
-        if (enemyObj.Direction == Directions.West) oppositeDirection = Directions.East;
+        var oppositeDirection = Utilities.Rotate180(enemyObj.Direction);
 
         var destinationCoord = enemyCoord + Coordinate.ToCoordinate(enemyObj.Direction);
         var destinationGrid = gridPointer.GetGrid(destinationCoord);
@@ -49,6 +35,7 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
             if (!Pathfinder.CanMove(oppositeGrid) || gridPointer.GetObject(destinationCoord).Id == ObjectIds.Player) return;
             enemyObj.Direction = oppositeDirection;
         }
+
         MoveEnemySprite(spriteGrid, gridPointer, enemyCoord, enemyObj.Direction);
     }
 
@@ -68,12 +55,9 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
         }
     }
 
-    private void MoveEnemySprite(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate enemyCoord, Directions direction)
+    private static void MoveEnemySprite(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate enemyCoord, Directions direction)
     {
-        var enemySprite = spriteGrid.GetObjectSprite(enemyCoord);
-        var destinationCoord = enemyCoord + Coordinate.ToCoordinate(direction);
         var enemyObj = gridPointer.GetObject(enemyCoord);
-
         var movingAnimation = AnimationNames.BatFly;
         var newIdleName = RegionNames.Bat;
 
@@ -91,20 +75,14 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
                 break;
         }
 
-        enemySprite = enemySprite.ConvertToAnimated(movingAnimation);
-        spriteGrid.SetObjectSprite(enemyCoord, destinationCoord, enemySprite);
-        spriteGrid.StartObjectAnimation(enemyCoord);
-        enemySprite.IdleName = newIdleName;
-
-        gridPointer.SetObject(enemyCoord, ObjectFactory.CreateEmpty());
-        gridPointer.SetObject(destinationCoord, enemyObj);
+        SubEventMethods.MoveObject(spriteGrid, gridPointer, enemyCoord, direction, movingAnimation, newIdleName);
 
         foreach (var movedObjects in gridPointer.ObjectsJustMoved.Values)
         {
             movedObjects.Remove(enemyCoord);
         }
 
-        if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new Dictionary<Coordinate, IObject>();
-        gridPointer.ObjectsJustMoved[direction].Add(destinationCoord, enemyObj);
+        var destinationCoord = enemyCoord + Coordinate.ToCoordinate(direction);
+        SubEventMethods.AddToJustMovedObjects(gridPointer, direction, destinationCoord, enemyObj);
     }
 }

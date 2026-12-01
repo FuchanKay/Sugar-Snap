@@ -110,7 +110,8 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
                 break;
             case ObjectIds.Zombie:
                 sprite = new StaticSprite(textureAtlas);
-                regionName = RegionNames.ZombieIdleS;
+                var zombie = obj as Zombie;
+                regionName = zombie.RegionName;
                 sprite.Texture = textureAtlas.GetTexture(TextureNames.Zombie);
                 spriteScale = context.GridScale * 5.0f;
                 break;
