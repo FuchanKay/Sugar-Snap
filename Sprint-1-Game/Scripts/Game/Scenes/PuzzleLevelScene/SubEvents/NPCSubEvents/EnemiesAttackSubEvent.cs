@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace Scripts.Game;
 
-public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, List<LevelStateHistory> levelStateHistory) : ILevelSubEvent
+public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
 {
     public virtual void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
@@ -28,7 +28,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
 
         foreach (var lizardCoord in lizardCoords)
         {
-            if (ShouldLaserBlast(spriteGrid, gridPointer, levelStateHistory, lizardCoord))
+            if (ShouldLaserBlast(spriteGrid, gridPointer, lizardCoord))
             {
                 LaserBlastAttack(spriteGrid, gridPointer, lizardCoord, EffectIds.RedLaserBeam, audioManager);
             }
@@ -105,7 +105,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
         subEventStack.Push(new RemoveLasersSubEvent());
     }
 
-    private static bool ShouldLaserBlast(SpriteGrid spriteGrid, GridPointer gridPointer, List<LevelStateHistory> levelStateHistory, Coordinate lizardCoord)
+    private static bool ShouldLaserBlast(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate lizardCoord)
     {
         var lizardDirection = gridPointer.GetObject(lizardCoord).Direction;
         var nextObjCoord = Pathfinder.GetNextObjectCoord(gridPointer, lizardCoord, lizardDirection);
