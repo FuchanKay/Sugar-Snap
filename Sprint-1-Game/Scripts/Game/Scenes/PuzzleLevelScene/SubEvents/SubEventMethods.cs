@@ -100,7 +100,15 @@ public class SubEventMethods()
         spriteGrid.AddIterableTileSprite(tile, keyCoord, currCoord, rotation);
     }
 
-    public static void AddToJustMovedObjects(GridPointer gridPointer, Directions direction, Coordinate coord, IObject obj)
+    public static void SetSpriteState(SpriteGrid spriteGrid, Coordinate coord, string state, bool isObject)
+    {
+        var sprite = spriteGrid.GetObjectSprite(coord);
+        if(!isObject) sprite = spriteGrid.GetTileSprite(coord);
+        sprite.SetState(state);
+        sprite.IdleName = state;
+    }
+
+    public static void AddJustMovedObjects(GridPointer gridPointer, Directions direction, Coordinate coord, IObject obj)
     {
         if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new Dictionary<Coordinate, IObject>();
         gridPointer.ObjectsJustMoved[direction].Add(coord, obj);

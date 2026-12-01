@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using Scripts.GameComponents;
 namespace Scripts.Game;
@@ -83,6 +81,6 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
         }
 
         var destinationCoord = enemyCoord + Coordinate.ToCoordinate(direction);
-        SubEventMethods.AddToJustMovedObjects(gridPointer, direction, destinationCoord, enemyObj);
+        SubEventMethods.AddJustMovedObjects(gridPointer, direction, destinationCoord, enemyObj);
     }
 }

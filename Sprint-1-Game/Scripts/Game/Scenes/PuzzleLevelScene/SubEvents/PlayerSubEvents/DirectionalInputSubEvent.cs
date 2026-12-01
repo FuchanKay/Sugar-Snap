@@ -25,7 +25,7 @@ public class DirectionalInputSubEvent(Directions direction) : ILevelSubEvent
             SubEventMethods.MovePlayerObject(spriteGrid, gridPointer, playerCoord, direction, true);
             enemiesMove.Execute(spriteGrid, gridPointer, inventoryManager, context, audioManager);
 
-            SubEventMethods.AddToJustMovedObjects(gridPointer, direction, onePastDestinationCoord, destinationObject);
+            SubEventMethods.AddJustMovedObjects(gridPointer, direction, onePastDestinationCoord, destinationObject);
         }
         else if (destinationCoordIsWithinBounds && CanMove(playerObj, gridPointer.GetGrid(destinationCoord)))
         {
@@ -45,7 +45,7 @@ public class DirectionalInputSubEvent(Directions direction) : ILevelSubEvent
             }
         }
 
-        SubEventMethods.AddToJustMovedObjects(gridPointer, direction, gridPointer.GetPlayerCoord(), playerObj);
+        SubEventMethods.AddJustMovedObjects(gridPointer, direction, gridPointer.GetPlayerCoord(), playerObj);
     }
 
     private bool CanMove(IObject playerObject, Grid destinationGrid)

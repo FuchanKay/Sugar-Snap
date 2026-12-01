@@ -35,7 +35,6 @@ public class SeedGrowthSubEvent : ILevelSubEvent
 
         SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, seedCoord, direction, vineRotation, TileFactory.CreateVineStartTile());
 
-        // until tile is walkable
         var dirCoord = Coordinate.ToCoordinate(direction);
         var nextCoord = seedCoord + dirCoord;
         var tile = gridPointer.GetTile(nextCoord);

@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
 using Scripts.GameComponents;
 using System.Linq;
@@ -46,7 +45,6 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
             subEventStack.Push(new PlayerDeathSubEvent());
         }
     }
-
     private void AttackFront(Coordinate enemyCoord, GridPointer gridPointer, SpriteGrid spriteGrid, IAudioManager audioManager)
     {
         var enemy = gridPointer.GetObject(enemyCoord);
@@ -64,14 +62,9 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
     protected void LaserBlastAttack(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate startCoord, EffectIds laserColorId, IAudioManager audioManager)
     {
         var direction = gridPointer.GetObject(startCoord).Direction;
-        var endCoord = Pathfinder.GetNextObjectCoord(gridPointer, startCoord, direction);
-
+        var nextCoord = Pathfinder.GetNextObjectCoord(gridPointer, startCoord, direction);
         var lizard = gridPointer.GetObject(startCoord);
-
-        var lizardSprite = spriteGrid.GetObjectSprite(startCoord);
-        var mouthOpen = RegionNames.ToLizardMouthOpenName(direction);
-        lizardSprite.SetState(mouthOpen);
-        lizardSprite.IdleName = mouthOpen;
+        SubEventMethods.SetSpriteState(spriteGrid, startCoord, RegionNames.ToLizardMouthOpenName(direction), true);
 
         // N/S -> rotation = 0
         // E/W -> rotation = 90
@@ -81,7 +74,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
         var startDirCoord = dirCoord;
         var dirGrid = gridPointer.GetGrid(dirCoord);
         
-        while (dirCoord != endCoord)
+        while (dirCoord != nextCoord)
         {
             spriteGrid.AddIterableEffectSprite(laserColorId, startDirCoord, dirCoord, rotation);
 
