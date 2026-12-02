@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Scripts.GameComponents;
 namespace Scripts.Game;
 
@@ -18,31 +17,13 @@ public class DirectionalInputSubEvent(Directions direction) : ILevelSubEvent
 
         if (destinationCoordIsWithinBounds && destinationPlus1CoordIsWithinBounds && CanPush(gridPointer.GetGrid(destinationCoord), gridPointer.GetObject(destinationPlus1Coord)))
         {
-            var destinationGrid = gridPointer.GetGrid(destinationCoord);
-            var destinationObject = destinationGrid.Object;
-
-            if (destinationObject.Id == ObjectIds.Rock) audioManager.PlaySound(SoundNames.StoneScrape);
-
-            var onePastDestinationCoord = playerCoord + Coordinate.ToCoordinate(direction) * 2;
-
-            var objectSprite = spriteGrid.GetObjectSprite(destinationCoord);
-            objectSprite.Duration = spriteGrid.PushDuration;
-
-            spriteGrid.SetObjectSprite(destinationCoord, onePastDestinationCoord, objectSprite);
-            spriteGrid.StartObjectAnimation(destinationCoord);
-
-            gridPointer.SetObject(destinationCoord, ObjectFactory.CreateEmpty());
-            gridPointer.SetObject(onePastDestinationCoord, destinationObject);
-
-            MovePlayerSprite(spriteGrid, gridPointer, playerCoord, direction, true);
+            SubEventMethods.PushObject(spriteGrid, gridPointer, destinationCoord, direction, audioManager);
+            SubEventMethods.MovePlayerObject(spriteGrid, gridPointer, playerCoord, direction, true);
             enemiesMove.Execute(spriteGrid, gridPointer, inventoryManager, context, audioManager);
-
-            if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new List<IObject>();
-            gridPointer.ObjectsJustMoved[direction].Add(destinationObject);
         }
         else if (destinationCoordIsWithinBounds && CanMove(playerObj, gridPointer.GetGrid(destinationCoord)))
         {
-            MovePlayerSprite(spriteGrid, gridPointer, playerCoord, direction, false);
+            SubEventMethods.MovePlayerObject(spriteGrid, gridPointer, playerCoord, direction, false);
             enemiesMove.Execute(spriteGrid, gridPointer, inventoryManager, context, audioManager);
         }
         else if (gridPointer.GetObject(destinationCoord).Id == ObjectIds.Door)
@@ -57,25 +38,6 @@ public class DirectionalInputSubEvent(Directions direction) : ILevelSubEvent
                 context.LevelIsCompleted = true;
             }
         }
-
-        if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new List<IObject>();
-        gridPointer.ObjectsJustMoved[direction].Add(playerObj);
-    }
-
-    private void MovePlayerSprite(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate playerCoord, Directions direction, bool isPushing)
-    {
-        var destinationCoord = playerCoord + Coordinate.ToCoordinate(direction);
-        var playerSprite = spriteGrid.GetObjectSprite(playerCoord);
-
-        if (isPushing) playerSprite = playerSprite.ConvertToAnimated(AnimationNames.ToPlayerPushAnimationName(direction));
-        else playerSprite = playerSprite.ConvertToAnimated(AnimationNames.ToPlayerMovingAnimationName(direction));
-
-        spriteGrid.SetObjectSprite(playerCoord, destinationCoord, playerSprite);
-        spriteGrid.StartObjectAnimation(playerCoord);
-
-        var playerObj = gridPointer.GetObject(playerCoord);
-        gridPointer.SetObject(playerCoord, ObjectFactory.CreateEmpty());
-        gridPointer.SetObject(destinationCoord, playerObj);
     }
 
     private bool CanMove(IObject playerObject, Grid destinationGrid)

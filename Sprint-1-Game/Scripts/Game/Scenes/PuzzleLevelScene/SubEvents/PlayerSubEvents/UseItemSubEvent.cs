@@ -25,20 +25,12 @@ public class UseItemSubEvent(int inventoryId) : ILevelSubEvent
 
             if (canPlantPumpkinSeed)
             {
-                var pumpkinSeedTile = TileFactory.CreatePumpkinSeedTile();
-                gridPointer.SetTile(targetCoord, pumpkinSeedTile);
-                spriteGrid.SetNewTileSprite(targetCoord, pumpkinSeedTile);
-                inventoryManager.EmptySlot(inventoryId);
-                audioManager.PlaySound(SoundNames.Pickup);
+                PlaceItemFromTile(gridPointer, spriteGrid, audioManager, inventoryManager, inventoryId, targetCoord, TileFactory.CreatePumpkinSeedTile());
 
             }
             else if (canPlantVineSeed)
             {
-                var vineSeedTile = TileFactory.CreateVineSeedTile(playerDirection);
-                gridPointer.SetTile(targetCoord, vineSeedTile);
-                spriteGrid.SetNewTileSprite(targetCoord, vineSeedTile);
-                inventoryManager.EmptySlot(inventoryId);
-                audioManager.PlaySound(SoundNames.Pickup);
+                PlaceItemFromTile(gridPointer, spriteGrid, audioManager, inventoryManager, inventoryId, targetCoord, TileFactory.CreateVineSeedTile(playerDirection));
 
             }
             else if (isNotSeed)
@@ -49,5 +41,14 @@ public class UseItemSubEvent(int inventoryId) : ILevelSubEvent
                 audioManager.PlaySound(SoundNames.Pickup);
             }
         }
+    }
+
+    private static void PlaceItemFromTile(GridPointer gridPointer, SpriteGrid spriteGrid, IAudioManager audioManager, InventoryManager inventoryManager, int index, Coordinate coord, ITile tile)
+    {
+        gridPointer.SetTile(coord, tile);
+        spriteGrid.SetNewTileSprite(coord, tile);
+        inventoryManager.EmptySlot(index);
+        audioManager.PlaySound(SoundNames.Pickup);
+        
     }
 }

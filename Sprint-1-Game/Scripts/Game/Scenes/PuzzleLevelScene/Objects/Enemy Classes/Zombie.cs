@@ -14,9 +14,9 @@ public class Zombie : IEnemy
         return other.Id == ObjectIds.Zombie;
     }
     public ObjectIds Id => ObjectIds.Zombie;
-    public Directions Direction { get; set; } = Directions.South;
+    public Directions Direction { get; set; } = Directions.East;
     public Coordinate Position { get; set; }
-    public string RegionName => RegionNames.ToZombieIdleRegionName(Directions.South);
+    public string RegionName => RegionNames.ToZombieIdleRegionName(Directions.East);
     public int Health { get; set; } = 1;
 
 }

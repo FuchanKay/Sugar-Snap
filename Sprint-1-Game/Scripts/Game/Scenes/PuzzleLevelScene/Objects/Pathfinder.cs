@@ -107,9 +107,8 @@ public class Pathfinder()
         return coord;
     }
 
-    public static Stack<Coordinate> GetLineOfSight(GridPointer gridPointer, Coordinate coord, Directions direction)
+    public static Coordinate GetNextObjectCoord(GridPointer gridPointer, Coordinate coord, Directions direction)
     {
-        Stack<Coordinate> lineOfSight = [];
         var dirCoord = coord + Coordinate.ToCoordinate(direction);
         var dirGrid = gridPointer.GetGrid(dirCoord);
 
@@ -117,10 +116,8 @@ public class Pathfinder()
         {
             dirCoord += Coordinate.ToCoordinate(direction);
             dirGrid = gridPointer.GetGrid(dirCoord);
-            lineOfSight.Push(dirCoord);
         }
-        lineOfSight.Push(dirCoord);
 
-        return lineOfSight;
+        return dirCoord;
     }
 }

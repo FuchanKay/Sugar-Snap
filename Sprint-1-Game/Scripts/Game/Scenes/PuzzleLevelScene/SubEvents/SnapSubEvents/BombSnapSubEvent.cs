@@ -16,7 +16,6 @@ public class BombSnapSubEvent(List<IObject> bombs, Stack<ILevelSubEvent> subEven
 
     protected void ExplodeBomb(Coordinate bombCoord, SpriteGrid spriteGrid, GridPointer gridPointer, LevelContext context, IAudioManager audioManager)
     {
-
         gridPointer.SetObject(bombCoord, ObjectFactory.CreateEmpty());
         spriteGrid.RemoveObjectSprite(bombCoord);
         spriteGrid.PlayEffect(EffectIds.Explosion, bombCoord);
