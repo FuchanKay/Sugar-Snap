@@ -81,6 +81,5 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
         }
 
         var destinationCoord = enemyCoord + Coordinate.ToCoordinate(direction);
-        SubEventMethods.AddJustMovedObjects(gridPointer, direction, destinationCoord, enemyObj);
     }
 }
