@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class BugTile : ITile
+public class BugTile : ITile, IWalkable
 {
     public ITile Clone()
     {
@@ -11,8 +11,6 @@ public class BugTile : ITile
     }
     public TileIds Id => TileIds.Bug;
     public string RegionName => RegionNames.BugTile;
-    public bool IsWalkable => true;
-    public bool IsRotatable => false;
     public Directions Direction { get; set; }
     public Coordinate Position { get; set; }
 }

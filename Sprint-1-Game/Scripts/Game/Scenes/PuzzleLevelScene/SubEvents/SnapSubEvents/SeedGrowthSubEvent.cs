@@ -54,7 +54,7 @@ public class SeedGrowthSubEvent : ILevelSubEvent
         var vineTile = TileFactory.CreateVineTile();
         vineTile.Direction = direction;
 
-        while (!tile.IsWalkable)
+        while (!(tile is IWalkable))
         {
             gridPointer.SetTile(nextCoord, vineTile);
             spriteGrid.AddIterableTileSprite(vineTile, seedCoord, nextCoord, vineRotation);
