@@ -25,9 +25,7 @@ public class RemoveLasersSubEvent() : ILevelSubEvent
         foreach (var lizardCoord in lizardCoords)
         {
             var lizard = gridPointer.GetObject(lizardCoord);
-            var lizardSprite = spriteGrid.GetObjectSprite(lizardCoord);
-            lizardSprite.SetState(RegionNames.ToIdleRegionName(lizard.Direction));
-            lizardSprite.IdleName = RegionNames.ToIdleRegionName(lizard.Direction);
+            SubEventMethods.SetSpriteState(spriteGrid, lizardCoord, RegionNames.ToIdleRegionName(lizard.Direction), true);
         }
     }
 }

@@ -1,8 +1,7 @@
 using System.Linq;
+using Scripts.GameComponents;
 
 namespace Scripts.Game;
-
-using Scripts.GameComponents;
 
 public class OpenExitSubEvent() : ILevelSubEvent
 {
@@ -14,6 +13,7 @@ public class OpenExitSubEvent() : ILevelSubEvent
             DoorObject door = gridPointer.GetObject(doorCoord) as DoorObject;
             if (!door.IsOpen)
             {
+                gridPointer.SetObject(doorCoord, ObjectFactory.CreateOpenDoor());
                 OpenDoor(spriteGrid, doorCoord);
                 door.IsOpen = true;
             }
@@ -26,6 +26,5 @@ public class OpenExitSubEvent() : ILevelSubEvent
         doorSprite = doorSprite.ConvertToAnimated(AnimationNames.DoorOpening);
         spriteGrid.SetObjectSprite(doorCoord, doorSprite);
         spriteGrid.StartObjectAnimation(doorCoord);
-        doorSprite.IdleName = RegionNames.OpenDoor;
     }
 }

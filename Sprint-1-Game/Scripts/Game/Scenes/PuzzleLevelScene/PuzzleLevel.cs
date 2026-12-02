@@ -6,17 +6,16 @@ namespace Scripts.Game;
 
 public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, LevelFileParser levelFileParser, IAudioManager audioManager, ShaderManager shaderManager, GameLayoutManager gameLayoutManager)
 {
-    private readonly List<ILevelEvent> EventQueue = [];
+    public readonly List<ILevelEvent> EventQueue = [];
     public LevelContext Context;
-    public GridPointer CurrentGridPointer;
-    public InventoryManager CurrentInventoryManager;
-    public LevelStateHistory LevelStateHistory;
+    public LevelState PreviousLevelState;
+    public LevelState CurrentLevelState;
     public IAudioManager AudioManager = audioManager;
-    public List<LevelStateHistory> UndoHistory = [];
+    public List<LevelState> UndoHistory = [];
     private readonly int UndoHistoryMaxLength = 200;
     public readonly SpriteGrid SpriteGrid = new(objectSpriteFactory, tileSpriteFactory, effectSpriteFactory, shaderManager);
     private readonly int MaxEventsQueued = 2;
-    private ILevelEvent CurrentEvent = new MovePlayerEvent(Directions.East, false);
+    public ILevelEvent CurrentEvent = new MovePlayerEvent(Directions.East, false);
     private string[] LevelFile;
     private GridPointer LevelStart;
 
@@ -46,11 +45,9 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         Context.FogOfWar = levelFileParser.GetFogOfWar(LevelFile);
 
         gameLayoutManager.LevelLayout(Context);
-        CurrentGridPointer = levelFileParser.CreateGrids(LevelFile);
-        SpriteGrid.Init(CurrentGridPointer, Context);
+        CurrentLevelState = new LevelState(levelFileParser.CreateGrids(LevelFile), new InventoryManager(), Context);
+        SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SpriteGrid.FogOfWarInit();
-        CurrentInventoryManager = new InventoryManager();
-        LevelStateHistory = new LevelStateHistory(CurrentGridPointer, CurrentInventoryManager);
     }
 
     public void Init(GridPointer grid, LevelContext context)
@@ -60,10 +57,8 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         CurrentEvent.SubEventStack.Clear();
         Context = context;
         Context.LevelEditorMode = true;
-        CurrentGridPointer = grid;
-        SpriteGrid.Init(CurrentGridPointer, Context);
-        CurrentInventoryManager = new InventoryManager();
-        LevelStateHistory = new LevelStateHistory(CurrentGridPointer, CurrentInventoryManager);
+        CurrentLevelState = new LevelState(grid, new InventoryManager(), context);
+        SpriteGrid.Init(grid, Context);
     }
 
     public void Update(int dtMs)
@@ -90,7 +85,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         if (!SpriteGrid.IsIdle() || Context.PlayerIsDead) return;
 
         var CurrentEventIsFinished = CurrentEvent.SubEventStack.Count == 0;
-        if (CurrentEventIsFinished) LevelStateHistory.GridPointer.ObjectsJustMoved.Clear();
+        if (CurrentEventIsFinished) CurrentLevelState.GridPointer.ObjectsJustMoved.Clear();
         if (CurrentEventIsFinished && EventQueue.Count > 0)
         {
             PushCurrentLevelStateHistory();
@@ -98,7 +93,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             CurrentEvent = EventQueue[0];
             EventQueue.RemoveAt(0);
 
-            CurrentEvent.Execute(SpriteGrid, LevelStateHistory.GridPointer, LevelStateHistory.InventoryManager, Context, AudioManager, UndoHistory);
+            CurrentEvent.Execute(SpriteGrid, CurrentLevelState.GridPointer, CurrentLevelState.InventoryManager, Context, AudioManager);
             CurrentEventIsFinished = CurrentEvent.SubEventStack.Count == 0;
         }
 
@@ -106,7 +101,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         while (!CurrentEventIsFinished && SpriteGrid.IsIdle() && maxSubEventsToExecute > 0)
         {
             var subEvent = CurrentEvent.SubEventStack.Pop();
-            subEvent.Execute(SpriteGrid, LevelStateHistory.GridPointer, LevelStateHistory.InventoryManager, Context, AudioManager);
+            subEvent.Execute(SpriteGrid, CurrentLevelState.GridPointer, CurrentLevelState.InventoryManager, Context, AudioManager);
             CurrentEventIsFinished = CurrentEvent.SubEventStack.Count == 0;
             maxSubEventsToExecute--;
         }
@@ -120,9 +115,9 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             return;
         }
         var top = UndoHistory.Count - 1;
-        LevelStateHistory = UndoHistory[top];
+        CurrentLevelState = UndoHistory[top];
         UndoHistory.RemoveAt(top);
-        SpriteGrid.Init(LevelStateHistory.GridPointer, Context);
+        SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         CurrentEvent.SubEventStack.Clear();
         EventQueue.Clear();
 
@@ -135,14 +130,14 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
 
         if (!Context.LevelEditorMode)
         {
-            LevelStateHistory.GridPointer = levelFileParser.CreateGrids(LevelFile);
+            CurrentLevelState.GridPointer = levelFileParser.CreateGrids(LevelFile);
         }
         else
         {
-            LevelStateHistory.GridPointer = LevelStart.Clone();
+            CurrentLevelState.GridPointer = LevelStart.Clone();
         }
-        LevelStateHistory.InventoryManager = new InventoryManager();
-        SpriteGrid.Init(LevelStateHistory.GridPointer, Context);
+        CurrentLevelState.InventoryManager = new InventoryManager();
+        SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SpriteGrid.FogOfWarInit();
 
         CurrentEvent.SubEventStack.Clear();
@@ -157,8 +152,19 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
 
     private void PushCurrentLevelStateHistory()
     {
-        var clone = LevelStateHistory.Clone();
-        UndoHistory.Add(clone);
+        var clone = CurrentLevelState.Clone();
+        if (UndoHistory.Count == 0)
+        {
+            UndoHistory.Add(clone);
+        }
+        else if (UndoHistory.Count > 0)
+        {
+            var last = UndoHistory[UndoHistory.Count - 1];
+            if (!CurrentLevelState.Equals(last))
+            {
+                UndoHistory.Add(CurrentLevelState.Clone());
+            }
+        }
         if (UndoHistory.Count > UndoHistoryMaxLength) UndoHistory.RemoveAt(0);
     }
 }
