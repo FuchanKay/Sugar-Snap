@@ -24,9 +24,7 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : IL
         bool closedDoorExists = doorPointers.Count > 0 && !door.IsOpen;
         if (gridPointer.EnemyCollection.Count == 1 && closedDoorExists)
         {
-            var obj = ObjectFactory.CreateKey();
-            gridPointer.SetObject(enemyCoord, obj);
-            spriteGrid.SetNewObjectSprite(enemyCoord, obj);
+            SubEventMethods.CreateNewObject(spriteGrid, gridPointer, enemyCoord, ObjectFactory.CreateKey());
         }
         else
         {

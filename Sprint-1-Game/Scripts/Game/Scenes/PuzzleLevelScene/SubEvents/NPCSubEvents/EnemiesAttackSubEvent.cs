@@ -45,7 +45,6 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
             subEventStack.Push(new PlayerDeathSubEvent(EffectIds.PlayerDeath));
         }
     }
-
     private void AttackFront(Coordinate enemyCoord, GridPointer gridPointer, SpriteGrid spriteGrid, IAudioManager audioManager)
     {
         var enemy = gridPointer.GetObject(enemyCoord);
@@ -63,13 +62,9 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
     protected void LaserBlastAttack(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate startCoord, EffectIds laserColorId, IAudioManager audioManager)
     {
         var direction = gridPointer.GetObject(startCoord).Direction;
-        var laserPath = Pathfinder.GetLineOfSight(gridPointer, startCoord, direction);
-        var endCoord = laserPath.Peek();
-
-        var lizardSprite = spriteGrid.GetObjectSprite(startCoord);
-        var mouthOpen = RegionNames.ToLizardMouthOpenName(direction);
-        lizardSprite.SetState(mouthOpen);
-        lizardSprite.IdleName = mouthOpen;
+        var nextCoord = Pathfinder.GetNextObjectCoord(gridPointer, startCoord, direction);
+        var lizard = gridPointer.GetObject(startCoord);
+        SubEventMethods.SetSpriteState(spriteGrid, startCoord, RegionNames.ToLizardMouthOpenName(direction), true);
 
         // N/S -> rotation = 0
         // E/W -> rotation = 90
@@ -78,24 +73,13 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
         var dirCoord = startCoord + Coordinate.ToCoordinate(direction);
         var startDirCoord = dirCoord;
         var dirGrid = gridPointer.GetGrid(dirCoord);
-        while (dirCoord != endCoord)
+        
+        while (dirCoord != nextCoord)
         {
             spriteGrid.AddIterableEffectSprite(laserColorId, startDirCoord, dirCoord, rotation);
 
             dirCoord += Coordinate.ToCoordinate(direction);
             dirGrid = gridPointer.GetGrid(dirCoord);
-        }
-
-        if (dirGrid.Object.IsDestructible)
-        {
-            gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
-            spriteGrid.RemoveObjectSprite(dirCoord);
-        } else if (dirGrid.Object.Id == ObjectIds.Player)
-        {
-            subEventStack.Push(new PlayerDeathSubEvent(EffectIds.PlayerDeath));
-        }else if (dirGrid.Object is IEnemy)
-        {
-            subEventStack.Push(new EnemyDamageSubEvent(dirCoord, EffectIds.EnemyDeath));
         }
 
         var laserImpactEffect = EffectIds.RedLaserImpact;
@@ -104,15 +88,29 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
         spriteGrid.StartIterableEffect(startDirCoord);
         audioManager.PlaySound(SoundNames.LaserBeam);
 
+        if (dirGrid.Object.Id == ObjectIds.Player)
+        {
+            subEventStack.Push(new PlayerDeathSubEvent(EffectIds.PlayerDeath));
+        }
+        else if (dirGrid.Object is IEnemy)
+        {
+            subEventStack.Push(new EnemyDamageSubEvent(dirCoord, EffectIds.EnemyDeath));
+        }
+        else if (dirGrid.Object.IsDestructible)
+        {
+            gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
+            spriteGrid.RemoveObjectSprite(dirCoord);
+        }
+
         subEventStack.Push(new RemoveLasersSubEvent());
     }
 
     private static bool ShouldLaserBlast(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate lizardCoord)
     {
         var lizardDirection = gridPointer.GetObject(lizardCoord).Direction;
+        var nextObjCoord = Pathfinder.GetNextObjectCoord(gridPointer, lizardCoord, lizardDirection);
+        var currentObjAhead = gridPointer.GetObject(nextObjCoord);
 
-        Stack<Coordinate> lineOfSight = Pathfinder.GetLineOfSight(gridPointer, lizardCoord, lizardDirection);
-        var currentObjAhead = gridPointer.GetObject(lineOfSight.Peek());
         var seesPlayer = currentObjAhead.Id == ObjectIds.Player;
         var seesDestructible = currentObjAhead.IsDestructible;
         var seesEnemy = currentObjAhead is IEnemy && currentObjAhead.Id != ObjectIds.RedLizard;

@@ -203,7 +203,7 @@ public class ObjectFactory()
     {
         return new Zombie
         {
-            Direction = Directions.South,
+            Direction = Directions.East,
         };
     }
 }

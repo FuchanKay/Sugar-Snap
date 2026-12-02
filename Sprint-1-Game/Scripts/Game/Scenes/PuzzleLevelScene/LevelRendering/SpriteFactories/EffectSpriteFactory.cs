@@ -33,7 +33,7 @@ public class EffectSpriteFactory(ITextureAtlas textureAtlas)
                 spriteScale = context.GridScale * 4.0f;
                 break;
             case EffectIds.RedLaserImpact:
-                sprite.SetState(AnimationNames.LaserImpact);
+                sprite.SetState(AnimationNames.Explosion);
                 sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
                 sprite.IdleName = RegionNames.Explosion;
                 spriteScale = context.GridScale * 4.5f;
@@ -47,7 +47,7 @@ public class EffectSpriteFactory(ITextureAtlas textureAtlas)
                 spriteScale = context.GridScale * 4.0f;
                 break;
             case EffectIds.BlueLaserImpact:
-                sprite.SetState(AnimationNames.LaserImpact);
+                sprite.SetState(AnimationNames.Explosion);
                 sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
                 sprite.IdleName = RegionNames.Explosion;
                 spriteScale = context.GridScale * 4.5f;
