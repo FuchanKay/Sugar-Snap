@@ -61,9 +61,13 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
                 break;
             case ObjectIds.Door:
                 sprite = new StaticSprite(textureAtlas);
+                regionName = RegionNames.ClosedDoor;
                 var door = obj as DoorObject;
-                if (door.IsOpen) sprite = new AnimatedSprite(textureAtlas);
-                regionName = door.RegionName;
+                if (door.IsOpen)
+                {
+                    sprite = new AnimatedSprite(textureAtlas);
+                    regionName = AnimationNames.OpenDoorIdle;
+                } 
                 sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
                 spriteScale = context.GridScale * 4.0f;
                 break;
