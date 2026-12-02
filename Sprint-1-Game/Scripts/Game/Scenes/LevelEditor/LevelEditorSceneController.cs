@@ -17,6 +17,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private GridPointer CurrentGrid = new();
     private SpriteGrid SpriteGrid;
     private LevelEditorPalette LevelEditorPalette;
+    private LevelNameTextBox LevelNameTextBox;
     
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
@@ -48,6 +49,12 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     public void Update(int dtMs)
     {
         SpriteGrid.Update(dtMs);
+
+        if (LevelNameTextBox.IsFocused())
+        {
+            return;
+        }
+
         Brush.Update(dtMs);
 
         var objCoord = Coordinate.Zero;
@@ -151,6 +158,11 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Brush.Init(CurrentGrid);
     }
 
+    private void Save()
+    {
+        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+    }
+
     private void InitLevelEditorGrid()
     {
         CurrentGrid.Init();
@@ -168,14 +180,11 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
     private void InitUI()
     {
+        Gum.GumService.Default.Root.Children.Clear();
         LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
         LevelEditorPalette.Init();
-        Gum.GumService.Default.Root.Children.Clear();
         LevelEditorPalette.CreateLevelEditorPanel();
-    }
-
-    private void Save()
-    {
-        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+        LevelNameTextBox = new();
+        LevelNameTextBox.CreateLevelNameTextBox();
     }
 }
