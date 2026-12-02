@@ -9,6 +9,10 @@ public class PumpkinSeedObject() : IObject, IPushable, IDestructible
             Direction = Direction
         };
     }
+    public bool Equals(IObject other)
+    {
+        return other.Id == ObjectIds.PumpkinSeed;
+    }
     public ObjectIds Id => ObjectIds.PumpkinSeed;
     public Directions Direction { get; set; }
     public Coordinate Position { get; set; }

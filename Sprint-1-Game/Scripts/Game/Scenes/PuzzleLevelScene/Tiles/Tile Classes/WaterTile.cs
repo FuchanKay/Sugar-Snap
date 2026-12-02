@@ -9,8 +9,12 @@ public class WaterTile : ITile
 
         };
     }
+    public bool Equals(ITile other)
+    {
+        return other.Id == TileIds.Water;
+    }
     public TileIds Id => TileIds.Water;
-    public string RegionName => RegionNames.WaterTile;
+    public string RegionName => AnimationNames.WaterIdle;
     public Directions Direction { get; set; }
     public Coordinate Position { get; set; }
 }

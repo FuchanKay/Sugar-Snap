@@ -10,6 +10,10 @@ public class FloorTile : ITile, IWalkable, IRotatable
             Direction = Direction
         };
     }
+    public bool Equals(ITile other)
+    {
+        return other.Id == TileIds.Floor && RegionName == other.RegionName && Direction == other.Direction;
+    }
     public TileIds Id => TileIds.Floor;
     public string RegionName { get; set; }
     public Directions Direction { get; set; }

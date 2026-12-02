@@ -9,6 +9,10 @@ public class PlayerObject : IObject, IRotatable
             Direction = Direction
         };
     }
+    public bool Equals(IObject other)
+    {
+        return other.Id == ObjectIds.Player && Direction == other.Direction;
+    }
     public ObjectIds Id => ObjectIds.Player;
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }

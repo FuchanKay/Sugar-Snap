@@ -9,7 +9,7 @@ namespace Scripts.Game;
 public class TileSpriteManager
 {
     public readonly Dictionary<Vector2, ISprite> TileSprites = [];
-    public readonly List<ISprite> AnimatingTileSprites = [];
+    public readonly List<ISprite> NonIdleTileSprites = [];
     public readonly Dictionary<Vector2, List<ISprite>> IterableTileSprites = [];
     public readonly List<List<ISprite>> IteratingTileSprites = [];
     private int IterableTimer;
@@ -22,7 +22,7 @@ public class TileSpriteManager
         TileSpriteFactory = tileSpriteFactory;
 
         TileSprites.Clear();
-        AnimatingTileSprites.Clear();
+        NonIdleTileSprites.Clear();
         IterableTileSprites.Clear();
         IteratingTileSprites.Clear();
 
@@ -75,7 +75,7 @@ public class TileSpriteManager
     {
         var sprite = GetTileSprite(coord);
 
-        AnimatingTileSprites.Add(sprite);
+        NonIdleTileSprites.Add(sprite);
     }
 
     public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord, float rotation)
@@ -108,7 +108,8 @@ public class TileSpriteManager
     public void Update(int dtMs)
     {
         IterableTimer++;
-        UpdateAnimatingTiles(dtMs);
+        UpdateNonIdleAnimations(dtMs);
+        UpdateIdleTiles(dtMs);
         if (IterableTimer % 4 == 0)
         {
             UpdateIterableTiles();
@@ -124,29 +125,43 @@ public class TileSpriteManager
         }
     }
 
-    private void UpdateAnimatingTiles(int dtMs)
+    private void UpdateNonIdleAnimations(int dtMs)
     {
-        foreach (var sprite in AnimatingTileSprites)
+        foreach (var sprite in NonIdleTileSprites)
         {
             TileSprites.Remove(sprite.CurrentPosition);
             sprite.Update(dtMs);
-            TileSprites.Add(sprite.CurrentPosition, sprite);
+            TileSprites[sprite.CurrentPosition] = sprite;
         }
-        var finishedSprites = AnimatingTileSprites.FindAll(sprite => sprite.IsFinished);
+        var finishedSprites = NonIdleTileSprites.FindAll(sprite => sprite.IsFinished);
         ResetToIdle(finishedSprites);
-        AnimatingTileSprites.RemoveAll(sprite => sprite.IsFinished);
+    }
+
+    private void UpdateIdleTiles(int dtMs)
+    {
+        foreach (var sprite in TileSprites.Values)
+        {
+            if(NonIdleTileSprites.Contains(sprite)) continue;
+            sprite.Update(dtMs);
+        }
     }
 
     private void ResetToIdle(List<ISprite> finishedSprites)
     {
         foreach (var sprite in finishedSprites)
         {
-            var staticSprite = sprite.ConvertToStatic(sprite.IdleName);
+            NonIdleTileSprites.Remove(sprite);
 
-            // reset sprite stored at pos to new static sprite
-            Vector2 currPos = staticSprite.CurrentPosition;
-            TileSprites.Remove(currPos);
-            TileSprites.Add(currPos, staticSprite);
+            ISprite idleSprite;
+            if(sprite.IdleName.Contains('-'))
+            {
+                idleSprite = sprite.ConvertToAnimated(sprite.IdleName);
+            } else
+            {
+                idleSprite = sprite.ConvertToStatic(sprite.IdleName);
+            }
+
+            TileSprites[idleSprite.CurrentPosition] = idleSprite;
         }
         finishedSprites.Clear();
     }

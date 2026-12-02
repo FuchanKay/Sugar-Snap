@@ -1,9 +1,7 @@
 using System.Linq;
+using Scripts.GameComponents;
 
 namespace Scripts.Game;
-
-using System.Collections.Generic;
-using Scripts.GameComponents;
 
 public class OpenExitSubEvent() : ILevelSubEvent
 {
@@ -27,6 +25,5 @@ public class OpenExitSubEvent() : ILevelSubEvent
         doorSprite = doorSprite.ConvertToAnimated(AnimationNames.DoorOpening);
         spriteGrid.SetObjectSprite(doorCoord, doorSprite);
         spriteGrid.StartObjectAnimation(doorCoord);
-        doorSprite.IdleName = RegionNames.OpenDoor;
     }
 }

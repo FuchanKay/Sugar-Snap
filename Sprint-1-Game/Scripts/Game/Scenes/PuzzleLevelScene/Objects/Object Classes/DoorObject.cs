@@ -7,8 +7,13 @@ public class DoorObject : IObject
         return new DoorObject
         {
             Direction = Direction,
-            IsOpen = IsOpen
+            IsOpen = IsOpen,
+            RegionName = RegionName,
         };
+    }
+    public bool Equals(IObject other)
+    {
+        return other.Id == ObjectIds.Door;
     }
     public ObjectIds Id => ObjectIds.Door;
     public Directions Direction { get; set; } = Directions.South;

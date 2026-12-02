@@ -14,6 +14,11 @@ public class BlueLizard : IEnemy, IPushable, IRotatable
             Direction = Direction
         };
     }
+    public bool Equals(IObject other)
+    {
+        return other.Id == ObjectIds.BlueLizard && Direction == other.Direction;
+    }
+
     public ObjectIds Id => ObjectIds.BlueLizard;
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
