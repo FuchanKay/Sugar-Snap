@@ -13,8 +13,4 @@ public class EmptyObject : IObject
     public Directions Direction { get; set; }
     public Coordinate Position { get; set; }
     public string RegionName => "";
-    public bool IsPushable => false;
-    public bool IsDestructible => false;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
 }

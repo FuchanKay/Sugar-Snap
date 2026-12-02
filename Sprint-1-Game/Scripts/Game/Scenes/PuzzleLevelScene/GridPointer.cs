@@ -105,12 +105,12 @@ public class GridPointer
 
     public List<IObject> GetObjectPointers(ObjectIds id)
     {
-        return new List<IObject>(ObjectReferences[id]);
+        return [.. ObjectReferences[id]];
     }
 
     public List<ITile> GetTilePointers(TileIds id)
     {
-        return new List<ITile>(TileReferences[id]);
+        return [.. TileReferences[id]];
     }
 
     public Coordinate GetPlayerCoord()

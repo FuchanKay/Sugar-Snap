@@ -28,7 +28,7 @@ public class BugRotateSubEvent() : ILevelSubEvent
 
         var grid = gridPointer.GetGrid(bugCoord);
         var gridObj = grid.Object;
-        if (gridObj.IsRotatable)
+        if (gridObj is IRotatable)
         {
             var currDirection = gridObj.Direction;
             var nextDirection = (Directions)(((int)currDirection + 1) % 4);
@@ -51,7 +51,7 @@ public class BugRotateSubEvent() : ILevelSubEvent
 
         var grid = gridPointer.GetGrid(bugCoord);
         var gridObj = grid.Object;
-        if (gridObj.IsRotatable)
+        if (gridObj is IRotatable)
         {
             var currDirection = gridObj.Direction;
             var nextDirection = (Directions)(((int)currDirection + 7) % 4);

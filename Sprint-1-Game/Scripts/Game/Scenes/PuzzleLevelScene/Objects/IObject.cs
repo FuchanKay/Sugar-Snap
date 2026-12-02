@@ -7,8 +7,4 @@ public interface IObject
     Directions Direction { get; set; }
     Coordinate Position { get; set; }
     string RegionName { get; }
-    bool IsDestructible { get; }
-    bool IsPushable { get; }
-    bool IsRotatable { get; }
-    bool IsPickable { get; }
 }

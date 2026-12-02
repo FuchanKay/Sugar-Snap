@@ -5,7 +5,7 @@ Up/Down/Left/Right
 Shooting fire
 Dead (squished?)
 */
-public class BlueLizard : IEnemy
+public class BlueLizard : IEnemy, IPushable, IRotatable
 {
     public IObject Clone()
     {
@@ -18,9 +18,5 @@ public class BlueLizard : IEnemy
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.ToIdleRegionName(Directions.South);
-    public bool IsPushable => true;
-    public bool IsDestructible => false;
-    public bool IsRotatable => true;
-    public bool IsPickable => false;
     public int Health { get; set; } = 1;
 }

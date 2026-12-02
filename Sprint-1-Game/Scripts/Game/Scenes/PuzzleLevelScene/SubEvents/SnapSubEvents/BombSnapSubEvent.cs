@@ -38,7 +38,7 @@ public class BombSnapSubEvent(List<IObject> bombs, Stack<ILevelSubEvent> subEven
                 {
                     subEventStack.Push(new EnemyDamageSubEvent(targetCoord));
                 }
-                else if (targetObj.IsDestructible)
+                else if (targetObj is IDestructible)
                 {
                     gridPointer.SetObject(targetCoord, ObjectFactory.CreateEmpty());
                     spriteGrid.RemoveObjectSprite(targetCoord);

@@ -94,7 +94,7 @@ public class DirectionalInputSubEvent(Directions direction) : ILevelSubEvent
 
         var destinationPlus1ObjectIsEmpty = destinationPlus1Object.Id == ObjectIds.Empty;
 
-        return destinationObject.IsPushable && destinationTile.IsWalkable && destinationPlus1ObjectIsEmpty;
+        return destinationObject is IPushable && destinationTile.IsWalkable && destinationPlus1ObjectIsEmpty;
     }
 
     private static bool CoordIsWithinBounds(Coordinate coord, int width, int height)

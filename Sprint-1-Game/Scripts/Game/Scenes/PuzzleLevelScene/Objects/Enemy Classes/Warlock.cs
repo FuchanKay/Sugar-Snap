@@ -4,7 +4,7 @@ namespace Scripts.Game;
 Idle
 Hands raised to do magic?
 */
-public class Warlock : IEnemy
+public class Warlock : IEnemy, IPushable
 {
     public IObject Clone()
     {
@@ -17,10 +17,6 @@ public class Warlock : IEnemy
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.Warlock;
-    public bool IsPushable => true;
-    public bool IsDestructible => true;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
 
     public int Health { get; set; } = 1;
 }

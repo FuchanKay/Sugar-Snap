@@ -15,8 +15,4 @@ public class KeyObject : IObject
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.Key;
-    public bool IsPushable => false;
-    public bool IsDestructible => false;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
 }

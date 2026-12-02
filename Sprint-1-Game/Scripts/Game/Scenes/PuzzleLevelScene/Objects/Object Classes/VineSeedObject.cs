@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class VineSeedObject() : IObject
+public class VineSeedObject() : IObject, IPushable, IDestructible
 {
     public IObject Clone()
     {
@@ -13,9 +13,5 @@ public class VineSeedObject() : IObject
     public Directions Direction { get; set; }
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.VineSeed;
-    public bool IsPushable => true;
-    public bool IsDestructible => true;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
 
 }

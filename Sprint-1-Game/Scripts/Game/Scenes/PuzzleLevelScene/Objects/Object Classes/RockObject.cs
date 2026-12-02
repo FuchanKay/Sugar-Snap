@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class RockObject() : IObject
+public class RockObject() : IObject, IPushable, IDestructible
 {
     public IObject Clone()
     {
@@ -15,9 +15,5 @@ public class RockObject() : IObject
     public Coordinate Position { get; set; }
     public string RegionName { get; set; }
     public string TextureName { get; set; }
-    public bool IsPushable => true;
-    public bool IsDestructible => true;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
 
 }

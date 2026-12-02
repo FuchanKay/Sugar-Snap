@@ -6,7 +6,7 @@ Shooting fire
 Dead (squished?)
 */
 
-public class RedLizard : IEnemy
+public class RedLizard : IEnemy, IPushable, IRotatable
 {
     public IObject Clone()
     {
@@ -19,10 +19,6 @@ public class RedLizard : IEnemy
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.ToIdleRegionName(Directions.South);
-    public bool IsPushable => true;
-    public bool IsDestructible => false;
-    public bool IsRotatable => true;
-    public bool IsPickable => false;
 
     public int Health { get; set; } = 1;
 }

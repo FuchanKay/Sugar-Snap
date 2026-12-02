@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class TimedBombObject : IObject
+public class TimedBombObject : IObject, IPushable, ICollectable
 {
     public IObject Clone()
     {
@@ -15,9 +15,5 @@ public class TimedBombObject : IObject
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.TimedBomb;
     public int TimeRemaining { get; set; } = 3;
-    public bool IsPushable => true;
-    public bool IsDestructible => false;
-    public bool IsRotatable => false;
-    public bool IsPickable => true;
 
 }

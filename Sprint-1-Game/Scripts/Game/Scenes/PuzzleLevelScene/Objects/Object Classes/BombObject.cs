@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class BombObject : IObject
+public class BombObject : IObject, IPushable, ICollectable
 {
     public IObject Clone()
     {
@@ -13,9 +13,5 @@ public class BombObject : IObject
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.Bomb;
-    public bool IsPushable => true;
-    public bool IsDestructible => false;
-    public bool IsRotatable => false;
-    public bool IsPickable => true;
 
 }

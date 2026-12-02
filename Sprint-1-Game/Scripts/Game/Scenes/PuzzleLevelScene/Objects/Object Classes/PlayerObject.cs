@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class PlayerObject : IObject
+public class PlayerObject : IObject, IRotatable
 {
     public IObject Clone()
     {
@@ -13,9 +13,5 @@ public class PlayerObject : IObject
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.ToIdleRegionName(Directions.South);
-    public bool IsPushable => false;
-    public bool IsDestructible => false;
-    public bool IsRotatable => true;
-    public bool IsPickable => false;
 
 }

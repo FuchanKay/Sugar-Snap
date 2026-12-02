@@ -18,10 +18,6 @@ public class Skeleton : IEnemy
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
     public string RegionName => RegionNames.Skeleton;
-    public bool IsPushable => true;
-    public bool IsDestructible => true;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
 
     public int Health { get; set; } = 1;
 }

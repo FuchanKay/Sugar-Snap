@@ -93,7 +93,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
             {
                 subEventStack.Push(new EnemyDamageSubEvent(dirCoord));
             }
-            else if (dirGrid.Object.IsDestructible)
+            else if (dirGrid.Object is IDestructible)
             {
                 gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
                 spriteGrid.RemoveObjectSprite(dirCoord);
@@ -103,7 +103,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
             dirGrid = gridPointer.GetGrid(dirCoord);
         }
 
-        if (dirGrid.Object.IsDestructible)
+        if (dirGrid.Object is IDestructible)
         {
             gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
             spriteGrid.RemoveObjectSprite(dirCoord);
@@ -130,7 +130,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack, Lis
         Stack<Coordinate> lineOfSight = Pathfinder.GetLineOfSight(gridPointer, lizardCoord, lizardDirection);
         var currentObjAhead = gridPointer.GetObject(lineOfSight.Peek());
         var seesPlayer = currentObjAhead.Id == ObjectIds.Player;
-        var seesDestructible = currentObjAhead.IsDestructible;
+        var seesDestructible = currentObjAhead is IDestructible;
         var seesEnemy = currentObjAhead is IEnemy && currentObjAhead.Id != ObjectIds.RedLizard;
 
         var lizardSprite = spriteGrid.GetObjectSprite(lizardCoord);
