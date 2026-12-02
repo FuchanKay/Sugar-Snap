@@ -33,4 +33,9 @@ public class LevelNameTextBox()
     {
         return TextBox.IsFocused;
     }
+
+    public string GetLevelName()
+    {
+        return TextBox.Text;
+    }
 }

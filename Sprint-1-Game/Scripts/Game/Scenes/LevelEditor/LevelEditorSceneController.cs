@@ -120,6 +120,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             sceneManager.PlayLevel(CurrentGrid, Context);
         }
+        else if (buttonInput.IsPressed(InputNames.Save))
+        {
+            Save();
+        }
         if (buttonInput.IsReleased(InputNames.Undo))
         {
             UndoBufferTimerMs = UndoRedoBufferMs;
@@ -160,7 +164,15 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
     private void Save()
     {
-        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+        if (string.IsNullOrWhiteSpace(LevelNameTextBox.GetLevelName()))
+        {
+            System.Console.WriteLine("Level name cannot be empty. Please enter a valid level name.");
+        } 
+        else
+        {
+            Context.LevelName = LevelNameTextBox.GetLevelName();
+            LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+        }
     }
 
     private void InitLevelEditorGrid()
