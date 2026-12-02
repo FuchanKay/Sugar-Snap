@@ -113,6 +113,16 @@ public class GridPointer
         return [.. TileReferences[id]];
     }
 
+    public IObject GetPlayer()
+    {
+        var playerPointers = ObjectReferences[ObjectIds.Player];
+        foreach (var coordToObj in playerPointers)
+        {
+            return coordToObj;
+        }
+        throw new ArgumentException("Player could not be found");
+    }
+
     public Coordinate GetPlayerCoord()
     {
         var playerPointers = ObjectReferences[ObjectIds.Player];
