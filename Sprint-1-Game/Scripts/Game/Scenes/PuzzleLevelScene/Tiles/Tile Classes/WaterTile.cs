@@ -14,7 +14,7 @@ public class WaterTile : ITile
         return other.Id == TileIds.Water;
     }
     public TileIds Id => TileIds.Water;
-    public string RegionName => RegionNames.WaterTile;
+    public string RegionName => AnimationNames.WaterIdle;
     public bool IsWalkable => false;
     public bool IsRotatable => false;
     public Directions Direction { get; set; }

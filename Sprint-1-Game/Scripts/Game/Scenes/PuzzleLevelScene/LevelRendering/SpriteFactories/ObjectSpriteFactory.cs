@@ -34,8 +34,8 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
                 spriteScale = context.GridScale * 4.0f;
                 break;
             case ObjectIds.Player:
-                sprite = new StaticSprite(textureAtlas);
-                regionName = RegionNames.ToIdleRegionName(obj.Direction);
+                sprite = new AnimatedSprite(textureAtlas);
+                regionName = AnimationNames.ToPlayerIdleAnimationName(obj.Direction);
                 sprite.Texture = textureAtlas.GetTexture(TextureNames.Player);
                 spriteScale = context.GridScale * 4.0f;
                 break;
@@ -62,10 +62,10 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
             case ObjectIds.Door:
                 sprite = new StaticSprite(textureAtlas);
                 var door = obj as DoorObject;
-                if (door.IsOpen) regionName = RegionNames.OpenDoor;
-                else regionName = RegionNames.ClosedDoor;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Door);
-                spriteScale = context.GridScale * 12.0f;
+                if (door.IsOpen) sprite = new AnimatedSprite(textureAtlas);
+                regionName = door.RegionName;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
+                spriteScale = context.GridScale * 4.0f;
                 break;
             case ObjectIds.TimedBomb:
                 sprite = new StaticSprite(textureAtlas);
@@ -97,8 +97,8 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
                 spriteScale = context.GridScale * 4.0f;
                 break;
             case ObjectIds.Bat:
-                sprite = new StaticSprite(textureAtlas);
-                regionName = RegionNames.Bat;
+                sprite = new AnimatedSprite(textureAtlas);
+                regionName = AnimationNames.BatFly;
                 sprite.Texture = textureAtlas.GetTexture(TextureNames.Bat);
                 spriteScale = context.GridScale * 8.0f;
                 break;
@@ -125,7 +125,10 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
         sprite.SetTargetPosition(coord);
 
         sprite.LayerDepth = ObjectLayerDepth;
-        if (obj.Id == ObjectIds.Door) sprite.LayerDepth = 0.45f;
+        if (obj.Id == ObjectIds.Door) {
+            sprite.LayerDepth = 0.45f;
+            sprite.IdleName = AnimationNames.OpenDoorIdle;
+        }
         sprite.Scale = spriteScale;
 
         return sprite;

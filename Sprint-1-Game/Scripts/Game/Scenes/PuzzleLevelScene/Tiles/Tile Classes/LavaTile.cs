@@ -14,7 +14,7 @@ public class LavaTile : ITile
         return other.Id == TileIds.Lava;
     }
     public TileIds Id => TileIds.Lava;
-    public string RegionName => RegionNames.LavaTile;
+    public string RegionName => AnimationNames.LavaIdle;
     public bool IsWalkable => false;
     public bool IsRotatable => false;
 

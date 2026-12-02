@@ -136,8 +136,8 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
 
     public bool IsIdle()
     {
-        bool animObjEmpty = ObjectSpriteManager.AnimatingObjectSprites.Count == 0;
-        bool animTileEmpty = TileSpriteManager.AnimatingTileSprites.Count == 0;
+        bool animObjEmpty = ObjectSpriteManager.NonIdleObjectSprites.Count == 0;
+        bool animTileEmpty = TileSpriteManager.NonIdleTileSprites.Count == 0;
         bool animEffectsEmpty = EffectSpriteManager.AnimatingEffectSprites.Count == 0;
 
         bool iteratingEffectsEmpty = EffectSpriteManager.IteratingEffectSprites.Count == 0;

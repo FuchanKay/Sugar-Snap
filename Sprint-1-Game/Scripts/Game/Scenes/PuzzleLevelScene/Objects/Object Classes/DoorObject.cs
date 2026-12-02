@@ -7,7 +7,8 @@ public class DoorObject : IObject
         return new DoorObject
         {
             Direction = Direction,
-            IsOpen = IsOpen
+            IsOpen = IsOpen,
+            RegionName = RegionName,
         };
     }
     public bool Equals(IObject other)
@@ -16,7 +17,7 @@ public class DoorObject : IObject
     }
     public ObjectIds Id => ObjectIds.Door;
     public Directions Direction { get; set; } = Directions.South;
-    public string RegionName => RegionNames.ClosedDoor;
+    public string RegionName {get; set;}
     public bool IsPushable => false;
     public bool IsDestructible => false;
     public bool IsRotatable => false;
