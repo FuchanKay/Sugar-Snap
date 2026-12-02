@@ -9,6 +9,12 @@ public class InputLoader (IInputManager buttonManager, IInputManager mouseManage
 
     public void MapDefaultInputs()
     {
+        MapDefaultKeyInputs();
+        MapDefaultMouseInputs();
+    }
+
+    private void MapDefaultKeyInputs()
+    {
         ButtonInput.MapInput(InputNames.MoveNorth, (int)Keys.W);
         ButtonInput.MapInput(InputNames.MoveEast, (int)Keys.D);
         ButtonInput.MapInput(InputNames.MoveSouth, (int)Keys.S);
@@ -47,7 +53,10 @@ public class InputLoader (IInputManager buttonManager, IInputManager mouseManage
         ButtonInput.MapInput(InputNames.UseItem1, (int)Keys.D1);
         ButtonInput.MapInput(InputNames.UseItem2, (int)Keys.D2);
         ButtonInput.MapInput(InputNames.UseItem3, (int)Keys.D3);
+    }
 
+    private void MapDefaultMouseInputs()
+    {
         MouseInput.MapInput(InputNames.Select, (int)MouseButtons.Left);
         MouseInput.MapInput(InputNames.EraserBrushMode, (int)MouseButtons.Right);
     }

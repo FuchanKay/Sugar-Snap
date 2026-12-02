@@ -6,8 +6,10 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : IL
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        if (!gridPointer.EnemyReferences.Contains(gridPointer.GetObject(enemyCoord))) return;
-        var enemy = gridPointer.GetObject(enemyCoord) as IEnemy;
+        var obj = gridPointer.GetObject(enemyCoord);
+        if (!gridPointer.EnemyReferences.Contains(obj)) return;
+        
+        var enemy = obj as IEnemy;
         enemy.Health--;
         if (enemy.Health == 0)
         {

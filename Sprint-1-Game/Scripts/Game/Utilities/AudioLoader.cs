@@ -10,8 +10,13 @@ public class AudioLoader (ContentManager content, IAudioManager audioManager)
 
     public void LoadAudio()
     {
-        AudioManager.MapSound(SoundNames.Snap, content.Load<SoundEffect>(FileNames.SnapAudio), 1.0f);
-        AudioManager.MapSong(SoundNames.Song, content.Load<Song>(FileNames.SongAudio), 0.2f);
+       MapSounds();
+       MapSongs();
+    }
+
+    private void MapSounds()
+    {
+         AudioManager.MapSound(SoundNames.Snap, content.Load<SoundEffect>(FileNames.SnapAudio), 1.0f);
         AudioManager.MapSound(SoundNames.Explosion, content.Load<SoundEffect>(FileNames.ExplosionAudio), 0.75f);
         AudioManager.MapSound(SoundNames.Pickup, content.Load<SoundEffect>(FileNames.PickupAudio), 0.75f);
         AudioManager.MapSound(SoundNames.Slash, content.Load<SoundEffect>(FileNames.SlashAudio), 0.75f);
@@ -22,5 +27,9 @@ public class AudioLoader (ContentManager content, IAudioManager audioManager)
         AudioManager.MapSound(SoundNames.StoneScrape, content.Load<SoundEffect>(FileNames.StoneScrapeAudio), 0.75f);
         AudioManager.MapSound(SoundNames.Death, content.Load<SoundEffect>(FileNames.DeathAudio), 0.5f);
     }
-
+    
+    private void MapSongs()
+    {
+        AudioManager.MapSong(SoundNames.Song, content.Load<Song>(FileNames.SongAudio), 0.2f);
+    }
 }

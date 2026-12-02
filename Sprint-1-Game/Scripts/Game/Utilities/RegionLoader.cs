@@ -5,13 +5,23 @@ public class RegionLoader (ITextureAtlas textureAtlas)
     private ITextureAtlas TextureAtlas { get; } = textureAtlas;
     public void AddRegions()
     {
-        // idle
+        AddIdleRegions();
+        AddTileRegions();
+        AddObjectregions();
+        AddEffectRegions();
+        AddEnemyRegions();
+    }
+
+    private void AddIdleRegions()
+    {
         TextureAtlas.AddRegion(RegionNames.IdleNorth, 3, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.IdleSouth, 7, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.IdleEast, 1, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.IdleWest, 5, 0, 64, 64);
+    }
 
-        // tiles
+    private void AddTileRegions()
+    {
         TextureAtlas.AddRegion(RegionNames.DirtTile, 0, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.BrickTile, 3, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.MossyBrickTile, 4, 0, 64, 64);
@@ -26,7 +36,10 @@ public class RegionLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddRegion(RegionNames.InventorySlot, 3, 5, 64, 64);
 
         TextureAtlas.AddRegion(RegionNames.IceTile, 0, 0, 602, 602);
+    }
 
+    private void AddObjectregions()
+    {
         // objects
         TextureAtlas.AddRegion(RegionNames.Rock, 0, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.Pumpkin, 1, 0, 64, 64);
@@ -48,11 +61,16 @@ public class RegionLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddRegion(RegionNames.Bomb, 0, 0, 256, 256);
         TextureAtlas.AddRegion(RegionNames.TimedBomb, 0, 0, 256, 256);
         TextureAtlas.AddRegion(RegionNames.Key, 0, 0, 512, 512);
+    }
 
-        // effects
+    private void AddEffectRegions()
+    {
         TextureAtlas.AddRegion(RegionNames.LaserBeam, 4, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.Explosion, 2, 0, 105, 96);
+    }
 
+    private void AddEnemyRegions()
+    {
         // lizard mouth open states
         TextureAtlas.AddRegion(RegionNames.LizardMouthOpenWest, 0, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.LizardMouthOpenNorth, 1, 2, 64, 64);
