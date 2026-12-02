@@ -51,7 +51,8 @@ public class Pathfinder()
         List<Directions> validDirections = [];
         foreach (var direction in directions)
         {
-            var targetGrid = gridPointer.GetGrid(coord + Coordinate.ToCoordinate(direction));
+            var targetCoord = coord + Coordinate.ToCoordinate(direction);
+            var targetGrid = gridPointer.GetGrid(targetCoord);
             if (CanMove(targetGrid))
             {
                 validDirections.Add(direction);
@@ -74,8 +75,8 @@ public class Pathfinder()
         List<Coordinate> validCoordinates = [];
         foreach (var direction in directions)
         {
-            var targetGrid = gridPointer.GetGrid(coord + Coordinate.ToCoordinate(direction));
             var targetCoord = coord + Coordinate.ToCoordinate(direction);
+            var targetGrid = gridPointer.GetGrid(targetCoord);
             if (CanMoveTowardPlayer(targetGrid))
             {
                 validCoordinates.Add(targetCoord);
