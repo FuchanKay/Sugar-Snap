@@ -79,7 +79,5 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
         {
             movedObjects.Remove(enemyCoord);
         }
-
-        var destinationCoord = enemyCoord + Coordinate.ToCoordinate(direction);
     }
 }
