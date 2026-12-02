@@ -28,7 +28,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
 
         foreach (var redLizard in redLizards)
         {
-            if (ShouldLaserBlast(spriteGrid, gridPointer, levelStateHistory, redLizard.Position))
+            if (ShouldLaserBlast(spriteGrid, gridPointer, redLizard.Position))
             {
                 LaserBlastAttack(spriteGrid, gridPointer, redLizard.Position, EffectIds.RedLaserBeam, audioManager);
             }
