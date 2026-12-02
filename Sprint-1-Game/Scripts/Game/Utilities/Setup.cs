@@ -15,7 +15,9 @@ public class Setup(ContentManager content, GameWindow window)
     private UIFontAtlas UIFontAtlas = new(content);
     private AudioLoader AudioLoader;
     private InputLoader InputLoader;
-    private GraphicsLoader GraphicsLoader;
+    private TextureLoader TextureLoader;
+    private AnimationLoader AnimationLoader;
+    private RegionLoader RegionLoader;
     public void Initialize(out SceneManager sceneManager)
     {
         ButtonInput = new KeyboardInputManager();
@@ -27,9 +29,13 @@ public class Setup(ContentManager content, GameWindow window)
 
         AudioLoader = new AudioLoader(content, AudioManager);
         InputLoader = new InputLoader(ButtonInput, MouseInput);
-        GraphicsLoader = new GraphicsLoader(TextureAtlas);
+        TextureLoader = new TextureLoader(TextureAtlas);
+        AnimationLoader = new AnimationLoader(TextureAtlas);
+        RegionLoader = new RegionLoader(TextureAtlas);
 
         AddFont();
+        AnimationLoader.AddAnimations();
+        RegionLoader.AddRegions();
         sceneManager = new(ButtonInput, MouseInput, AudioManager, ShaderManager, TextureAtlas, UIFontAtlas, window);
         sceneManager.Init();
     }
@@ -38,7 +44,7 @@ public class Setup(ContentManager content, GameWindow window)
     {
         AudioLoader.LoadAudio();
         InputLoader.MapDefaultInputs();
-        GraphicsLoader.LoadGraphics();
+        TextureLoader.BindAllTextures();
         LoadEffects();
     }
 
