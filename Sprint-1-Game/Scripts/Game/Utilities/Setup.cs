@@ -88,12 +88,19 @@ public class Setup(ContentManager content, GameWindow window)
 
     private void AddAnimations()
     {
+        // player idle states
+        int idleDelay = 500;
+        TextureAtlas.AddAnimation(AnimationNames.IdleSouth, 2, 6, 2, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.IdleEast, 3, 6, 2, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.IdleNorth, 4, 6, 2, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.IdleWest, 5, 6, 2, 64, 64, idleDelay);
+
         // walk
         int walkDelay = 50;
-        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkNorth, 6, 0, 6, 64, 64, walkDelay);
-        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkSouth, 7, 0, 6, 64, 64, walkDelay);
-        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkEast, 4, 0, 6, 64, 64, walkDelay);
-        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkWest, 5, 0, 6, 64, 64, walkDelay);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkNorth, 4, 0, 6, 64, 64, walkDelay);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkSouth, 5, 0, 6, 64, 64, walkDelay);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkEast, 2, 0, 6, 64, 64, walkDelay);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerWalkWest, 3, 0, 6, 64, 64, walkDelay);
 
         // snap
         TextureAtlas.AddAnimation(AnimationNames.PlayerSnap, 8, 0, 6, 64, 64);
@@ -113,25 +120,42 @@ public class Setup(ContentManager content, GameWindow window)
 
         // push
         int pushFrames = 4;
-        TextureAtlas.AddAnimation(AnimationNames.PlayerPushNorth, 3, 4, pushFrames, 64, 64);
-        TextureAtlas.AddAnimation(AnimationNames.PlayerPushSouth, 3, 0, pushFrames, 64, 64);
-        TextureAtlas.AddAnimation(AnimationNames.PlayerPushEast, 2, 0, pushFrames, 64, 64);
-        TextureAtlas.AddAnimation(AnimationNames.PlayerPushWest, 2, 4, pushFrames, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerPushNorth, 7, 4, pushFrames, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerPushSouth, 7, 0, pushFrames, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerPushEast, 6, 0, pushFrames, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.PlayerPushWest, 6, 4, pushFrames, 64, 64);
 
         // tiles
+        int tileIdleDelay = 600;
+        TextureAtlas.AddAnimation(AnimationNames.GrassTileIdle, 0, 1, 2, 64, 64, idleDelay);
+
+        TextureAtlas.AddAnimation(AnimationNames.PumpkinSeedTileIdle, 1, 0, 2, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.VineSeedTileIdle, 1, 2, 2, 64, 64, idleDelay);
+
+        TextureAtlas.AddAnimation(AnimationNames.BugTileIdle, 2, 1, 2, 64, 64, 300);
         TextureAtlas.AddAnimation(AnimationNames.BugTileRotate, 2, 0, rotateFrames, 64, 64, rotateDelay);
-        TextureAtlas.AddAnimation(AnimationNames.BugTileRotateCC, 2, 2, rotateFrames, 64, 64, rotateDelay);
+        TextureAtlas.AddAnimation(AnimationNames.CCBugTileIdle, 2, 4, 2, 64, 64, 300);
+        TextureAtlas.AddAnimation(AnimationNames.BugTileRotateCC, 2, 3, rotateFrames, 64, 64, rotateDelay);
+
+        TextureAtlas.AddAnimation(AnimationNames.LavaIdle, 3, 3, 3, 64, 64, tileIdleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.WaterIdle, 4, 0, 3, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.WaterBoulderIdle, 4, 3, 3, 64, 64, tileIdleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.WaterPumpkinIdle, 5, 0, 3, 64, 64, tileIdleDelay);
+
+        // objects
         TextureAtlas.AddAnimation(AnimationNames.PumpkinGrowth, 1, 0, 6, 64, 64, 125);
 
         // effects
         TextureAtlas.AddAnimation(AnimationNames.Explosion, 0, 0, 4, 105, 96);
-        TextureAtlas.AddAnimation(AnimationNames.Slash, 0, 0, 6, 102, 440, 50);
         TextureAtlas.AddAnimation(AnimationNames.LavaSplash, 1, 0, 6, 64, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.WaterSplash, 0, 0, 6, 64, 64);
-        //door open
-        TextureAtlas.AddAnimation(AnimationNames.DoorOpening, 0, 0, 5, 15, 27, 100);
+        TextureAtlas.AddAnimation(AnimationNames.Slash, 2, 0, 6, 64, 64, 30);
 
-        TextureAtlas.AddAnimation(AnimationNames.BatFly, 0, 0, 4, 40, 44, 60);
+        //door open
+        TextureAtlas.AddAnimation(AnimationNames.DoorOpening, 3, 1, 4, 64, 64, 150);
+        TextureAtlas.AddAnimation(AnimationNames.OpenDoorIdle, 3, 4, 2, 64, 64, idleDelay);
+
+        TextureAtlas.AddAnimation(AnimationNames.BatFly, 0, 0, 4, 40, 44, 75);
 
         TextureAtlas.AddAnimation(AnimationNames.FrogJumpSouth, 0, 0, 3, 32, 32, 80);
         TextureAtlas.AddAnimation(AnimationNames.FrogJumpWest, 1, 0, 3, 32, 32, 80);
@@ -146,7 +170,7 @@ public class Setup(ContentManager content, GameWindow window)
 
     private void AddRegions()
     {
-        // player
+        // idle
         TextureAtlas.AddRegion(RegionNames.IdleNorth, 3, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.IdleSouth, 7, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.IdleEast, 1, 0, 64, 64);
@@ -154,27 +178,17 @@ public class Setup(ContentManager content, GameWindow window)
 
         // tiles
         TextureAtlas.AddRegion(RegionNames.DirtTile, 0, 0, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.GrassTile, 1, 0, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.BrickTile, 2, 0, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.MossyBrickTile, 3, 0, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.BrickTile, 3, 0, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.MossyBrickTile, 4, 0, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.IceTile, 5, 0, 64, 64);
 
-        TextureAtlas.AddRegion(RegionNames.PumpkinSeedTile, 0, 1, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.VineSeedTile, 1, 1, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.VineStartTile, 2, 1, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.VineTile, 3, 1, 64, 64);
-
-        TextureAtlas.AddRegion(RegionNames.BugTile, 1, 2, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.BugTileCC, 3, 2, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.VineStartTile, 4, 1, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.VineTile, 5, 1, 64, 64);
 
         TextureAtlas.AddRegion(RegionNames.PitTile, 0, 3, 64, 64);
         TextureAtlas.AddRegion(RegionNames.BoulderPitTile, 1, 3, 64, 64);
         TextureAtlas.AddRegion(RegionNames.PumpkinPitTile, 2, 3, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.LavaTile, 3, 3, 64, 64);
-
-        TextureAtlas.AddRegion(RegionNames.WaterTile, 0, 4, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.BoulderWaterTile, 1, 4, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.PumpkinWaterTile, 2, 4, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.InventorySlot, 3, 4, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.InventorySlot, 3, 5, 64, 64);
 
         TextureAtlas.AddRegion(RegionNames.IceTile, 0, 0, 602, 602);
 
@@ -184,6 +198,7 @@ public class Setup(ContentManager content, GameWindow window)
         TextureAtlas.AddRegion(RegionNames.VineSeed, 2, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.PumpkinSeed, 3, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.InvertedCornerWall, 4, 0, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.SingleStandaloneWall, 5, 0, 64, 64);
 
         TextureAtlas.AddRegion(RegionNames.CornerWall, 0, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.Wall, 1, 2, 64, 64);
@@ -193,18 +208,15 @@ public class Setup(ContentManager content, GameWindow window)
         TextureAtlas.AddRegion(RegionNames.StandaloneWallCorner, 5, 2, 64, 64);
 
         TextureAtlas.AddRegion(RegionNames.StandaloneWallCap, 0, 3, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.SingleStandaloneWall, 1, 3, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.ClosedDoor, 1, 3, 64, 64);
 ;
         TextureAtlas.AddRegion(RegionNames.Bomb, 0, 0, 256, 256);
         TextureAtlas.AddRegion(RegionNames.TimedBomb, 0, 0, 256, 256);
         TextureAtlas.AddRegion(RegionNames.Key, 0, 0, 512, 512);
-        TextureAtlas.AddRegion(RegionNames.ClosedDoor, 0, 0, 15, 27);
-        TextureAtlas.AddRegion(RegionNames.OpenDoor, 4, 0, 15, 27);
 
         // effects
         TextureAtlas.AddRegion(RegionNames.LaserBeam, 4, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.Explosion, 2, 0, 105, 96);
-        TextureAtlas.AddRegion(RegionNames.Slash, 0, 0, 102, 440);
 
         // lizard mouth open states
         TextureAtlas.AddRegion(RegionNames.LizardMouthOpenWest, 0, 2, 64, 64);
@@ -235,14 +247,11 @@ public class Setup(ContentManager content, GameWindow window)
         TextureAtlas.AddTexture(TextureNames.Player, FileNames.PlayerTexture);
         TextureAtlas.AddTexture(TextureNames.CreditsSprout, FileNames.CreditsSproutTexture);
         TextureAtlas.AddTexture(TextureNames.TileSprites, FileNames.TileTextures);
-        TextureAtlas.AddTexture(TextureNames.IceSprite, FileNames.IcePlaceholder);
         TextureAtlas.AddTexture(TextureNames.ObjectSprites, FileNames.ObjectTextures);
         TextureAtlas.AddTexture(TextureNames.Wall, FileNames.WallTexture);
-        TextureAtlas.AddTexture(TextureNames.Door, FileNames.DoorTexture);
         TextureAtlas.AddTexture(TextureNames.Bomb, FileNames.BombTexture);
         TextureAtlas.AddTexture(TextureNames.Key, FileNames.KeyTexture);
         TextureAtlas.AddTexture(TextureNames.Explosion, FileNames.ExplosionTexture);
-        TextureAtlas.AddTexture(TextureNames.Slash, FileNames.SlashTexture);
 
         TextureAtlas.AddTexture(TextureNames.Skeleton, FileNames.SkeletonTexture);
         TextureAtlas.AddTexture(TextureNames.Warlock, FileNames.WarlockTexture);

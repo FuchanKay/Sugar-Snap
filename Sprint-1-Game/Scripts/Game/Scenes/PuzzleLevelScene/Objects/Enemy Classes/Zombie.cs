@@ -9,6 +9,10 @@ public class Zombie : IEnemy
             Direction = Direction
         };
     }
+    public bool Equals(IObject other)
+    {
+        return other.Id == ObjectIds.Zombie;
+    }
     public ObjectIds Id => ObjectIds.Zombie;
     public Directions Direction { get; set; } = Directions.East;
     public string RegionName => RegionNames.ToZombieIdleRegionName(Directions.East);

@@ -7,11 +7,9 @@ public class FileNames
     public readonly static string LevelEditorButtonTexture = "Images/level-editor-button";
 
     public readonly static string TileTextures = "Images/tile-sprites";
-    public readonly static string IcePlaceholder = "Images/iceTile";
     public readonly static string ObjectTextures = "Images/object-sprites";
     public readonly static string EffectTextures = "Images/effect-sprites";
     public readonly static string WallTexture = "Images/stonewall";
-    public readonly static string DoorTexture = "Images/door";
     public readonly static string PlayerTexture = "Images/player-sprites";
     public readonly static string CreditsSproutTexture = "Images/player-heart-credits";
     public readonly static string BombTexture = "Images/bomb";

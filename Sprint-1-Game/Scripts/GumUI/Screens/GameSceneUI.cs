@@ -1,16 +1,6 @@
-using Gum.Converters;
-using Gum.DataTypes;
-using Gum.Managers;
-using Gum.Wireframe;
-using GUMProject.Components.GameUI;
-using GUMProject.Components.GameUI.Pieces;
-using GUMProject.Screens;
 using GUMProject.Setups;
-using Microsoft.Xna.Framework;
-using RenderingLibrary.Graphics;
 using Scripts.Game;
 using System;
-using System.Linq;
 
 namespace GUMProject.Screens
 {
@@ -30,7 +20,7 @@ namespace GUMProject.Screens
         }
         private void SetSlotFromLevel()
         {
-            LevelStateHistory levelStateHistory = PuzzleLevel.LevelStateHistory;
+            LevelState levelStateHistory = PuzzleLevel.CurrentLevelState;
             InventoryManager currentInventoryData = levelStateHistory.InventoryManager;
 
             for(int i = 0; i < 3; i++)
@@ -48,7 +38,7 @@ namespace GUMProject.Screens
             Clock += dtMs;
             TimeSpan formattedClock = TimeSpan.FromMilliseconds(Clock);
             GameSceneHUDInstance.TimeMenuInstance.TimeText = $"{formattedClock:hh\\:mm\\:ss}";
-            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.LevelStateHistory.GridPointer.EnemyCollection.Count}";
+            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.CurrentLevelState.GridPointer.EnemyCollection.Count}";
 
         }
     }

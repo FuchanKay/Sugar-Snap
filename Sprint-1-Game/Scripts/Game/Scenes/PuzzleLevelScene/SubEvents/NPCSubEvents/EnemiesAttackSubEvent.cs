@@ -42,7 +42,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
         {
             spriteGrid.PlayEffect(EffectIds.Slash, playerCoord);
             audioManager.PlaySound(SoundNames.Slash);
-            subEventStack.Push(new PlayerDeathSubEvent());
+            subEventStack.Push(new PlayerDeathSubEvent(EffectIds.PlayerDeath));
         }
     }
     private void AttackFront(Coordinate enemyCoord, GridPointer gridPointer, SpriteGrid spriteGrid, IAudioManager audioManager)
@@ -55,7 +55,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
         {
             spriteGrid.PlayEffect(EffectIds.Slash, targetCoord);
             audioManager.PlaySound(SoundNames.Slash);
-            subEventStack.Push(new PlayerDeathSubEvent());
+            subEventStack.Push(new PlayerDeathSubEvent(EffectIds.PlayerDeath));
         }
     }
 
@@ -83,18 +83,18 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
         }
 
         var laserImpactEffect = EffectIds.RedLaserImpact;
-        if (lizard.Id == ObjectIds.BlueLizard) laserImpactEffect = EffectIds.BlueLaserImpact;
+        if (laserColorId == EffectIds.BlueFire) laserImpactEffect = EffectIds.BlueLaserImpact;
         spriteGrid.AddIterableEffectSprite(laserImpactEffect, startDirCoord, dirCoord, 0);
         spriteGrid.StartIterableEffect(startDirCoord);
         audioManager.PlaySound(SoundNames.LaserBeam);
 
         if (dirGrid.Object.Id == ObjectIds.Player)
         {
-            subEventStack.Push(new PlayerDeathSubEvent());
+            subEventStack.Push(new PlayerDeathSubEvent(EffectIds.PlayerDeath));
         }
         else if (dirGrid.Object is IEnemy)
         {
-            subEventStack.Push(new EnemyDamageSubEvent(dirCoord));
+            subEventStack.Push(new EnemyDamageSubEvent(dirCoord, EffectIds.EnemyDeath));
         }
         else if (dirGrid.Object.IsDestructible)
         {
