@@ -17,6 +17,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private GridPointer CurrentGrid = new();
     private SpriteGrid SpriteGrid;
     private LevelEditorPalette LevelEditorPalette;
+    private LevelNameTextBox LevelNameTextBox;
     
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
@@ -48,6 +49,12 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     public void Update(int dtMs)
     {
         SpriteGrid.Update(dtMs);
+
+        if (LevelNameTextBox.IsFocused())
+        {
+            return;
+        }
+
         Brush.Update(dtMs);
 
         var objCoord = Coordinate.Zero;
@@ -113,6 +120,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             sceneManager.PlayLevel(CurrentGrid, Context);
         }
+        else if (buttonInput.IsPressed(InputNames.Save))
+        {
+            Save();
+        }
         if (buttonInput.IsReleased(InputNames.Undo))
         {
             UndoBufferTimerMs = UndoRedoBufferMs;
@@ -151,6 +162,19 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Brush.Init(CurrentGrid);
     }
 
+    private void Save()
+    {
+        if (string.IsNullOrWhiteSpace(LevelNameTextBox.GetLevelName()))
+        {
+            System.Console.WriteLine("Level name cannot be empty. Please enter a valid level name.");
+        } 
+        else
+        {
+            Context.LevelName = LevelNameTextBox.GetLevelName();
+            LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+        }
+    }
+
     private void InitLevelEditorGrid()
     {
         CurrentGrid.Init();
@@ -168,9 +192,11 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
     private void InitUI()
     {
+        Gum.GumService.Default.Root.Children.Clear();
         LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
         LevelEditorPalette.Init();
-        Gum.GumService.Default.Root.Children.Clear();
         LevelEditorPalette.CreateLevelEditorPanel();
+        LevelNameTextBox = new();
+        LevelNameTextBox.CreateLevelNameTextBox();
     }
 }
