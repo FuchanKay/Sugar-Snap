@@ -5,20 +5,19 @@ using Scripts.GameComponents;
 using System;
 using System.Collections.Generic;
 
-public class TimedBombSnapSubEvent(List<Coordinate> timedBombCoords, Stack<ILevelSubEvent> subEventStack)
-    : BombSnapSubEvent(timedBombCoords, subEventStack)
+public class TimedBombSnapSubEvent(List<IObject> timedBombs, Stack<ILevelSubEvent> subEventStack)
+    : BombSnapSubEvent(timedBombs, subEventStack)
 {
     public override void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        foreach (var timedBombCoord in BombCoords)
+        foreach (var bomb in Bombs)
         {
-            TimedBombObject timedBomb = gridPointer.GetObject(timedBombCoord) as TimedBombObject;
+            TimedBombObject timedBomb = gridPointer.GetObject(bomb.Position) as TimedBombObject;
             if (timedBomb.TimeRemaining == 1)
             {
-                ExplodeBomb(timedBombCoord, spriteGrid, gridPointer, context, audioManager);
+                ExplodeBomb(bomb.Position, spriteGrid, gridPointer, context, audioManager);
             }
             timedBomb.TimeRemaining--;
-            Console.WriteLine($"Timed bomb at {timedBombCoord} has {timedBomb.TimeRemaining} time remaining");
         }
     }
 }

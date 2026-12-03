@@ -7,15 +7,14 @@ public class OpenExitSubEvent() : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var doorCoords = gridPointer.GetObjectPointers(ObjectIds.Door).Keys.ToList();
-        foreach (var doorCoord in doorCoords)
+        var doors = gridPointer.GetObjectPointers(ObjectIds.Door);
+        foreach (var door in doors)
         {
-            DoorObject door = gridPointer.GetObject(doorCoord) as DoorObject;
-            if (!door.IsOpen)
+            var doorCheck = gridPointer.GetObject(door.Position) as DoorObject;
+            if (!doorCheck.IsOpen)
             {
-                gridPointer.SetObject(doorCoord, ObjectFactory.CreateOpenDoor());
-                OpenDoor(spriteGrid, doorCoord);
-                door.IsOpen = true;
+                OpenDoor(spriteGrid, door.Position);
+                doorCheck.IsOpen = true;
             }
         }
     }

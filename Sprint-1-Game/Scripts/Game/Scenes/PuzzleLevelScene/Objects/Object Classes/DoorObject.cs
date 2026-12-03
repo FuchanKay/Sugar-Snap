@@ -17,10 +17,7 @@ public class DoorObject : IObject
     }
     public ObjectIds Id => ObjectIds.Door;
     public Directions Direction { get; set; } = Directions.South;
-    public string RegionName {get; set;}
-    public bool IsPushable => false;
-    public bool IsDestructible => false;
-    public bool IsRotatable => false;
+    public Coordinate Position { get; set; }
+    public string RegionName { get; set; }
     public bool IsOpen { get; set; } = false;
-    public bool IsPickable => false;
 }

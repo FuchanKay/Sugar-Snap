@@ -13,23 +13,19 @@ public class WarlockSwapSubEvent() : ILevelSubEvent
         if (warlockExists)
         {
             audioManager.PlaySound(SoundNames.MagicSparkle);
-            var warLockCoord = warlockPointer.Keys.First();
-            var warLockObj = gridPointer.GetObject(warLockCoord);
+            var warlock = warlockPointer.First();
             var playerCoord = gridPointer.GetPlayerCoord();
             var playerObj = gridPointer.GetObject(playerCoord);
 
             var playerSprite = spriteGrid.GetObjectSprite(playerCoord);
-            var warlockSprite = spriteGrid.GetObjectSprite(warLockCoord);
+            var warlockSprite = spriteGrid.GetObjectSprite(warlock.Position);
 
-            gridPointer.SetObject(warLockCoord, playerObj);
-            gridPointer.SetObject(playerCoord, warLockObj);
-
-            spriteGrid.RemoveObjectSprite(playerCoord);
-            spriteGrid.RemoveObjectSprite(warLockCoord);
-            spriteGrid.PlayEffect(EffectIds.WarlockSpell, warLockCoord);
+            spriteGrid.PlayEffect(EffectIds.WarlockSpell, warlock.Position);
             spriteGrid.PlayEffect(EffectIds.WarlockSpell, playerCoord);
-            spriteGrid.SetObjectSprite(warLockCoord, playerSprite);
+            spriteGrid.SetObjectSprite(warlock.Position, playerSprite);
             spriteGrid.SetObjectSprite(playerCoord, warlockSprite);
+            gridPointer.SetObject(warlock.Position, playerObj);
+            gridPointer.SetObject(playerCoord, warlock);
         }
     }
 }

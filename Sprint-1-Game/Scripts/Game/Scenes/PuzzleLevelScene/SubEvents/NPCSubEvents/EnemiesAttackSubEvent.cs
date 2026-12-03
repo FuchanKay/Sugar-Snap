@@ -9,28 +9,28 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
 {
     public virtual void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var skeletonCoords = gridPointer.GetObjectPointers(ObjectIds.Skeleton).Keys.ToList();
-        var batCoords = gridPointer.GetObjectPointers(ObjectIds.Bat).Keys.ToList();
-        var lizardCoords = gridPointer.GetObjectPointers(ObjectIds.RedLizard).Keys.ToList();
-        List<Coordinate> omniDirEnemyCoords = [.. skeletonCoords, .. batCoords];
+        var skeletons = gridPointer.GetObjectPointers(ObjectIds.Skeleton);
+        var bats = gridPointer.GetObjectPointers(ObjectIds.Bat);
+        var redLizards = gridPointer.GetObjectPointers(ObjectIds.RedLizard);
+        List<IObject> omniDirEnemyCoords = [.. skeletons, .. bats];
 
-        foreach (var attackingEnemyCoord in omniDirEnemyCoords)
+        foreach (var attackingEnemy in omniDirEnemyCoords)
         {
-            OmniDirectionalAttack(attackingEnemyCoord, gridPointer, spriteGrid, audioManager);
+            OmniDirectionalAttack(attackingEnemy.Position, gridPointer, spriteGrid, audioManager);
         }
 
-        var zombieCoords = gridPointer.GetObjectPointers(ObjectIds.Zombie).Keys.ToList();
+        var zombies = gridPointer.GetObjectPointers(ObjectIds.Zombie);
 
-        foreach (var zombieCoord in zombieCoords)
+        foreach (var zombie in zombies)
         {
-            AttackFront(zombieCoord, gridPointer, spriteGrid, audioManager);
+            AttackFront(zombie.Position, gridPointer, spriteGrid, audioManager);
         }
 
-        foreach (var lizardCoord in lizardCoords)
+        foreach (var redLizard in redLizards)
         {
-            if (ShouldLaserBlast(spriteGrid, gridPointer, lizardCoord))
+            if (ShouldLaserBlast(spriteGrid, gridPointer, redLizard.Position))
             {
-                LaserBlastAttack(spriteGrid, gridPointer, lizardCoord, EffectIds.RedLaserBeam, audioManager);
+                LaserBlastAttack(spriteGrid, gridPointer, redLizard.Position, EffectIds.RedLaserBeam, audioManager);
             }
         }
     }
@@ -96,7 +96,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
         {
             subEventStack.Push(new EnemyDamageSubEvent(dirCoord, EffectIds.EnemyDeath));
         }
-        else if (dirGrid.Object.IsDestructible)
+        else if (dirGrid.Object is IDestructible)
         {
             gridPointer.SetObject(dirCoord, ObjectFactory.CreateEmpty());
             spriteGrid.RemoveObjectSprite(dirCoord);
@@ -112,7 +112,7 @@ public class CheckEnemiesAttackSubEvent(Stack<ILevelSubEvent> subEventStack) : I
         var currentObjAhead = gridPointer.GetObject(nextObjCoord);
 
         var seesPlayer = currentObjAhead.Id == ObjectIds.Player;
-        var seesDestructible = currentObjAhead.IsDestructible;
+        var seesDestructible = currentObjAhead is IDestructible;
         var seesEnemy = currentObjAhead is IEnemy && currentObjAhead.Id != ObjectIds.RedLizard;
 
         var lizardSprite = spriteGrid.GetObjectSprite(lizardCoord);

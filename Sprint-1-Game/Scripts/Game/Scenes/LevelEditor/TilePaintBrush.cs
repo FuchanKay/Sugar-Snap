@@ -41,7 +41,7 @@ public class TilePaintBrush(IInputManager buttonInput, IInputManager mouseInput,
 
     public void Update(int dtMs)
     {
-        if (buttonInput.IsPressed(InputNames.RotatePaintBrush) && CurrentTile.IsRotatable)
+        if (buttonInput.IsPressed(InputNames.RotatePaintBrush) && CurrentTile is IRotatable)
         {
             CurrentTile.Direction = Utilities.RotateClockwise(CurrentTile.Direction);
             CurrentTileSprite.Rotation = Utilities.ToRadians(CurrentTile.Direction);

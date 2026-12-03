@@ -11,12 +11,12 @@ public class SnapEvent() : ILevelEvent
     {
         SubEventStack.Push(new EvaluateLevelSubEvent(SubEventStack));
 
-        var bombCoords = gridPointer.GetObjectPointers(ObjectIds.Bomb).Keys.ToList();
-        var timedBombCoords = gridPointer.GetObjectPointers(ObjectIds.TimedBomb).Keys.ToList();
+        var bombs = gridPointer.GetObjectPointers(ObjectIds.Bomb);
+        var timedBombs = gridPointer.GetObjectPointers(ObjectIds.TimedBomb);
 
         SubEventStack.Push(new BlueLizardAttackSubEvent(SubEventStack));
-        SubEventStack.Push(new BombSnapSubEvent(bombCoords, SubEventStack));
-        SubEventStack.Push(new TimedBombSnapSubEvent(timedBombCoords, SubEventStack));
+        SubEventStack.Push(new BombSnapSubEvent(bombs, SubEventStack));
+        SubEventStack.Push(new TimedBombSnapSubEvent(timedBombs, SubEventStack));
         SubEventStack.Push(new FrogHopSubEvent());
         SubEventStack.Push(new FrogHopSubEvent());
         SubEventStack.Push(new SeedGrowthSubEvent());
