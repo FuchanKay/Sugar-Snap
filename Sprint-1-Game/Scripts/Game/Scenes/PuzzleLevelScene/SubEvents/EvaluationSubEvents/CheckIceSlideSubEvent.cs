@@ -12,17 +12,12 @@ public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
             var direction = pair.Key;
             var objsMovedinDirection = new List<IObject>(pair.Value);
             foreach (var obj in objsMovedinDirection)
-            var objsMovedinDirection = new List<IObject>(pair.Value);
-            foreach (var obj in objsMovedinDirection)
             {
-                var standingTile = gridPointer.GetTile(obj.Position);
-                var destinationCoord = obj.Position + Coordinate.ToCoordinate(direction);
                 var standingTile = gridPointer.GetTile(obj.Position);
                 var destinationCoord = obj.Position + Coordinate.ToCoordinate(direction);
                 var isDestinationEmpty = gridPointer.GetObject(destinationCoord).Id == ObjectIds.Empty;
                 if (standingTile.Id == TileIds.Ice && isDestinationEmpty)
                 {
-                    SlideObject(spriteGrid, gridPointer, obj, destinationCoord);
                     SlideObject(spriteGrid, gridPointer, obj, destinationCoord);
                     subEventStack.Push(new IceSlideSubEvent(subEventStack));
                 }
@@ -31,19 +26,14 @@ public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
     }
 
     private static void SlideObject(SpriteGrid spriteGrid, GridPointer gridPointer, IObject obj, Coordinate destinationCoord)
-    private static void SlideObject(SpriteGrid spriteGrid, GridPointer gridPointer, IObject obj, Coordinate destinationCoord)
     {
-        var objectSprite = spriteGrid.GetObjectSprite(obj.Position);
         var objectSprite = spriteGrid.GetObjectSprite(obj.Position);
         if(objectSprite.IdleName.Contains('-')) objectSprite = objectSprite.ConvertToAnimated(objectSprite.IdleName);
         else objectSprite = objectSprite.ConvertToStatic(objectSprite.IdleName);
         objectSprite.Duration = spriteGrid.SlideDuration;
         spriteGrid.SetObjectSprite(obj.Position, destinationCoord, objectSprite);
         spriteGrid.StartObjectAnimation(obj.Position);
-        spriteGrid.SetObjectSprite(obj.Position, destinationCoord, objectSprite);
-        spriteGrid.StartObjectAnimation(obj.Position);
 
-        gridPointer.SetObject(obj.Position, ObjectFactory.CreateEmpty());
         gridPointer.SetObject(obj.Position, ObjectFactory.CreateEmpty());
         gridPointer.SetObject(destinationCoord, obj);
     }
