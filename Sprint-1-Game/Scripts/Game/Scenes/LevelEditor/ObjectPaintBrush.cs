@@ -49,7 +49,7 @@ public class ObjectPaintBrush(IInputManager buttonInput, IInputManager mouseInpu
 
     public void Update(int dtMs)
     {
-        if (buttonInput.IsPressed(InputNames.RotatePaintBrush) && CurrentObject.IsRotatable)
+        if (buttonInput.IsPressed(InputNames.RotatePaintBrush) && CurrentObject is IRotatable)
         {
             CurrentObject.Direction = Utilities.RotateClockwise(CurrentObject.Direction);
             CurrentObjectSprite.Rotation = Utilities.ToRadians(CurrentObject.Direction);

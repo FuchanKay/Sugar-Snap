@@ -6,8 +6,10 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : IL
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        if (!gridPointer.EnemyCollection.ContainsKey(enemyCoord)) return;
-        var enemy = gridPointer.EnemyCollection[enemyCoord];
+        var obj = gridPointer.GetObject(enemyCoord);
+        if (!gridPointer.EnemyReferences.Contains(obj)) return;
+        
+        var enemy = obj as IEnemy;
         enemy.Health--;
         if (enemy.Health == 0)
         {
@@ -20,9 +22,9 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : IL
     {
         spriteGrid.PlayEffect(effectId, enemyCoord);
         var doorPointers = gridPointer.GetObjectPointers(ObjectIds.Door);
-        var door = doorPointers.First().Value as DoorObject;
+        var door = doorPointers.First() as DoorObject;
         bool closedDoorExists = doorPointers.Count > 0 && !door.IsOpen;
-        if (gridPointer.EnemyCollection.Count == 1 && closedDoorExists)
+        if (gridPointer.EnemyReferences.Count == 1 && closedDoorExists)
         {
             SubEventMethods.CreateNewObject(spriteGrid, gridPointer, enemyCoord, ObjectFactory.CreateKey());
         }

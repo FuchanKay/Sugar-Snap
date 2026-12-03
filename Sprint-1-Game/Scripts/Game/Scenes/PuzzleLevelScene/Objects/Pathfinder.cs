@@ -73,7 +73,7 @@ public class Pathfinder()
         var destinationTile = destinationGrid.Tile;
         var isDestinationEmpty = destinationGrid.Object.Id == ObjectIds.Empty;
 
-        return destinationTile.IsWalkable && destinationTile.Id != TileIds.Lava && isDestinationEmpty;
+        return destinationTile is IWalkable && destinationTile.Id != TileIds.Lava && isDestinationEmpty;
     }
 
     private static List<Coordinate> GetValidNeighbors(GridPointer gridPointer, Coordinate coord)
@@ -97,7 +97,7 @@ public class Pathfinder()
         var destinationTile = destinationGrid.Tile;
         var isDestinationEmpty = destinationGrid.Object.Id == ObjectIds.Empty || destinationGrid.Object.Id == ObjectIds.Player;
 
-        return destinationTile.IsWalkable && isDestinationEmpty;
+        return destinationTile is IWalkable && isDestinationEmpty;
     }
 
     public static Coordinate GetPlayerCoord(GridPointer gridPointer, Coordinate coord)
