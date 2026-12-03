@@ -7,7 +7,7 @@ namespace Scripts.Game;
 public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, LevelFileParser levelFileParser, IAudioManager audioManager, ShaderManager shaderManager, GameLayoutManager gameLayoutManager)
 {
     public readonly List<ILevelEvent> EventQueue = [];
-    public readonly Stack<ILevelSubEvent> SubEventStack = [];
+    private readonly Stack<ILevelSubEvent> SubEventStack = [];
     public LevelContext Context;
     public LevelState PreviousLevelState;
     public LevelState CurrentLevelState;
@@ -85,7 +85,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     {
         if (!SpriteGrid.IsIdle() || Context.PlayerIsDead) return;
 
-        var CurrentEventIsFinished = SubEventStack.Count == 0;
+        var CurrentEventIsFinished = SubEventStackIsEmpty();
         if (CurrentEventIsFinished) CurrentLevelState.GridPointer.ObjectsJustMoved.Clear();
         if (CurrentEventIsFinished && EventQueue.Count > 0)
         {
@@ -95,7 +95,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             EventQueue.RemoveAt(0);
 
             CurrentEvent.Execute(SpriteGrid, CurrentLevelState.GridPointer, CurrentLevelState.InventoryManager, Context, AudioManager, SubEventStack);
-            CurrentEventIsFinished = SubEventStack.Count == 0;
+            CurrentEventIsFinished = SubEventStackIsEmpty();
         }
 
         var maxSubEventsToExecute = 500;
@@ -103,7 +103,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         {
             var subEvent = SubEventStack.Pop();
             subEvent.Execute(SpriteGrid, CurrentLevelState.GridPointer, CurrentLevelState.InventoryManager, Context, AudioManager);
-            CurrentEventIsFinished = SubEventStack.Count == 0;
+            CurrentEventIsFinished = SubEventStackIsEmpty();
             maxSubEventsToExecute--;
         }
     }
@@ -149,6 +149,11 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     public void ToggleObjectHide()
     {
         SpriteGrid.ToggleObjectLayerHide();
+    }
+
+    public bool SubEventStackIsEmpty()
+    {
+        return SubEventStack.Count == 0;
     }
 
     private void PushCurrentLevelStateHistory()

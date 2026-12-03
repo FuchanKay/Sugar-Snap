@@ -149,7 +149,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         if(LevelTransition.IsActive) LevelTransition.Draw(sb);
     }
 
-    public bool CheckDirectionalInput(int dtMs, out Directions directionToMove)
+    private bool CheckDirectionalInput(int dtMs, out Directions directionToMove)
     {
         for (int i = 0; i < 4; i++)
         {
@@ -164,7 +164,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
             else if (buttonInput.IsHeld(primaryInput) || buttonInput.IsHeld(altInput))
             {
                 DirectionalInputs[i].BufferTimer -= dtMs;
-                if (DirectionalInputs[i].BufferTimer < 0 && Level.SubEventStack.Count == 0)
+                if (DirectionalInputs[i].BufferTimer < 0 && Level.SubEventStackIsEmpty())
                 {
                     DirectionalInputs[i].BufferTimer = MovementInputBufferMs;
                     directionToMove = direction;
