@@ -12,6 +12,7 @@ public class TextureLoader (ITextureAtlas textureAtlas)
         BindButtonTextures();
         BindObjectTextures();
         BindEnemyTextures();
+        BindTittleSceneTextures();
     }
     private void BindObjectTextures()
     {
@@ -38,5 +39,10 @@ public class TextureLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddTexture(TextureNames.PlayGameButton, FileNames.PlayGameButtonTexture);
         TextureAtlas.AddTexture(TextureNames.ExitGameButton, FileNames.ExitGameButtonTexture);
         TextureAtlas.AddTexture(TextureNames.LevelEditorButton, FileNames.LevelEditorButtonTexture);
+    }
+    private void BindTittleSceneTextures()
+    {
+        TextureAtlas.AddTexture(TextureNames.GameTitle, FileNames.GameTitle);
+        TextureAtlas.AddTexture(TextureNames.TitleSceneBackground, FileNames.TitleSceneBackground);
     }
 }

@@ -218,6 +218,19 @@
 /processorParam:Version=3.8.5.1
 /build:Images/frog.png
 
+#begin Images/GameTitle.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Images/GameTitle.png
+
 #begin Images/hud_font_sheet.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -374,6 +387,19 @@
 /processorParam:Version=3.8.5.1
 /build:Images/tile-sprites.png;Images/tile-sprites
 
+#begin Images/TitleSceneBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Images/TitleSceneBackground.png
+
 #begin Images/warlock.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -430,14 +456,12 @@
 #begin Levels/Level9.csv
 /copy:Levels/Level9.csv
 
-#begin Levels/Level10.csv
-/copy:Levels/Level10.csv
-
-#begin Levels/object-grid-1.csv
+#begin PaletteGrids/object-grid-1.csv
 /copy:PaletteGrids/object-grid-1.csv
 
-#begin Levels/tile-grid-1.csv
+#begin PaletteGrids/tile-grid-1.csv
 /copy:PaletteGrids/tile-grid-1.csv
 
-#begin Levels/tile-grid-2.csv
+#begin PaletteGrids/tile-grid-2.csv
 /copy:PaletteGrids/tile-grid-2.csv
+
