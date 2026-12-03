@@ -20,7 +20,7 @@ public class SubEventMethods()
         gridPointer.SetObject(playerCoord, ObjectFactory.CreateEmpty());
         gridPointer.SetObject(destinationCoord, playerObj);
 
-        gridPointer.AddJustMovedObject(playerObj);
+        AddJustMovedObject(gridPointer, direction, gridPointer.GetPlayerCoord(), playerObj);
     }
 
     public static void MoveObject(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate coord, Directions direction, string animationName, string idleName)
@@ -36,7 +36,7 @@ public class SubEventMethods()
         gridPointer.SetObject(coord, ObjectFactory.CreateEmpty());
         gridPointer.SetObject(destCoord, obj);
 
-        gridPointer.AddJustMovedObject(obj);
+        AddJustMovedObject(gridPointer, direction, destCoord, obj);
     }
 
     public static void PushObject(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate startCoord, Directions direction, IAudioManager audioManager)
@@ -54,7 +54,7 @@ public class SubEventMethods()
 
         if (pushedObj.Id == ObjectIds.Rock) audioManager.PlaySound(SoundNames.StoneScrape);
 
-        gridPointer.AddJustMovedObject(pushedObj);
+        AddJustMovedObject(gridPointer, direction, endCoord, pushedObj);
     }
 
     public static void AnimateTile(SpriteGrid spriteGrid, Coordinate coord, string animationName)
@@ -112,5 +112,11 @@ public class SubEventMethods()
         if(!isObject) sprite = spriteGrid.GetTileSprite(coord);
         sprite.SetState(state);
         sprite.IdleName = state;
+    }
+
+    private static void AddJustMovedObject(GridPointer gridPointer, Directions direction, Coordinate coord, IObject obj)
+    {
+        if (gridPointer.GetJustMovedObjects().ContainsKey(direction) == false) gridPointer.GetJustMovedObjects()[direction] = new List<IObject>();
+        gridPointer.AddJustMovedObject(direction, obj);
     }
 }

@@ -6,16 +6,21 @@ public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var iteratingList = new List<IObject>(gridPointer.GetJustMovedObjects());
-        foreach (var obj in iteratingList)
+        var iteratingList = new Dictionary<Directions, List<IObject>>(gridPointer.GetJustMovedObjects());
+        foreach (var pair in iteratingList)
         {
-            var standingTile = gridPointer.GetTile(obj.Position);
-            var destinationCoord = obj.Position + Coordinate.ToCoordinate(obj.Direction);
-            var isDestinationEmpty = gridPointer.GetObject(destinationCoord).Id == ObjectIds.Empty;
-            if (standingTile.Id == TileIds.Ice && isDestinationEmpty)
+            var direction = pair.Key;
+            var objsMovedinDirection = new List<IObject>(pair.Value);
+            foreach (var obj in objsMovedinDirection)
             {
-                SlideObject(spriteGrid, gridPointer, obj, destinationCoord);
-                subEventStack.Push(new IceSlideSubEvent(subEventStack));
+                var standingTile = gridPointer.GetTile(obj.Position);
+                var destinationCoord = obj.Position + Coordinate.ToCoordinate(direction);
+                var isDestinationEmpty = gridPointer.GetObject(destinationCoord).Id == ObjectIds.Empty;
+                if (standingTile.Id == TileIds.Ice && isDestinationEmpty)
+                {
+                    SlideObject(spriteGrid, gridPointer, obj, destinationCoord);
+                    subEventStack.Push(new IceSlideSubEvent(subEventStack));
+                }
             }
         }
     }
