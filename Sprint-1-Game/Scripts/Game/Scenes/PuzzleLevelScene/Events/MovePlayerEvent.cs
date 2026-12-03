@@ -5,11 +5,10 @@ namespace Scripts.Game;
 
 public class MovePlayerEvent(Directions direction, bool lockMove) : ILevelEvent
 {
-    public Stack<ILevelSubEvent> SubEventStack { get; } = [];
-    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
+    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager, Stack<ILevelSubEvent> subEventStack)
     {
-        SubEventStack.Push(new EvaluateLevelSubEvent(SubEventStack));
-        if (!lockMove) SubEventStack.Push(new DirectionalInputSubEvent(direction));
-        SubEventStack.Push(new PlayerChangeDirectionSubEvent(direction));
+        subEventStack.Push(new EvaluateLevelSubEvent(subEventStack));
+        if (!lockMove) subEventStack.Push(new DirectionalInputSubEvent(direction));
+        subEventStack.Push(new PlayerChangeDirectionSubEvent(direction));
     }
 }

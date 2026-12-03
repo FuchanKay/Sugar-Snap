@@ -6,22 +6,21 @@ namespace Scripts.Game;
 
 public class SnapEvent() : ILevelEvent
 {
-    public Stack<ILevelSubEvent> SubEventStack { get; } = [];
-    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
+    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager, Stack<ILevelSubEvent> subEventStack)
     {
-        SubEventStack.Push(new EvaluateLevelSubEvent(SubEventStack));
+        subEventStack.Push(new EvaluateLevelSubEvent(subEventStack));
 
         var bombs = gridPointer.GetObjectPointers(ObjectIds.Bomb);
         var timedBombs = gridPointer.GetObjectPointers(ObjectIds.TimedBomb);
 
-        SubEventStack.Push(new BlueLizardAttackSubEvent(SubEventStack));
-        SubEventStack.Push(new BombSnapSubEvent(bombs, SubEventStack));
-        SubEventStack.Push(new TimedBombSnapSubEvent(timedBombs, SubEventStack));
-        SubEventStack.Push(new FrogHopSubEvent());
-        SubEventStack.Push(new FrogHopSubEvent());
-        SubEventStack.Push(new SeedGrowthSubEvent());
-        SubEventStack.Push(new BugRotateSubEvent());
-        SubEventStack.Push(new WarlockSwapSubEvent());
-        SubEventStack.Push(new SnapAnimationSubEvent());
+        subEventStack.Push(new BlueLizardAttackSubEvent(subEventStack));
+        subEventStack.Push(new BombSnapSubEvent(bombs, subEventStack));
+        subEventStack.Push(new TimedBombSnapSubEvent(timedBombs, subEventStack));
+        subEventStack.Push(new FrogHopSubEvent());
+        subEventStack.Push(new FrogHopSubEvent());
+        subEventStack.Push(new SeedGrowthSubEvent());
+        subEventStack.Push(new BugRotateSubEvent());
+        subEventStack.Push(new WarlockSwapSubEvent());
+        subEventStack.Push(new SnapAnimationSubEvent());
     }
 }
