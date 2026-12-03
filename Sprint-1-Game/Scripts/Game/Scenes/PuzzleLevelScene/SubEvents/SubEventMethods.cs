@@ -116,7 +116,6 @@ public class SubEventMethods()
 
     private static void AddJustMovedObject(GridPointer gridPointer, Directions direction, Coordinate coord, IObject obj)
     {
-        if (gridPointer.GetJustMovedObjects().ContainsKey(direction) == false) gridPointer.GetJustMovedObjects()[direction] = new List<IObject>();
-        gridPointer.AddJustMovedObject(direction, obj);
+        gridPointer.AddJustMovedObject(obj);
     }
 }

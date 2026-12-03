@@ -5,7 +5,7 @@ namespace Scripts.Game;
 public class GridPointer
 {
     private readonly Dictionary<Coordinate, Grid> CoordToGrid = [];
-    private readonly Dictionary<Directions, List<IObject>> ObjectsJustMoved = [];
+    private readonly List<IObject> ObjectsJustMoved = [];
     private int EnemyCount;
 
     public void Init()
@@ -17,24 +17,16 @@ public class GridPointer
 
     public void SetGrid(Coordinate coord, Grid grid)
     {
-        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid)) {
-            CoordToGrid.Remove(coord);
-            if (OldGrid.Object is IEnemy) EnemyCount--;
-        }
+        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid) && OldGrid.Object is IEnemy) EnemyCount--;
         grid.Object.Position = coord;
         if(grid.Object is IEnemy) EnemyCount++;
-
         grid.Tile.Position = coord;
         CoordToGrid[coord] = grid;
     }
 
     public void SetObject(Coordinate coord, IObject obj)
     {
-        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid) && OldGrid.Object is IEnemy)
-        {
-            EnemyCount--;
-        }
-
+        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid) && OldGrid.Object is IEnemy) EnemyCount--;
         obj.Position = coord;
         if(obj is IEnemy) EnemyCount++;
         CoordToGrid[coord].Object = obj;
@@ -120,13 +112,12 @@ public class GridPointer
         return Coordinate.Zero;
     }
 
-    public void AddJustMovedObject(Directions direction, IObject obj)
+    public void AddJustMovedObject(IObject obj)
     {
-        if (!ObjectsJustMoved.ContainsKey(direction)) ObjectsJustMoved[direction] = [];
-        ObjectsJustMoved[direction].Add(obj);
+        ObjectsJustMoved.Add(obj);
     }
 
-    public Dictionary<Directions, List<IObject>> GetJustMovedObjects()
+    public List<IObject> GetJustMovedObjects()
     {
         return ObjectsJustMoved;
     }
