@@ -6,9 +6,9 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
 {
     public virtual void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var bats = gridPointer.GetObjectPointers(ObjectIds.Bat);
-        var zombies = gridPointer.GetObjectPointers(ObjectIds.Zombie);
-        foreach (var bat in bats)
+        var batCoords = gridPointer.GetObjectPointers(ObjectIds.Bat).Keys.ToList();
+        var zombieCoords = gridPointer.GetObjectPointers(ObjectIds.Zombie).Keys.ToList();
+        foreach (var batCoord in batCoords)
         {
             PathFindToPlayer(spriteGrid, gridPointer, bat.Position);
         }
