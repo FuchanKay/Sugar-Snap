@@ -19,7 +19,7 @@ public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
                 if (standingTile.Id == TileIds.Ice && isDestinationEmpty)
                 {
                     SlideObject(spriteGrid, gridPointer, obj, destinationCoord);
-                    subEventStack.Push(new IceSlideSubEvent(subEventStack));
+                    subEventStack.Push(new EvaluateLevelSubEvent(subEventStack));
                 }
             }
         }

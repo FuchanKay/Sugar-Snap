@@ -11,8 +11,8 @@ Dirt,Dirt,Dirt,Dirt,Dirt,Water,Water,Dirt,Dirt,Dirt
 Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt
 _,_,_,_,_,_,_,_,_,_
 CornerWall,Wall,Wall,Wall,ClosedDoor,Wall,Wall,Wall,Wall,CornerWall.1
-Wall.3,Zombie,_,_,_,_,_,Bomb,_,Wall.1
-Wall.3,Player,_,_,_,Pumpkin,Rock,Bomb,Bomb,Wall.1
+Wall.3,Player,_,_,_,_,_,Bomb,_,Wall.1
+Wall.3,_,_,_,Skeleton,Pumpkin,Rock,Bomb,Bomb,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,Rock,_,_,Wall.1
