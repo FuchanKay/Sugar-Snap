@@ -15,7 +15,7 @@ public class GridPointer
 
     public void SetGrid(Coordinate coord, Grid grid)
     {
-        if (CoordToGrid.TryGetValue(coord, out var oldGrid))
+        if (CoordToGrid.TryGetValue(coord, out _))
         {
             CoordToGrid.Remove(coord);
         }
