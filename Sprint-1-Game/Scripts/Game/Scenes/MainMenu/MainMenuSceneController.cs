@@ -7,10 +7,10 @@ namespace Scripts.Game;
 public class MainMenuSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas) : ISceneController
 {
     private static Point WindowSize = new Point(1280,720);
-    private readonly static int PlayGameButtonX = WindowSize.X/2, PlayGameButtonY = 200;
-    private readonly static int LevelEditorButtonX = WindowSize.X/2, LevelEditorButtonY = 300;
-    private readonly static int ExitGameButtonX = WindowSize.X/2, ExitGameButtonY = 400;
-    private TitleSceneBackground TitleSceneBackground = new (textureAtlas);
+    private readonly static int PlayGameButtonX = WindowSize.X/2-100, PlayGameButtonY = 300;
+    private readonly static int LevelEditorButtonX = WindowSize.X/2-100, LevelEditorButtonY = 400;
+    private readonly static int ExitGameButtonX = WindowSize.X/2-100, ExitGameButtonY = 500;
+    private TitleSceneBackground TitleSceneBackground = new (textureAtlas, WindowSize);
     private Button PlayGameButton;
     private Button LevelEditorButton;
     private Button ExitGameButton;
@@ -41,6 +41,7 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
 
     public void Draw(SpriteBatch sb)
     {
+
         TitleSceneBackground.Draw(sb);
         PlayGameButton.Draw(sb);
         ExitGameButton.Draw(sb);
