@@ -34,7 +34,7 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
             enemyObj.Direction = oppositeDirection;
         }
 
-        MoveEnemySprite(spriteGrid, gridPointer, enemyCoord, enemyObj.Direction);
+        MoveEnemy(spriteGrid, gridPointer, enemyCoord, enemyObj.Direction);
     }
 
     protected void PathFindToPlayer(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate enemyCoord)
@@ -49,11 +49,11 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
 
         if (destinationCoord.X != -1 && destinationCoord.Y != -1)
         {
-            MoveEnemySprite(spriteGrid, gridPointer, enemyCoord, direction);
+            MoveEnemy(spriteGrid, gridPointer, enemyCoord, direction);
         }
     }
 
-    private static void MoveEnemySprite(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate enemyCoord, Directions direction)
+    private static void MoveEnemy(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate enemyCoord, Directions direction)
     {
         var enemyObj = gridPointer.GetObject(enemyCoord);
         var movingAnimation = AnimationNames.BatFly;
@@ -74,10 +74,5 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
         }
 
         SubEventMethods.MoveObject(spriteGrid, gridPointer, enemyCoord, direction, movingAnimation, newIdleName);
-
-        foreach (var movedObjects in gridPointer.ObjectsJustMoved.Values)
-        {
-            movedObjects.Remove(enemyObj);
-        }
     }
 }

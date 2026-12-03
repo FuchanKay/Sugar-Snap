@@ -5,74 +5,35 @@ namespace Scripts.Game;
 public class GridPointer
 {
     private readonly Dictionary<Coordinate, Grid> CoordToGrid = [];
-    private readonly Dictionary<ObjectIds, List<IObject>> ObjectReferences = [];
-    private readonly Dictionary<TileIds, List<ITile>> TileReferences = [];
-    public readonly List<IEnemy> EnemyReferences = [];
-    public Dictionary<Directions, List<IObject>> ObjectsJustMoved = [];
+    private readonly Dictionary<Directions, List<IObject>> ObjectsJustMoved = [];
 
     public void Init()
     {
-        foreach (var id in Enum.GetValues<ObjectIds>())
-        {
-            ObjectReferences.Add(id, []);
-        }
-        foreach (var id in Enum.GetValues<TileIds>())
-        {
-            TileReferences.Add(id, []);
-        }
+        CoordToGrid.Clear();
+        ObjectsJustMoved.Clear();
     }
 
     public void SetGrid(Coordinate coord, Grid grid)
     {
         if (CoordToGrid.TryGetValue(coord, out var oldGrid))
         {
-            var oldObjPointer = ObjectReferences[oldGrid.Object.Id];
-            var oldTilePointer = TileReferences[oldGrid.Tile.Id];
-
-            oldObjPointer.Remove(GetObject(coord));
-            oldTilePointer.Remove(GetTile(coord));
             CoordToGrid.Remove(coord);
-
-            if (oldGrid.Object is IEnemy) EnemyReferences.Remove(oldGrid.Object as IEnemy);
         }
-
-        var newObjPointers = ObjectReferences[grid.Object.Id];
-        var newTilePointers = TileReferences[grid.Tile.Id];
 
         grid.Object.Position = coord;
         grid.Tile.Position = coord;
-        newObjPointers.Add(grid.Object);
-        newTilePointers.Add(grid.Tile);
         CoordToGrid[coord] = grid;
-
-        if (grid.Object is IEnemy) EnemyReferences.Add(grid.Object as IEnemy);
     }
 
     public void SetObject(Coordinate coord, IObject obj)
     {
-        var gridToSetObj = CoordToGrid[coord];
-        var oldObjPointers = ObjectReferences[gridToSetObj.Object.Id];
-        oldObjPointers.Remove(GetObject(coord));
-        if (gridToSetObj.Object is IEnemy) EnemyReferences.Remove(gridToSetObj.Object as IEnemy);
-
-        var newObjPointers = ObjectReferences[obj.Id];
         obj.Position = coord;
-        newObjPointers.Add(obj);
-        if (obj is IEnemy) EnemyReferences.Add(obj as IEnemy);
-
         CoordToGrid[coord].Object = obj;
     }
 
     public void SetTile(Coordinate coord, ITile tile)
     {
-        var gridToSetTile = CoordToGrid[coord];
-        var oldTilePointers = TileReferences[gridToSetTile.Tile.Id];
-        oldTilePointers.Remove(GetTile(coord));
-
-        var newTilePointers = TileReferences[tile.Id];
         tile.Position = coord;
-        newTilePointers.Add(tile);
-
         CoordToGrid[coord].Tile = tile;
     }
 
@@ -105,32 +66,71 @@ public class GridPointer
 
     public List<IObject> GetObjectPointers(ObjectIds id)
     {
-        return [.. ObjectReferences[id]];
+        List<IObject> objectPointers = [];
+        foreach (var kvp in CoordToGrid)
+        {
+            var grid = kvp.Value;
+            if (grid.Object.Id == id)objectPointers.Add(grid.Object);
+        }
+        return objectPointers;
     }
 
     public List<ITile> GetTilePointers(TileIds id)
     {
-        return [.. TileReferences[id]];
+        List<ITile> tilePointers = [];
+        foreach (var kvp in CoordToGrid)
+        {
+            var grid = kvp.Value;
+            if (grid.Tile.Id == id) tilePointers.Add(grid.Tile);
+        }
+        return tilePointers;    
+    }
+
+    public List<IEnemy> GetEnemyPointers()
+    {
+        List<IEnemy> enemyPointers = [];
+        foreach (var kvp in CoordToGrid)
+        {
+            var grid = kvp.Value;
+            if (grid.Object is IEnemy) enemyPointers.Add(grid.Object as IEnemy);
+        }
+        return enemyPointers;
     }
 
     public IObject GetPlayer()
     {
-        var playerPointers = ObjectReferences[ObjectIds.Player];
-        foreach (var coordToObj in playerPointers)
+        foreach (var kvp in CoordToGrid)
         {
-            return coordToObj;
+            var coordToObj = kvp.Value.Object;
+            if (coordToObj.Id == ObjectIds.Player) return coordToObj;
         }
         throw new ArgumentException("Player could not be found");
     }
 
     public Coordinate GetPlayerCoord()
     {
-        var playerPointers = ObjectReferences[ObjectIds.Player];
-        foreach (var coordToObj in playerPointers)
+        foreach (var kvp in CoordToGrid)
         {
-            return coordToObj.Position;
+            var coordToObj = kvp.Value.Object;
+            if (coordToObj.Id == ObjectIds.Player) return coordToObj.Position;
         }
         return Coordinate.Zero;
+    }
+
+    public void AddJustMovedObject(Directions direction, IObject obj)
+    {
+        if (!ObjectsJustMoved.ContainsKey(direction)) ObjectsJustMoved[direction] = [];
+        ObjectsJustMoved[direction].Add(obj);
+    }
+
+    public Dictionary<Directions, List<IObject>> GetJustMovedObjects()
+    {
+        return ObjectsJustMoved;
+    }
+
+    public void ClearJustMovedObjects()
+    {
+        ObjectsJustMoved.Clear();
     }
 
     public GridPointer Clone()

@@ -6,7 +6,7 @@ public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var iteratingList = new Dictionary<Directions, List<IObject>>(gridPointer.ObjectsJustMoved);
+        var iteratingList = new Dictionary<Directions, List<IObject>>(gridPointer.GetJustMovedObjects());
         foreach (var pair in iteratingList)
         {
             var direction = pair.Key;
