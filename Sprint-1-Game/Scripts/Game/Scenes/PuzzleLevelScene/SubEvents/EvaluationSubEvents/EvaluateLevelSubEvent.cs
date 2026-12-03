@@ -12,7 +12,7 @@ public class EvaluateLevelSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevel
         subEventStack.Push(new CheckEnemiesAttackSubEvent(subEventStack));
 
         bool keysExist = gridPointer.GetObjectPointers(ObjectIds.Key).Count > 0;
-        bool enemiesExist = gridPointer.GetEnemyPointers().Count > 0;
+        bool enemiesExist = gridPointer.GetEnemyCount() > 0;
         if(!keysExist && !enemiesExist) subEventStack.Push(new OpenExitSubEvent());
     }
 }
