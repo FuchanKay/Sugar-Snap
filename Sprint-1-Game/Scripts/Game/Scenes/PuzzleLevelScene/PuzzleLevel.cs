@@ -7,6 +7,7 @@ namespace Scripts.Game;
 public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, LevelFileParser levelFileParser, IAudioManager audioManager, ShaderManager shaderManager, GameLayoutManager gameLayoutManager)
 {
     public readonly List<ILevelEvent> EventQueue = [];
+    private readonly Stack<ILevelSubEvent> SubEventStack = [];
     public LevelContext Context;
     public LevelState PreviousLevelState;
     public LevelState CurrentLevelState;
@@ -23,7 +24,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     {
         UndoHistory.Clear();
         EventQueue.Clear();
-        CurrentEvent.SubEventStack.Clear();
+        SubEventStack.Clear();
 
         Context = new()
         {
@@ -54,7 +55,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     {
         LevelStart = grid.Clone();
         UndoHistory.Clear();
-        CurrentEvent.SubEventStack.Clear();
+        SubEventStack.Clear();
         Context = context;
         Context.LevelEditorMode = true;
         CurrentLevelState = new LevelState(grid, new InventoryManager(), context);
@@ -84,7 +85,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     {
         if (!SpriteGrid.IsIdle() || Context.PlayerIsDead) return;
 
-        var CurrentEventIsFinished = CurrentEvent.SubEventStack.Count == 0;
+        var CurrentEventIsFinished = SubEventStackIsEmpty();
         if (CurrentEventIsFinished) CurrentLevelState.GridPointer.ClearJustMovedObjects();
         if (CurrentEventIsFinished && EventQueue.Count > 0)
         {
@@ -93,16 +94,16 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             CurrentEvent = EventQueue[0];
             EventQueue.RemoveAt(0);
 
-            CurrentEvent.Execute(SpriteGrid, CurrentLevelState.GridPointer, CurrentLevelState.InventoryManager, Context, AudioManager);
-            CurrentEventIsFinished = CurrentEvent.SubEventStack.Count == 0;
+            CurrentEvent.Execute(SpriteGrid, CurrentLevelState.GridPointer, CurrentLevelState.InventoryManager, Context, AudioManager, SubEventStack);
+            CurrentEventIsFinished = SubEventStackIsEmpty();
         }
 
         var maxSubEventsToExecute = 500;
         while (!CurrentEventIsFinished && SpriteGrid.IsIdle() && maxSubEventsToExecute > 0)
         {
-            var subEvent = CurrentEvent.SubEventStack.Pop();
+            var subEvent = SubEventStack.Pop();
             subEvent.Execute(SpriteGrid, CurrentLevelState.GridPointer, CurrentLevelState.InventoryManager, Context, AudioManager);
-            CurrentEventIsFinished = CurrentEvent.SubEventStack.Count == 0;
+            CurrentEventIsFinished = SubEventStackIsEmpty();
             maxSubEventsToExecute--;
         }
     }
@@ -118,7 +119,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         CurrentLevelState = UndoHistory[top];
         UndoHistory.RemoveAt(top);
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
-        CurrentEvent.SubEventStack.Clear();
+        SubEventStack.Clear();
         EventQueue.Clear();
 
         Context.PlayerIsDead = false;
@@ -140,7 +141,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SpriteGrid.FogOfWarInit();
 
-        CurrentEvent.SubEventStack.Clear();
+        SubEventStack.Clear();
         EventQueue.Clear();
         Context.PlayerIsDead = false;
     }
@@ -148,6 +149,11 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     public void ToggleObjectHide()
     {
         SpriteGrid.ToggleObjectLayerHide();
+    }
+
+    public bool SubEventStackIsEmpty()
+    {
+        return SubEventStack.Count == 0;
     }
 
     private void PushCurrentLevelStateHistory()
