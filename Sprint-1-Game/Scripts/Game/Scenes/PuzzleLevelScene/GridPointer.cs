@@ -17,24 +17,16 @@ public class GridPointer
 
     public void SetGrid(Coordinate coord, Grid grid)
     {
-        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid)) {
-            CoordToGrid.Remove(coord);
-            if (OldGrid.Object is IEnemy) EnemyCount--;
-        }
+        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid) && OldGrid.Object is IEnemy) EnemyCount--;
         grid.Object.Position = coord;
         if(grid.Object is IEnemy) EnemyCount++;
-
         grid.Tile.Position = coord;
         CoordToGrid[coord] = grid;
     }
 
     public void SetObject(Coordinate coord, IObject obj)
     {
-        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid) && OldGrid.Object is IEnemy)
-        {
-            EnemyCount--;
-        }
-
+        if (CoordToGrid.TryGetValue(coord, out Grid OldGrid) && OldGrid.Object is IEnemy) EnemyCount--;
         obj.Position = coord;
         if(obj is IEnemy) EnemyCount++;
         CoordToGrid[coord].Object = obj;
