@@ -59,6 +59,6 @@ Bat => Pathfinds to the player and moves towards their current position every ti
 
 ## Project
 
-The solution is in `Sprint-1-Game.sln`. The game project targets .NET 9 and uses MonoGame.
+The solution is in `Sprint-1-Game.sln`. The game project targets .NET 10 and uses MonoGame.
 
 Repository: <https://github.com/FuchanKay/Sprint-1>
