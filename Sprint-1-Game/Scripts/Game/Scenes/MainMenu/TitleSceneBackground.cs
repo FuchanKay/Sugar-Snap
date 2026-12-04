@@ -3,10 +3,15 @@ using Microsoft.Xna.Framework.Graphics;
 using Scripts.Game;
 using Scripts.GameComponents;
 
-public class TitleSceneBackground(ITextureAtlas textureAtlas, Point windowSize) 
+public class TitleSceneBackground(ITextureAtlas textureAtlas) 
 {
     private Texture2D GameTitleTexture => textureAtlas.GetTexture(TextureNames.GameTitle);
     private Texture2D TitleSceneBackgroundTexture => textureAtlas.GetTexture(TextureNames.TitleSceneBackground);
+    private Point WindowSize = Point.Zero;
+    public void init(Point windowSize)
+    {
+        WindowSize = windowSize;
+    }
     private Rectangle WholeTexure(Texture2D texture2D)
     {
         return new Rectangle(0, 0, texture2D.Width, texture2D.Height);
@@ -30,7 +35,7 @@ public class TitleSceneBackground(ITextureAtlas textureAtlas, Point windowSize)
             );
         sb.Draw(
             GameTitleTexture, 
-            new Vector2(windowSize.X/2, 100), 
+            new Vector2(WindowSize.X/2, 100), 
             WholeTexure(GameTitleTexture), 
             Color.White, 0f, 
             CenterOrign( GameTitleTexture), 
