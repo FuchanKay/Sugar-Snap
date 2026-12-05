@@ -86,7 +86,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         if (!SpriteGrid.IsIdle() || Context.PlayerIsDead) return;
 
         var CurrentEventIsFinished = SubEventStackIsEmpty();
-        if (CurrentEventIsFinished) CurrentLevelState.GridPointer.ObjectsJustMoved.Clear();
+        if (CurrentEventIsFinished) CurrentLevelState.GridPointer.ClearJustMovedObjects();
         if (CurrentEventIsFinished && EventQueue.Count > 0)
         {
             PushCurrentLevelStateHistory();
