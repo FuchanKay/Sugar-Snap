@@ -1,25 +1,37 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
 
 namespace Scripts.Game;
 
-public class MainMenuSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas) : ISceneController
+public class MainMenuSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, GameWindow gameWindow) : ISceneController
 {
-    private readonly static int PlayGameButtonX = 500, PlayGameButtonY = 200;
-    private readonly static int LevelEditorButtonX = 500, LevelEditorButtonY = 300;
-    private readonly static int ExitGameButtonX = 500, ExitGameButtonY = 400;
+    private Point WindowSize = Point.Zero;
+    private int PlayGameButtonX, PlayGameButtonY;
+    private int LevelEditorButtonX, LevelEditorButtonY;
+    private int ExitGameButtonX, ExitGameButtonY;
+    private TitleSceneBackground TitleSceneBackground = new(textureAtlas);
     private Button PlayGameButton;
     private Button LevelEditorButton;
     private Button ExitGameButton;
-    private UIFont GameTitle = new(uIFontAtlas);
 
 
 
     public void Init()
     {
         Gum.GumService.Default.Root.Children.Clear();
+        WindowSize = new Point(gameWindow.ClientBounds.Width, gameWindow.ClientBounds.Height);
         
+        TitleSceneBackground.init(WindowSize);
+
+        PlayGameButtonX = WindowSize.X/2-100;
+        PlayGameButtonY = 300;
+        LevelEditorButtonX = WindowSize.X/2-100; 
+        LevelEditorButtonY = 400;
+        ExitGameButtonX = WindowSize.X/2-100; 
+        ExitGameButtonY = 500;
+
         PlayGameButton = new PlayGameButton(sceneManager, audioManager, textureAtlas);
         PlayGameButton.Init(PlayGameButtonX, PlayGameButtonY, mouseInput, true);
 
@@ -28,12 +40,6 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
 
         ExitGameButton = new ExitGameButton(sceneManager, textureAtlas);
         ExitGameButton.Init(ExitGameButtonX, ExitGameButtonY, mouseInput, true);
-        GameTitle.Init(FontNames.DungeonFont);
-        GameTitle.Scale = new Vector2(5f,5f);
-        GameTitle.Pos = new Vector2(1280 / 2, 40);
-        GameTitle.OriginEnum = UIFont.GenericOrigin.Center;
-        GameTitle.Text = "Sugar Snap";
-        GameTitle.Color = Color.Gold;
 
     }
 
@@ -46,10 +52,9 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
 
     public void Draw(SpriteBatch sb)
     {
+        TitleSceneBackground.Draw(sb);
         PlayGameButton.Draw(sb);
         ExitGameButton.Draw(sb);
         LevelEditorButton.Draw(sb);
-        GameTitle.Draw(sb);
-
     }
 }
