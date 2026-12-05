@@ -48,7 +48,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         gameLayoutManager.LevelLayout(Context);
         CurrentLevelState = new LevelState(levelFileParser.CreateGrids(LevelFile), new InventoryManager(), Context);
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
-        SpriteGrid.FogOfWarInit();
+        SpriteGrid.FogOfWarInit(CurrentLevelState.GridPointer, Context);
     }
 
     public void Init(GridPointer grid, LevelContext context)
@@ -86,7 +86,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         if (!SpriteGrid.IsIdle() || Context.PlayerIsDead) return;
 
         var CurrentEventIsFinished = SubEventStackIsEmpty();
-        if (CurrentEventIsFinished) CurrentLevelState.GridPointer.ObjectsJustMoved.Clear();
+        if (CurrentEventIsFinished) CurrentLevelState.GridPointer.ClearJustMovedObjects();
         if (CurrentEventIsFinished && EventQueue.Count > 0)
         {
             PushCurrentLevelStateHistory();
@@ -139,7 +139,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
-        SpriteGrid.FogOfWarInit();
+        SpriteGrid.FogOfWarInit(CurrentLevelState.GridPointer, Context);
 
         SubEventStack.Clear();
         EventQueue.Clear();

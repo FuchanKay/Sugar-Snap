@@ -74,10 +74,5 @@ public class EnemiesMoveSubEvent() : ILevelSubEvent
         }
 
         SubEventMethods.MoveObject(spriteGrid, gridPointer, enemyCoord, direction, movingAnimation, newIdleName);
-
-        foreach (var movedObjects in gridPointer.ObjectsJustMoved.Values)
-        {
-            movedObjects.Remove(enemyObj);
-        }
     }
 }
