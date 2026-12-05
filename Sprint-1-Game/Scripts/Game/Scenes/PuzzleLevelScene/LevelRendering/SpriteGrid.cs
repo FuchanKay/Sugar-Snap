@@ -28,7 +28,7 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
 
     public void FogOfWarInit(GridPointer gridPointer, LevelContext context)
     {
-        List<Vector2> revealPositions = new();
+        List<Vector2> revealPositions = [];
         foreach (var door in gridPointer.GetObjectPointers(ObjectIds.Door))
         {
             var position = CalculateLiteralPos(context, door.Position);
