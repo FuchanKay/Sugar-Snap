@@ -123,7 +123,7 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         Level.Update(dtMs);        // Exits to the main menu upon a levels completion
         if (Level.Context.LevelIsCompleted && Level.Context.LevelEditorMode)
         {
-            sceneManager.Restart();
+            sceneManager.EditLevel(Level.LevelStart);
         }
         else if (Level.Context.LevelIsCompleted && !sceneManager.SceneTransition.IsActive)
         {
