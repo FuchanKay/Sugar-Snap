@@ -57,6 +57,7 @@ public class AnimationNames
     public readonly static string IdleSouth = "-Idle South";
     public readonly static string IdleEast = "-Idle East";
     public readonly static string IdleWest = "-Idle West";
+    public readonly static string BombFizzle = "-Bomb Fizzle";
 
     public static string ObjectRotateClockwiseFrom(Directions direction)
     {

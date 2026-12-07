@@ -57,8 +57,9 @@ public class RegionLoader (ITextureAtlas textureAtlas)
 
         TextureAtlas.AddRegion(RegionNames.StandaloneWallCap, 0, 3, 64, 64);
         TextureAtlas.AddRegion(RegionNames.ClosedDoor, 1, 3, 64, 64);
-;
-        TextureAtlas.AddRegion(RegionNames.Bomb, 0, 0, 256, 256);
+
+        TextureAtlas.AddRegion(RegionNames.Bomb, 0, 4, 64, 64);
+
         TextureAtlas.AddRegion(RegionNames.TimedBomb, 0, 0, 256, 256);
         TextureAtlas.AddRegion(RegionNames.Key, 0, 0, 512, 512);
     }

@@ -50,8 +50,8 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
             case ObjectIds.Bomb:
                 sprite = new StaticSprite(textureAtlas);
                 regionName = RegionNames.Bomb;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Bomb);
-                spriteScale = context.GridScale * 0.5f;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
+                spriteScale = context.GridScale * 4.0f;
                 break;
             case ObjectIds.Key:
                 sprite = new StaticSprite(textureAtlas);
@@ -74,7 +74,7 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
             case ObjectIds.TimedBomb:
                 sprite = new StaticSprite(textureAtlas);
                 regionName = RegionNames.TimedBomb;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Bomb);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
                 sprite.Color = Color.Red;
                 spriteScale = context.GridScale * 0.5f;
                 break;
