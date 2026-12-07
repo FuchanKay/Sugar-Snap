@@ -51,13 +51,87 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     {
         SpriteGrid.Update(dtMs);
 
-        if (LevelNameTextBox.IsFocused())
+        if (!LevelNameTextBox.IsFocused())
         {
-            return;
+            UpdateLevelEditorInputs(dtMs);
         }
 
-        Brush.Update(dtMs);
         LevelConfirmationHUD.Update(dtMs);
+    }
+
+    public void Draw(SpriteBatch sb)
+    {
+        Brush.Draw(sb);
+        SpriteGrid.Draw(sb);
+        LevelEditorPalette.ObjectSelectorSpriteGrid.Draw(sb);
+        LevelEditorPalette.TileSelectorSpriteGrid.Draw(sb);
+        HUD.Draw(sb);
+        LevelConfirmationHUD.Draw(sb);
+    }
+
+    private void Undo()
+    {
+        var top = UndoHistory.Count - 1;
+        RedoHistory.Add(CurrentGrid);
+        CurrentGrid = UndoHistory[top];
+        UndoHistory.RemoveAt(top);
+        SpriteGrid.Init(CurrentGrid, Context);
+        Brush.Init(CurrentGrid);
+    }
+    private void Redo()
+    {
+        var top = RedoHistory.Count - 1;
+        UndoHistory.Add(CurrentGrid);
+        CurrentGrid = RedoHistory[top];
+        RedoHistory.RemoveAt(top);
+        SpriteGrid.Init(CurrentGrid, Context);
+        Brush.Init(CurrentGrid);
+    }
+
+    private void Save()
+    {
+        if (string.IsNullOrWhiteSpace(LevelNameTextBox.GetLevelName()))
+        {
+            System.Console.WriteLine("Level name cannot be empty. Please enter a valid level name.");
+        } 
+        else
+        {
+            Context.LevelName = LevelNameTextBox.GetLevelName();
+            LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+            LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
+        }
+    }
+
+    private void InitLevelEditorGrid()
+    {
+        CurrentGrid.Init();
+        var levelFileName = FileNames.LevelFileNames[1];
+        string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
+        LevelFileParser levelFileParser = new();
+        Context.LevelName = levelFileParser.GetLevelName(levelFile);
+        Context.LevelWidth = levelFileParser.GetLevelWidth(levelFile);
+        Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
+        CurrentGrid = levelFileParser.CreateGrids(levelFile);
+
+        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
+        SpriteGrid.Init(CurrentGrid, Context);
+    }
+
+    private void InitUI()
+    {
+        Gum.GumService.Default.Root.Children.Clear();
+        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
+        LevelEditorPalette.Init();
+        LevelEditorPalette.CreateLevelEditorPanel();
+        LevelNameTextBox = new();
+        LevelNameTextBox.CreateLevelNameTextBox();
+        LevelConfirmationHUD = new(uIFontAtlas);
+        LevelConfirmationHUD.Init();
+    }
+
+    private void UpdateLevelEditorInputs(int dtMs)
+    {
+        Brush.Update(dtMs);
 
         var objCoord = Coordinate.Zero;
         var tileCoord = Coordinate.Zero;
@@ -134,75 +208,5 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             RedoBufferTimeMs = UndoRedoBufferMs;
         }
-    }
-
-    public void Draw(SpriteBatch sb)
-    {
-        Brush.Draw(sb);
-        SpriteGrid.Draw(sb);
-        LevelEditorPalette.ObjectSelectorSpriteGrid.Draw(sb);
-        LevelEditorPalette.TileSelectorSpriteGrid.Draw(sb);
-        HUD.Draw(sb);
-        LevelConfirmationHUD.Draw(sb);
-    }
-
-    private void Undo()
-    {
-        var top = UndoHistory.Count - 1;
-        RedoHistory.Add(CurrentGrid);
-        CurrentGrid = UndoHistory[top];
-        UndoHistory.RemoveAt(top);
-        SpriteGrid.Init(CurrentGrid, Context);
-        Brush.Init(CurrentGrid);
-    }
-    private void Redo()
-    {
-        var top = RedoHistory.Count - 1;
-        UndoHistory.Add(CurrentGrid);
-        CurrentGrid = RedoHistory[top];
-        RedoHistory.RemoveAt(top);
-        SpriteGrid.Init(CurrentGrid, Context);
-        Brush.Init(CurrentGrid);
-    }
-
-    private void Save()
-    {
-        if (string.IsNullOrWhiteSpace(LevelNameTextBox.GetLevelName()))
-        {
-            System.Console.WriteLine("Level name cannot be empty. Please enter a valid level name.");
-        } 
-        else
-        {
-            Context.LevelName = LevelNameTextBox.GetLevelName();
-            LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
-            LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
-        }
-    }
-
-    private void InitLevelEditorGrid()
-    {
-        CurrentGrid.Init();
-        var levelFileName = FileNames.LevelFileNames[1];
-        string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
-        LevelFileParser levelFileParser = new();
-        Context.LevelName = levelFileParser.GetLevelName(levelFile);
-        Context.LevelWidth = levelFileParser.GetLevelWidth(levelFile);
-        Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
-        CurrentGrid = levelFileParser.CreateGrids(levelFile);
-
-        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
-        SpriteGrid.Init(CurrentGrid, Context);
-    }
-
-    private void InitUI()
-    {
-        Gum.GumService.Default.Root.Children.Clear();
-        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
-        LevelEditorPalette.Init();
-        LevelEditorPalette.CreateLevelEditorPanel();
-        LevelNameTextBox = new();
-        LevelNameTextBox.CreateLevelNameTextBox();
-        LevelConfirmationHUD = new(uIFontAtlas);
-        LevelConfirmationHUD.Init();
     }
 }
