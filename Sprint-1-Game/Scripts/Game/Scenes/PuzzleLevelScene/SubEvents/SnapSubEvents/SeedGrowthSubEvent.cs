@@ -6,16 +6,16 @@ public class SeedGrowthSubEvent : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var vineSeedCoords = gridPointer.GetTilePointers(TileIds.VineSeed).Keys;
-        var pumpkinSeedCoords = gridPointer.GetTilePointers(TileIds.PumpkinSeed).Keys;
+        var vineSeeds = gridPointer.GetTilePointers(TileIds.VineSeed);
+        var pumpkinSeeds = gridPointer.GetTilePointers(TileIds.PumpkinSeed);
 
-        foreach (var coord in vineSeedCoords)
+        foreach (var vineSeed in vineSeeds)
         {
-            GrowVine(spriteGrid, gridPointer, coord);
+            GrowVine(spriteGrid, gridPointer, vineSeed.Position);
         }
-        foreach (var coord in pumpkinSeedCoords)
+        foreach (var pumpkinSeed in pumpkinSeeds)
         {
-            GrowPumpkin(spriteGrid, gridPointer, coord);
+            GrowPumpkin(spriteGrid, gridPointer, pumpkinSeed.Position);
         }
     }
 
@@ -40,7 +40,7 @@ public class SeedGrowthSubEvent : ILevelSubEvent
         var tile = gridPointer.GetTile(nextCoord);
         var vineTile = TileFactory.CreateVineTile();
 
-        while (!tile.IsWalkable)
+        while (!(tile is IWalkable))
         {
             SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, direction, vineRotation, vineTile);
 

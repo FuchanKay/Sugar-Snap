@@ -17,8 +17,7 @@ public class PickItemSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
         var itemGrid = gridPointer.GetGrid(targetCoord);
         var itemObj = itemGrid.Object;
         var itemTile = itemGrid.Tile;
-        
-        if (itemObj.IsPickable)
+        if (itemObj is ICollectable)
         {
             if (inventoryManager.AddItem(itemObj))
             {

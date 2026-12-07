@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class FloorTile : ITile
+public class FloorTile : ITile, IWalkable, IRotatable
 {
     public ITile Clone()
     {
@@ -16,7 +16,6 @@ public class FloorTile : ITile
     }
     public TileIds Id => TileIds.Floor;
     public string RegionName { get; set; }
-    public bool IsWalkable => true;
-    public bool IsRotatable => true;
     public Directions Direction { get; set; }
+    public Coordinate Position { get; set; }
 }

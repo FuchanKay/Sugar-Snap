@@ -24,4 +24,6 @@ public class TextureNames
     public readonly static string Bat = "Bat";
     public readonly static string Frog = "Frog";
     public readonly static string Zombie = "Zombie";
+    public readonly static string GameTitle = "GameTitle";
+    public readonly static string TitleSceneBackground = "TitleSceneBackground";
 }
