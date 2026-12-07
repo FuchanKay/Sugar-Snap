@@ -34,6 +34,8 @@ public class InputLoader (IInputManager buttonManager, IInputManager mouseManage
 
         ButtonInput.MapInput(InputNames.Snap, (int)Keys.F);
 
+        ButtonInput.MapInput(InputNames.Save, (int)Keys.U);
+
         ButtonInput.MapInput(InputNames.ExitGame, (int)Keys.Q);
         ButtonInput.MapInput(InputNames.Resume, (int)Keys.Escape);
         ButtonInput.MapInput(InputNames.ResetGame, (int)Keys.R);
