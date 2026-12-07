@@ -23,6 +23,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
     private readonly EffectSpriteFactory EffectSpriteFactory = new(textureAtlas);
     private LevelEditorHUDPanel HUD = new(uIFontAtlas);
+    private LevelConfirmationHUD LevelConfirmationHUD = new(uIFontAtlas);
     private readonly List<GridPointer> UndoHistory = [];
     private readonly List<GridPointer> RedoHistory = [];
     private readonly int UndoHistoryMaxLength = 2000;
@@ -56,6 +57,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         }
 
         Brush.Update(dtMs);
+        LevelConfirmationHUD.Update(dtMs);
 
         var objCoord = Coordinate.Zero;
         var tileCoord = Coordinate.Zero;
@@ -141,6 +143,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         LevelEditorPalette.ObjectSelectorSpriteGrid.Draw(sb);
         LevelEditorPalette.TileSelectorSpriteGrid.Draw(sb);
         HUD.Draw(sb);
+        LevelConfirmationHUD.Draw(sb);
     }
 
     private void Undo()
@@ -172,6 +175,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             Context.LevelName = LevelNameTextBox.GetLevelName();
             LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+            LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
         }
     }
 
@@ -198,5 +202,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         LevelEditorPalette.CreateLevelEditorPanel();
         LevelNameTextBox = new();
         LevelNameTextBox.CreateLevelNameTextBox();
+        LevelConfirmationHUD = new(uIFontAtlas);
+        LevelConfirmationHUD.Init();
     }
 }
