@@ -25,7 +25,8 @@ public class FileNames
     public readonly static string FrogTexture = "Images/frog";
     public readonly static string ZombieTexture = "Images/zombie";
     public readonly static string FontTexture = "Images/hud_font_sheet";
-
+    public readonly static string GameTitle = "Images/GameTitle";
+    public readonly static string TitleSceneBackground = "Images/TitleSceneBackground";
     public readonly static string[] LevelFileNames = ["Content/Levels/level1.csv", 
     "Content/Levels/level2.csv", 
     "Content/Levels/level3.csv", 
