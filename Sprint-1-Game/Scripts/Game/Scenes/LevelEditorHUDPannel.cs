@@ -26,7 +26,7 @@ public class LevelEditorHUDPanel(UIFontAtlas uIFontAtlas)
                                     + "Undo: Z\n"
                                     + "Redo: Y\n"
                                     + "Play Level: M\n"
-                                    + "Save Level: U\n";
+                                    + "Type Level Name and \nPress Enter to Save...\n";
 
     }
     public void Update(int dtMs)

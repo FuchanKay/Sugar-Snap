@@ -54,6 +54,11 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         if (!LevelNameTextBox.IsFocused())
         {
             UpdateLevelEditorInputs(dtMs);
+        } 
+        
+        if (LevelNameTextBox.CheckAndResetNameConfirmation())
+        {
+            Save();
         }
 
         LevelConfirmationHUD.Update(dtMs);
@@ -90,16 +95,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
     private void Save()
     {
-        if (string.IsNullOrWhiteSpace(LevelNameTextBox.GetLevelName()))
-        {
-            System.Console.WriteLine("Level name cannot be empty. Please enter a valid level name.");
-        } 
-        else
-        {
-            Context.LevelName = LevelNameTextBox.GetLevelName();
-            LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
-            LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
-        }
+        Context.LevelName = LevelNameTextBox.GetLevelName();
+        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+        LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
+        LevelNameTextBox.ClearLevelName();
     }
 
     private void InitLevelEditorGrid()

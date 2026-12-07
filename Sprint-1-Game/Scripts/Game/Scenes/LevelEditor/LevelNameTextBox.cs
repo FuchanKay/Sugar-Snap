@@ -9,10 +9,11 @@ public class LevelNameTextBox()
 {
     private Panel TextBoxPanel;
     private TextBox TextBox;
-    int BoxWidth = 200;
-    int PanelHeight = 40;
-    int panelXPos = 900;
-    int panelYPos = 500;
+    private bool isNameConfirmed = false;
+    private int BoxWidth = 200;
+    private int PanelHeight = 40;
+    private int panelXPos = 900;
+    private int panelYPos = 500;
 
     public void CreateLevelNameTextBox()
     {
@@ -27,6 +28,16 @@ public class LevelNameTextBox()
         TextBox.Width = BoxWidth;
         TextBox.Placeholder = "Enter level name...";
         TextBoxPanel.AddChild(TextBox);
+        TextBox.AcceptsReturn = false;
+
+        TextBox.EditCommitted += (_, _) =>
+        {
+            if (!string.IsNullOrWhiteSpace(GetLevelName()))
+            {
+                TextBox.IsFocused = false;
+                isNameConfirmed = true;
+            }
+        };
     }  
 
     public bool IsFocused()
@@ -37,5 +48,20 @@ public class LevelNameTextBox()
     public string GetLevelName()
     {
         return TextBox.Text;
+    }
+
+    public void ClearLevelName()
+    {
+        TextBox.Text = "";
+    }
+    
+    public bool CheckAndResetNameConfirmation()
+    {
+        if (isNameConfirmed)
+        {
+            isNameConfirmed = false;
+            return true;
+        }
+        return false;
     }
 }
