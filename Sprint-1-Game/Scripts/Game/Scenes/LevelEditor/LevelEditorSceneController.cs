@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Gum.DataTypes.Variables;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
 

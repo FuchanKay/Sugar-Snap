@@ -25,7 +25,8 @@ public class FogManager
         LeaveTrail = leaveTrail;
         RevealPositions = revealPositions;
         ExploredMask = null;
-        Radius = 85f * PlayerSprite.Scale;
+        Radius = 85f;
+        if(PlayerSprite != null) Radius *= PlayerSprite.Scale;
         FadeWidth = Radius/3f;
     }
 
@@ -36,6 +37,8 @@ public class FogManager
 
     public void Draw(SpriteBatch sb)
     {
+        if(PlayerSprite == null) return;
+
         var viewport = sb.GraphicsDevice.Viewport;
         if(ExploredMask == null)
         {
@@ -67,6 +70,12 @@ public class FogManager
         sb.End();
 
         sb.Begin(SpriteSortMode.FrontToBack);
+    }
+
+    public void ResetExploredArea()
+    {
+        ExploredMask = null;
+        LastRecordedPosition = null;
     }
 
     private void RevealPosition(Vector2 center, int width, int height)
