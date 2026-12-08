@@ -30,8 +30,12 @@ public class FogManager
         LeaveTrail = leaveTrail;
         RevealPositions = revealPositions;
         ExploredMask = null;
-        Radius = 85f * PlayerSprite.Scale;
-        ToggleableRadius = 60f * PlayerSprite.Scale;
+        Radius = 85f;
+        ToggleableRadius = 60f;
+        if(PlayerSprite != null) {
+            Radius *= PlayerSprite.Scale;
+            ToggleableRadius *= PlayerSprite.Scale;
+        }
         FadeWidth = Radius/3f;
         ToggleLightedPositions(toggleablePositions, false);
     }
@@ -43,6 +47,8 @@ public class FogManager
 
     public void Draw(SpriteBatch sb)
     {
+        if(PlayerSprite == null) return;
+
         var viewport = sb.GraphicsDevice.Viewport;
         if(ExploredMask == null)
         {
@@ -95,6 +101,11 @@ public class FogManager
             ToggleableCount++;
             if(ToggleableCount > MaxToggleables) break;
         }
+    }
+    public void ResetExploredArea()
+    {
+        ExploredMask = null;
+        LastRecordedPosition = null;
     }
 
     private void RevealPosition(Vector2 center, int width, int height)

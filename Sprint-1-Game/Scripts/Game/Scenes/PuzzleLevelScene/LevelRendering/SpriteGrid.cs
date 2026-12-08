@@ -44,6 +44,11 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         FogManager.ToggleLightedPositions(togglePositions, LightsOn);
     }
 
+    public void ResetFog()
+    {
+        FogManager.ResetExploredArea();
+    }
+
     // OBJECT SPRITE METHODS
     public ISprite GetObjectSprite(Coordinate coord)
     {

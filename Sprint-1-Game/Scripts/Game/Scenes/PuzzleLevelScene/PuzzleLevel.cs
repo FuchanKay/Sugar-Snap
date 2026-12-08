@@ -141,7 +141,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
-        SpriteGrid.FogOfWarInit(CurrentLevelState.GridPointer, Context);
+        SpriteGrid.ResetFog();
 
         SubEventStack.Clear();
         EventQueue.Clear();
