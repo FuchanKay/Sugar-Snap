@@ -17,6 +17,7 @@ public class LevelContext
     public bool PlayerIsDead { get; set; }
     public bool LevelIsCompleted { get; set; }
     public bool LevelEditorMode { get; set; }
+    public bool ToggleLightsOn { get; set; } = false;
     public enum FogOfWarState {None, Trail, NoTrail};
     public FogOfWarState FogOfWar { get; set; }
     public LevelContext Clone()
@@ -34,6 +35,7 @@ public class LevelContext
             PlayerIsDead = PlayerIsDead,
             LevelIsCompleted = LevelIsCompleted,
             LevelEditorMode = LevelEditorMode,
+            ToggleLightsOn = ToggleLightsOn,
             FogOfWar = FogOfWar
         };
     }

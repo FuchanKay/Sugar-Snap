@@ -119,6 +119,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
         var top = UndoHistory.Count - 1;
         CurrentLevelState = UndoHistory[top];
+        Context = CurrentLevelState.Context;
         UndoHistory.RemoveAt(top);
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SubEventStack.Clear();
