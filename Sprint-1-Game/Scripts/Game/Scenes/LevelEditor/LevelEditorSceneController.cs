@@ -1,8 +1,6 @@
 using System.Collections.Generic;
-using Gum.DataTypes.Variables;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
-using static Scripts.Game.LevelContext;
 
 namespace Scripts.Game;
 public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
