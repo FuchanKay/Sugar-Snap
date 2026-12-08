@@ -7,8 +7,8 @@ public class GridPointer
     private readonly Dictionary<Coordinate, Grid> CoordToGrid = [];
     private readonly Dictionary<ObjectIds, List<IObject>> ObjectReferences = [];
     private readonly Dictionary<TileIds, List<ITile>> TileReferences = [];
-    public readonly List<IEnemy> EnemyReferences = [];
-    public Dictionary<Directions, List<IObject>> ObjectsJustMoved = [];
+    private readonly Dictionary<Directions, List<IObject>> ObjectsJustMoved = [];
+    private int EnemyCount;
 
     public void Init()
     {
@@ -20,6 +20,7 @@ public class GridPointer
         {
             TileReferences.Add(id, []);
         }
+        EnemyCount = 0;
     }
 
     public void SetGrid(Coordinate coord, Grid grid)
@@ -33,7 +34,7 @@ public class GridPointer
             oldTilePointer.Remove(GetTile(coord));
             CoordToGrid.Remove(coord);
 
-            if (oldGrid.Object is IEnemy) EnemyReferences.Remove(oldGrid.Object as IEnemy);
+            if (oldGrid.Object is IEnemy) EnemyCount--;
         }
 
         var newObjPointers = ObjectReferences[grid.Object.Id];
@@ -45,7 +46,7 @@ public class GridPointer
         newTilePointers.Add(grid.Tile);
         CoordToGrid[coord] = grid;
 
-        if (grid.Object is IEnemy) EnemyReferences.Add(grid.Object as IEnemy);
+        if (grid.Object is IEnemy) EnemyCount++;
     }
 
     public void SetObject(Coordinate coord, IObject obj)
@@ -53,12 +54,12 @@ public class GridPointer
         var gridToSetObj = CoordToGrid[coord];
         var oldObjPointers = ObjectReferences[gridToSetObj.Object.Id];
         oldObjPointers.Remove(GetObject(coord));
-        if (gridToSetObj.Object is IEnemy) EnemyReferences.Remove(gridToSetObj.Object as IEnemy);
+        if (gridToSetObj.Object is IEnemy) EnemyCount--;
 
         var newObjPointers = ObjectReferences[obj.Id];
         obj.Position = coord;
         newObjPointers.Add(obj);
-        if (obj is IEnemy) EnemyReferences.Add(obj as IEnemy);
+        if (obj is IEnemy) EnemyCount++;
 
         CoordToGrid[coord].Object = obj;
     }
@@ -131,6 +132,27 @@ public class GridPointer
             return coordToObj.Position;
         }
         return Coordinate.Zero;
+    }
+
+    public void AddJustMovedObject(Directions direction, IObject obj)
+    {
+        if (!ObjectsJustMoved.ContainsKey(direction)) ObjectsJustMoved[direction] = [];
+        ObjectsJustMoved[direction].Add(obj);
+    }
+
+    public Dictionary<Directions, List<IObject>> GetJustMovedObjects()
+    {
+        return ObjectsJustMoved;
+    }
+
+    public void ClearJustMovedObjects()
+    {
+        ObjectsJustMoved.Clear();
+    }
+
+    public int GetEnemyCount()
+    {
+        return EnemyCount;
     }
 
     public GridPointer Clone()

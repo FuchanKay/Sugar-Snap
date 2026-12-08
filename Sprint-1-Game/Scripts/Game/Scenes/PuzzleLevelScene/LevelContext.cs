@@ -1,3 +1,5 @@
+using System.Security.Cryptography.X509Certificates;
+
 namespace Scripts.Game;
 
 public class LevelContext
@@ -15,7 +17,8 @@ public class LevelContext
     public bool PlayerIsDead { get; set; }
     public bool LevelIsCompleted { get; set; }
     public bool LevelEditorMode { get; set; }
-    public bool FogOfWar { get; set; }
+    public enum FogOfWarState {Trail, NoTrail, None};
+    public FogOfWarState FogOfWar { get; set; }
     public LevelContext Clone()
     {
         return new LevelContext

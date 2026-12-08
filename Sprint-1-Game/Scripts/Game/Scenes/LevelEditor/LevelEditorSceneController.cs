@@ -45,6 +45,22 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         HUD.Init();
     }
 
+    public void Init(LevelState levelState)
+    {
+        CurrentGrid = levelState.GridPointer.Clone();
+        Context = levelState.Context.Clone();
+        InitUI();
+
+        UndoHistory.Clear();
+        UndoHistory.Add(CurrentGrid.Clone());
+
+        Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
+        Brush.Init(CurrentGrid);
+
+        HUD = new(uIFontAtlas);
+        HUD.Init();
+    }
+
     public void Update(int dtMs)
     {
         SpriteGrid.Update(dtMs);
