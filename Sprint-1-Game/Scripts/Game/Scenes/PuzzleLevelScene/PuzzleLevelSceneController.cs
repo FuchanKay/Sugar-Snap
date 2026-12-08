@@ -21,6 +21,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
     private ILevelTransition LevelTransition;
     public int CurrentLevelIndex = 0;
     private readonly int MovementInputBufferMs = 200;
+    private GameClock GameClock = new();
     private readonly (string Primary, string Alternate, Directions Direction, int BufferTimer)[] DirectionalInputs =
     [
         (InputNames.MoveNorth, InputNames.MoveNorthAlt, Directions.North, 200),
@@ -59,6 +60,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
 
     public void Update(int dtMs)
     {
+        GameClock.Update(dtMs);
         if (LevelTransition.IsActive)
         {
             LevelTransition.Update(dtMs);
@@ -137,6 +139,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
             if(item is InteractiveGue asInteractiveGue)
             {
                 (asInteractiveGue.FormsControlAsObject as ILevelScreen)?.FetchLevel(Level);
+                (asInteractiveGue.FormsControlAsObject as IClockScreen)?.FetchClock(GameClock);
                 (asInteractiveGue.FormsControlAsObject as IUpdateScreen)?.Update(dtMs);
                 
             }
