@@ -3,7 +3,7 @@ namespace Scripts.Game;
 
 using Scripts.GameComponents;
 
-public class BombSnapSubEvent(List<IObject> bombs, Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
+public class BombExplosionSubEvent(List<IObject> bombs, Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
 {
     protected List<IObject> Bombs = bombs;
     public virtual void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)

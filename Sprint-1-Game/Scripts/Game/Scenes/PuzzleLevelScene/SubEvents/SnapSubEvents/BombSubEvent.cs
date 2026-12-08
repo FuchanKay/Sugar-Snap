@@ -15,7 +15,7 @@ public class BombSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
             SubEventMethods.AnimateObject(spriteGrid, bomb.Position, AnimationNames.BombFizzle);
         }
 
-        subEventStack.Push(new BombSnapSubEvent(bombs, subEventStack));
-        subEventStack.Push(new TimedBombSnapSubEvent(timedBombs, subEventStack));
+        subEventStack.Push(new BombExplosionSubEvent(bombs, subEventStack));
+        subEventStack.Push(new TimedBombExplosionSubEvent(timedBombs, subEventStack));
     }
 }

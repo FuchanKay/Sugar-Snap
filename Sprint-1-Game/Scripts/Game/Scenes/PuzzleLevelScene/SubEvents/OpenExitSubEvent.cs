@@ -13,14 +13,9 @@ public class OpenExitSubEvent() : ILevelSubEvent
             var doorCheck = gridPointer.GetObject(door.Position) as DoorObject;
             if (!doorCheck.IsOpen)
             {
-                OpenDoor(spriteGrid, door.Position);
+                SubEventMethods.AnimateObject(spriteGrid, door.Position, AnimationNames.DoorOpening);
                 doorCheck.IsOpen = true;
             }
         }
-    }
-
-    private static void OpenDoor(SpriteGrid spriteGrid, Coordinate doorCoord)
-    {
-        SubEventMethods.AnimateObject(spriteGrid, doorCoord, AnimationNames.DoorOpening);
     }
 }

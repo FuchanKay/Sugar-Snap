@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 namespace Scripts.Game;
 
+using System.Linq;
 using Scripts.GameComponents;
 
 public class WarlockSwapSubEvent(Stack<ILevelSubEvent> subEventStack, bool doWandRaiseAnimation) : ILevelSubEvent
@@ -10,18 +11,17 @@ public class WarlockSwapSubEvent(Stack<ILevelSubEvent> subEventStack, bool doWan
         var warlockPointer = gridPointer.GetObjectPointers(ObjectIds.Warlock);
         bool warlockExists = warlockPointer.Count > 0;
 
-        if(warlockExists && doWandRaiseAnimation)
-        {
-            audioManager.PlaySound(SoundNames.MagicSparkle);
-            SubEventMethods.AnimateObject(spriteGrid, warlockPointer[0].Position, AnimationNames.WandRaise);
-            subEventStack.Push(new WarlockSwapSubEvent(subEventStack, false));
-
-            return;
-        }
-
         if (warlockExists)
         {
-            var warlock = warlockPointer[0];
+            if(doWandRaiseAnimation)
+            {
+                audioManager.PlaySound(SoundNames.MagicSparkle);
+                SubEventMethods.AnimateObject(spriteGrid, warlockPointer.First().Position, AnimationNames.WandRaise);
+                subEventStack.Push(new WarlockSwapSubEvent(subEventStack, false));
+
+                return;
+            }
+            var warlock = warlockPointer.First();
             var playerCoord = gridPointer.GetPlayerCoord();
             var playerObj = gridPointer.GetObject(playerCoord);
 
