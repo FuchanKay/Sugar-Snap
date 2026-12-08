@@ -48,6 +48,8 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         gameLayoutManager.LevelLayout(Context);
         CurrentLevelState = new LevelState(levelFileParser.CreateGrids(LevelFile), new InventoryManager(), Context);
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
+        SpriteGrid.FogOfWarInit(CurrentLevelState.GridPointer, Context);
+        StartAmbientNoise();
     }
 
     public void Init(GridPointer grid, LevelContext context)
@@ -59,6 +61,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         CurrentLevelState = new LevelState(grid, new InventoryManager(), context);
         LevelStart = CurrentLevelState.Clone();
         SpriteGrid.Init(grid, Context);
+        StartAmbientNoise();
     }
 
     public void Update(int dtMs)
@@ -171,5 +174,19 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             }
         }
         if (UndoHistory.Count > UndoHistoryMaxLength) UndoHistory.RemoveAt(0);
+    }
+
+    private void StartAmbientNoise()
+    {
+        AudioManager.StopSongs();
+        var gridPointer = CurrentLevelState.GridPointer;
+        if(gridPointer.GetTilePointers(TileIds.Water).Count > 0)
+        {
+            AudioManager.PlaySong(SoundNames.WaterGurgle);
+        } 
+        else if(gridPointer.GetTilePointers(TileIds.Lava).Count > 0)
+        {
+            AudioManager.PlaySong(SoundNames.LavaBubble);
+        }
     }
 }

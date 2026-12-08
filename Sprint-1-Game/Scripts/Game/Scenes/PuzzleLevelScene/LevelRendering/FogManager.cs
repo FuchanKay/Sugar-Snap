@@ -14,10 +14,15 @@ public class FogManager
     private bool LeaveTrail = false;
     private List<Vector2> RevealPositions = [];
     #nullable enable
+    private int ToggleableCount = 0;
+    private const int MaxToggleables = 50;
+    private readonly Vector2[] ToggleablePositions = new Vector2[MaxToggleables]; 
+    private float ToggleableRadius;
+
     private Texture2D? ExploredMask;
     private Vector2? LastRecordedPosition;
 
-    public void Init(ISprite playerSprite, Effect fogOfWarEffect, bool leaveTrail, List<Vector2> revealPositions)
+    public void Init(ISprite playerSprite, Effect fogOfWarEffect, bool leaveTrail, List<Vector2> revealPositions, List<Vector2> toggleablePositions)
     {
         PlayerSprite = playerSprite;
         LastRecordedPosition = null;
@@ -26,8 +31,13 @@ public class FogManager
         RevealPositions = revealPositions;
         ExploredMask = null;
         Radius = 85f;
-        if(PlayerSprite != null) Radius *= PlayerSprite.Scale;
+        ToggleableRadius = 60f;
+        if(PlayerSprite != null) {
+            Radius *= PlayerSprite.Scale;
+            ToggleableRadius *= PlayerSprite.Scale;
+        }
         FadeWidth = Radius/3f;
+        ToggleLightedPositions(toggleablePositions, false);
     }
 
     public void Update(ISprite playerSprite)
@@ -55,6 +65,11 @@ public class FogManager
         FogOfWarEffect.Parameters["Radius"].SetValue(Radius);
         FogOfWarEffect.Parameters["FadeWidth"].SetValue(FadeWidth);
 
+        // toggleable parameters
+        FogOfWarEffect.Parameters["ToggleablePositions"].SetValue(ToggleablePositions);
+        FogOfWarEffect.Parameters["ToggleableCount"].SetValue(ToggleableCount);
+        FogOfWarEffect.Parameters["ToggleableRadius"].SetValue(ToggleableRadius);
+
         sb.End();
 
         sb.Begin(SpriteSortMode.FrontToBack, BlendState.AlphaBlend, effect: FogOfWarEffect);
@@ -72,6 +87,21 @@ public class FogManager
         sb.Begin(SpriteSortMode.FrontToBack);
     }
 
+    /*
+    Toggles "light" on or off at specified positions
+    */
+    public void ToggleLightedPositions(List<Vector2> togglePositions, bool lightsOn)
+    {
+        ToggleableCount = 0;
+        if (!lightsOn) return;
+        
+        foreach (var pos in togglePositions)
+        {
+            ToggleablePositions[ToggleableCount] = pos;
+            ToggleableCount++;
+            if(ToggleableCount > MaxToggleables) break;
+        }
+    }
     public void ResetExploredArea()
     {
         ExploredMask = null;

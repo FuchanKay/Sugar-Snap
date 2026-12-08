@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using Scripts.GameComponents;
 namespace Scripts.Game;
 
-public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
+public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack, bool isFirst) : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
@@ -18,8 +19,9 @@ public class IceSlideSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
                 var isDestinationEmpty = gridPointer.GetObject(destinationCoord).Id == ObjectIds.Empty;
                 if (standingTile.Id == TileIds.Ice && isDestinationEmpty)
                 {
+                    if(isFirst) audioManager.PlaySound(SoundNames.IceSlide);
                     SlideObject(spriteGrid, gridPointer, obj, destinationCoord);
-                    subEventStack.Push(new IceSlideSubEvent(subEventStack));
+                    subEventStack.Push(new IceSlideSubEvent(subEventStack, false));
                 }
             }
         }

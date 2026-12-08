@@ -20,7 +20,6 @@ public class RegionNames
     public readonly static string TopOfWall = "Top of Wall";
     public readonly static string ClosedDoor = "Closed Door";
     public readonly static string Bomb = "Bomb";
-    public readonly static string Key = "Key";
     public readonly static string TimedBomb = "Timed Bomb";
     public readonly static string Explosion = "Explosion";
 
@@ -47,6 +46,7 @@ public class RegionNames
     public readonly static string IdleNorth = "Object Idle North";
     public readonly static string IdleEast = "Object Idle East";
     public readonly static string IdleWest = "Object Idle West";
+    public readonly static string Heart = "Player Heart";
     public readonly static string LizardMouthOpenNorth = "Lizard Mouth Open North";
     public readonly static string LizardMouthOpenEast = "Lizard Mouth Open East";
     public readonly static string LizardMouthOpenSouth = "Lizard Mouth Open South";
@@ -62,7 +62,6 @@ public class RegionNames
     public readonly static string ZombieIdleS = "Zombie Idle South";
     public readonly static string ZombieIdleW = "Zombie Idle West";
     public readonly static string Skeleton = "Skeleton";
-    public readonly static string Warlock = "Warlock";
     public readonly static string Bat = "Bat";
 
     public static string ToIdleRegionName(Directions direction)

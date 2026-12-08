@@ -166,6 +166,7 @@ public class LevelFileParser()
             "OpenDoor" => ObjectFactory.CreateOpenDoor(),
             "Key" => ObjectFactory.CreateKey(),
             "TimedBomb" => ObjectFactory.CreateTimedBomb(),
+            "Firefly" => ObjectFactory.CreateFirefly(),
             "Skeleton" => ObjectFactory.CreateSkeleton(),
             "Warlock" => ObjectFactory.CreateWarlock(),
             "BlueLizard" => ObjectFactory.CreateBlueLizard(direction),

@@ -19,6 +19,11 @@ public class AudioManager : IAudioManager
         SongController.Play(songName);
     }
 
+    public void StopSongs()
+    {
+        MediaPlayer.Stop();
+    }
+
     public void SoundVolumeUp()
     {
         SoundController.Volume += VolumeIncrement;

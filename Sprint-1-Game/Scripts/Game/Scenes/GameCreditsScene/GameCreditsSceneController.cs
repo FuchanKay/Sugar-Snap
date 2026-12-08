@@ -45,8 +45,8 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
 
     private void SproutHeartInit()
     {
-        SproutHeart.Texture = textureAtlas.GetTexture(TextureNames.CreditsSprout);
-        SproutHeart.IdleName = RegionNames.DirtTile;
+        SproutHeart.Texture = textureAtlas.GetTexture(TextureNames.Player);
+        SproutHeart.IdleName = RegionNames.Heart;
         SproutHeart.SetState(SproutHeart.IdleName);
         Vector2 sproutPosition = new((window.ClientBounds.Width * (3f / 5f)), (window.ClientBounds.Height) / 2f);
         SproutHeart.CurrentPosition = sproutPosition;

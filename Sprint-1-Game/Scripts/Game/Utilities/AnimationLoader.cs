@@ -80,15 +80,18 @@ public class AnimationLoader (ITextureAtlas textureAtlas)
         // door
         TextureAtlas.AddAnimation(AnimationNames.DoorOpening, 3, 1, 4, 64, 64, 150);
         TextureAtlas.AddAnimation(AnimationNames.OpenDoorIdle, 3, 4, 2, 64, 64, idleDelay);
+
+        TextureAtlas.AddAnimation(AnimationNames.BombFizzle, 4, 1, 3, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.KeyIdle, 4, 4, 2, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.FireflyIdle, 1, 0, 4, 64, 64, rotateDelay);
     }
 
     private void AddEffectAnimations()
     {
-        TextureAtlas.AddAnimation(AnimationNames.Explosion, 0, 0, 4, 105, 96);
-        TextureAtlas.AddAnimation(AnimationNames.LaserImpact, 0, 0, 4, 105, 96, 150);
-        TextureAtlas.AddAnimation(AnimationNames.LavaSplash, 1, 0, 6, 64, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.WaterSplash, 0, 0, 6, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.LavaSplash, 1, 0, 6, 64, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.Slash, 2, 0, 6, 64, 64, 30);
+        TextureAtlas.AddAnimation(AnimationNames.Explosion, 3, 0, 5, 64, 64);
     }
 
     private void AddEnemyAnimations()
@@ -104,5 +107,8 @@ public class AnimationLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddAnimation(AnimationNames.ZombieWalkWest, 1, 0, 3, 32, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.ZombieWalkEast, 2, 0, 3, 32, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.ZombieWalkNorth, 3, 0, 3, 32, 64, 80);
+
+        TextureAtlas.AddAnimation(AnimationNames.WarlockIdle, 0, 0, 2, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.WandRaise, 0, 1, 5, 64, 64, 120);
     }
 }

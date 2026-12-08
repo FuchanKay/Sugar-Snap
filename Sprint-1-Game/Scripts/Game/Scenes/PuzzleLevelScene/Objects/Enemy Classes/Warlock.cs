@@ -20,7 +20,7 @@ public class Warlock : IEnemy, IPushable
     public ObjectIds Id => ObjectIds.Warlock;
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
-    public string RegionName => RegionNames.Warlock;
+    public string RegionName => AnimationNames.WarlockIdle;
 
     public int Health { get; set; } = 1;
 }
