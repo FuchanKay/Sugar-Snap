@@ -13,7 +13,6 @@ public class FileNames
     public readonly static string PlayerTexture = "Images/player-sprites";
     public readonly static string CreditsSproutTexture = "Images/player-heart-credits";
     public readonly static string KeyTexture = "Images/key";
-    public readonly static string ExplosionTexture = "Images/explosionAtlas";
     public readonly static string SlashTexture = "Images/skeletonAttackEffect";
 
     public readonly static string SkeletonTexture = "Images/skeleton";

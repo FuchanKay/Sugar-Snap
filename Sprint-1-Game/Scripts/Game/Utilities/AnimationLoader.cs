@@ -86,11 +86,10 @@ public class AnimationLoader (ITextureAtlas textureAtlas)
 
     private void AddEffectAnimations()
     {
-        TextureAtlas.AddAnimation(AnimationNames.Explosion, 0, 0, 4, 105, 96);
-        TextureAtlas.AddAnimation(AnimationNames.LaserImpact, 0, 0, 4, 105, 96, 150);
-        TextureAtlas.AddAnimation(AnimationNames.LavaSplash, 1, 0, 6, 64, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.WaterSplash, 0, 0, 6, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.LavaSplash, 1, 0, 6, 64, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.Slash, 2, 0, 6, 64, 64, 30);
+        TextureAtlas.AddAnimation(AnimationNames.Explosion, 3, 0, 5, 64, 64);
     }
 
     private void AddEnemyAnimations()
