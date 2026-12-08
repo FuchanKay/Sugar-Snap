@@ -2,8 +2,8 @@ using System;
 
 public class GameClock
 {
-    private static int MsClock = 0;
-    public static string FormattedClock {get; private set;}
+    private int MsClock = 0;
+    public string FormattedClock {get; private set;}
     public void Update(int dtMs)
     {
         MsClock += dtMs;

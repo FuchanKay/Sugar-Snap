@@ -16,6 +16,7 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
     private QuitConfirmationPopup QuitConfirmation;
     public enum GameStates {Play, Paused};
     public GameStates currentGameState = GameStates.Play;
+    private GameClock GameClock = new();
 
     public void Init()
     {
@@ -111,10 +112,10 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         var levelEditorScene = new LevelEditorSceneController(this, buttonInput, mouseInput, audioManager, textureAtlas, uIFontAtlas, shaderManager);
         NameSceneMap.TryAdd(SceneNames.LevelEditor, levelEditorScene);
 
-        var puzzleLevelScene = new PuzzleLevelSceneController(this, buttonInput, audioManager, shaderManager, textureAtlas, uIFontAtlas, window);
+        var puzzleLevelScene = new PuzzleLevelSceneController(this, buttonInput, audioManager, shaderManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.PuzzleLevel, puzzleLevelScene);
 
-        var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window);
+        var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.GameCredits, gameCreditsScene);
     }
 }
