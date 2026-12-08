@@ -4,7 +4,7 @@ using Scripts.GameComponents;
 
 namespace Scripts.Game;
 
-public class GameCreditsSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window) : ISceneController
+public class GameCreditsSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window, GameClock gameClock) : ISceneController
 {
     private readonly static int ExitGameButtonX = 200, ExitGameButtonY = 400;
     private Button ExitGameButton;
@@ -37,7 +37,7 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
     private void CreditsTextInit()
     {
         GameCompleteMessage.Init(FontNames.DungeonFont);
-        GameCompleteMessage.Text = "Thank you for playing!\n\nGame Created By:\nFuma\nMallory\nSadie\nYongan\nLucas";
+        GameCompleteMessage.Text = $"Thank you for playing!\nTotal Time Spend: {gameClock.ClockString}\n\nGame Created By:\nFuma\nMallory\nSadie\nYongan\nLucas";
         GameCompleteMessage.Pos = new Vector2((window.ClientBounds.Width - GameCompleteMessage.Size.X) / 4f, (window.ClientBounds.Height - GameCompleteMessage.Size.Y)/4f);
         GameCompleteMessage.Color = Color.Gold;
         
