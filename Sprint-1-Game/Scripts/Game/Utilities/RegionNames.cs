@@ -47,6 +47,7 @@ public class RegionNames
     public readonly static string IdleNorth = "Object Idle North";
     public readonly static string IdleEast = "Object Idle East";
     public readonly static string IdleWest = "Object Idle West";
+    public readonly static string Heart = "Player Heart";
     public readonly static string LizardMouthOpenNorth = "Lizard Mouth Open North";
     public readonly static string LizardMouthOpenEast = "Lizard Mouth Open East";
     public readonly static string LizardMouthOpenSouth = "Lizard Mouth Open South";

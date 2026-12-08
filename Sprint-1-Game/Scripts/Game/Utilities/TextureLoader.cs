@@ -7,7 +7,6 @@ public class TextureLoader (ITextureAtlas textureAtlas)
     public void BindAllTextures()
     {
         TextureAtlas.AddTexture(TextureNames.Player, FileNames.PlayerTexture);
-        TextureAtlas.AddTexture(TextureNames.CreditsSprout, FileNames.CreditsSproutTexture);
         TextureAtlas.AddTexture(TextureNames.TileSprites, FileNames.TileTextures);
         BindButtonTextures();
         BindObjectTextures();

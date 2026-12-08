@@ -18,6 +18,7 @@ public class RegionLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddRegion(RegionNames.IdleSouth, 7, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.IdleEast, 1, 0, 64, 64);
         TextureAtlas.AddRegion(RegionNames.IdleWest, 5, 0, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.Heart, 6, 8, 64, 64);
     }
 
     private void AddTileRegions()

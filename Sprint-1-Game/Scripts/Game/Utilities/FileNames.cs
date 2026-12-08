@@ -11,7 +11,6 @@ public class FileNames
     public readonly static string EffectTextures = "Images/effect-sprites";
     public readonly static string WallTexture = "Images/stonewall";
     public readonly static string PlayerTexture = "Images/player-sprites";
-    public readonly static string CreditsSproutTexture = "Images/player-heart-credits";
     public readonly static string KeyTexture = "Images/key";
     public readonly static string SlashTexture = "Images/skeletonAttackEffect";
 
