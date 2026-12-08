@@ -39,7 +39,7 @@ namespace GUMProject.Screens
             GameSceneHUDInstance.LevelTitleMenuInstance.LevelTitleText = $"{PuzzleLevel.Context.LevelName}";
             GameSceneHUDInstance.InventoryMenuInstance.HandleKeyboardInput();
 
-            GameSceneHUDInstance.TimeMenuInstance.TimeText = GameClock.FormattedClock;
+            GameSceneHUDInstance.TimeMenuInstance.TimeText = GameClock.ClockString;
             GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.CurrentLevelState.GridPointer.EnemyReferences.Count}";
 
         }
