@@ -60,6 +60,7 @@ public class AnimationNames
     public readonly static string BombFizzle = "-Bomb Fizzle";
     public readonly static string WarlockIdle = "-Warlock Idle";
     public readonly static string WandRaise = "-Warlock Wand Raise";
+    public readonly static string KeyIdle = "-Key Idle";
 
     public static string ObjectRotateClockwiseFrom(Directions direction)
     {

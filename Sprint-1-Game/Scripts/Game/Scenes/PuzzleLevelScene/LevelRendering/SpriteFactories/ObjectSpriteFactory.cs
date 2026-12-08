@@ -54,10 +54,10 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
                 spriteScale = context.GridScale * 4.0f;
                 break;
             case ObjectIds.Key:
-                sprite = new StaticSprite(textureAtlas);
-                regionName = RegionNames.Key;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Key);
-                spriteScale = context.GridScale * 0.25f;
+                sprite = new AnimatedSprite(textureAtlas);
+                regionName = obj.RegionName;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
+                spriteScale = context.GridScale * 2.0f;
                 break;
             case ObjectIds.Door:
                 sprite = new StaticSprite(textureAtlas);

@@ -17,7 +17,6 @@ public class TextureLoader (ITextureAtlas textureAtlas)
     {
         TextureAtlas.AddTexture(TextureNames.ObjectSprites, FileNames.ObjectTextures);
         TextureAtlas.AddTexture(TextureNames.Wall, FileNames.WallTexture);
-        TextureAtlas.AddTexture(TextureNames.Key, FileNames.KeyTexture);
     }
 
     private void BindEnemyTextures()

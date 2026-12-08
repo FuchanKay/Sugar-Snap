@@ -12,7 +12,6 @@ public class FileNames
     public readonly static string NpcTextures = "Images/npc-sprites";
     public readonly static string WallTexture = "Images/stonewall";
     public readonly static string PlayerTexture = "Images/player-sprites";
-    public readonly static string KeyTexture = "Images/key";
     public readonly static string SlashTexture = "Images/skeletonAttackEffect";
 
     public readonly static string SkeletonTexture = "Images/skeleton";

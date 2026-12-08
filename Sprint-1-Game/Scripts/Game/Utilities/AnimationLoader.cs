@@ -82,6 +82,7 @@ public class AnimationLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddAnimation(AnimationNames.OpenDoorIdle, 3, 4, 2, 64, 64, idleDelay);
 
         TextureAtlas.AddAnimation(AnimationNames.BombFizzle, 4, 1, 3, 64, 64);
+        TextureAtlas.AddAnimation(AnimationNames.KeyIdle, 4, 4, 2, 64, 64, idleDelay);
     }
 
     private void AddEffectAnimations()

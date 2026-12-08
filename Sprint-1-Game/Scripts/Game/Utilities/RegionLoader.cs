@@ -62,7 +62,6 @@ public class RegionLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddRegion(RegionNames.Bomb, 0, 4, 64, 64);
 
         TextureAtlas.AddRegion(RegionNames.TimedBomb, 0, 0, 256, 256);
-        TextureAtlas.AddRegion(RegionNames.Key, 0, 0, 512, 512);
     }
 
     private void AddEffectRegions()
