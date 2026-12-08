@@ -40,7 +40,7 @@ namespace GUMProject.Screens
             GameSceneHUDInstance.InventoryMenuInstance.HandleKeyboardInput();
 
             GameSceneHUDInstance.TimeMenuInstance.TimeText = GameClock.ClockString;
-            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.CurrentLevelState.GridPointer.EnemyReferences.Count}";
+            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.CurrentLevelState.GridPointer.GetEnemyCount()}";
 
         }
 

@@ -37,6 +37,9 @@ public class FileNames
     "Content/Levels/level8.csv",
     "Content/Levels/level9.csv",
     "Content/Levels/level10.csv",
+    "Content/Levels/level11.csv",
+    "Content/Levels/level12.csv",
+    "Content/Levels/level13.csv"
     ];
 
     public readonly static string[] ObjectSelectorFileNames = 

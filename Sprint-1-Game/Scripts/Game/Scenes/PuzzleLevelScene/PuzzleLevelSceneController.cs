@@ -116,11 +116,10 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
             Level.ToggleObjectHide();
         }
         gameClock.Update(dtMs);
-        Level.Update(dtMs);
-        // Exits to the main menu upon a levels completion
+        Level.Update(dtMs);        // Exits to the main menu upon a levels completion
         if (Level.Context.LevelIsCompleted && Level.Context.LevelEditorMode)
         {
-            sceneManager.Restart();
+            sceneManager.EditLevel(Level.LevelStart);
         }
         else if (Level.Context.LevelIsCompleted && !sceneManager.SceneTransition.IsActive)
         {
@@ -128,7 +127,9 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
             if (CurrentLevelIndex >= FileNames.LevelFileNames.Length)
             {
                 sceneManager.SceneTransition.StartSceneTransition(SceneNames.GameCredits);
-            } else {
+            }
+            else
+            {
                 LevelTransition.StartLevelTransition(CurrentLevelIndex);
             }
         }

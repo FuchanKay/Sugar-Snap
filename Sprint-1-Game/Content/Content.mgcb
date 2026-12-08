@@ -432,6 +432,15 @@
 #begin Levels/Level10.csv
 /copy:Levels/Level10.csv
 
+#begin Levels/Level11.csv
+/copy:Levels/Level11.csv
+
+#begin Levels/Level12.csv
+/copy:Levels/Level12.csv
+
+#begin Levels/Level13.csv
+/copy:Levels/Level13.csv
+
 #begin Levels/Level2.csv
 /copy:Levels/Level2.csv
 

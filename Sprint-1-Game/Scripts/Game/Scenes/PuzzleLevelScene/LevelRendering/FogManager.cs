@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
@@ -11,18 +12,21 @@ public class FogManager
     private float Radius;
     private float FadeWidth;
     private bool LeaveTrail = false;
+    private List<Vector2> RevealPositions = [];
     #nullable enable
     private Texture2D? ExploredMask;
     private Vector2? LastRecordedPosition;
 
-    public void Init(ISprite playerSprite, Effect fogOfWarEffect, bool leaveTrail)
+    public void Init(ISprite playerSprite, Effect fogOfWarEffect, bool leaveTrail, List<Vector2> revealPositions)
     {
         PlayerSprite = playerSprite;
         LastRecordedPosition = null;
         FogOfWarEffect = fogOfWarEffect;
         LeaveTrail = leaveTrail;
+        RevealPositions = revealPositions;
         ExploredMask = null;
-        Radius = 85f * PlayerSprite.Scale;
+        Radius = 85f;
+        if(PlayerSprite != null) Radius *= PlayerSprite.Scale;
         FadeWidth = Radius/3f;
     }
 
@@ -33,13 +37,18 @@ public class FogManager
 
     public void Draw(SpriteBatch sb)
     {
+        if(PlayerSprite == null) return;
+
         var viewport = sb.GraphicsDevice.Viewport;
         if(ExploredMask == null)
         {
             ExploredMask = new Texture2D(sb.GraphicsDevice, viewport.Width, viewport.Height);
             ExploredPixels = new Color[viewport.Width * viewport.Height];
-        }    
-        if (LeaveTrail) UpdateExploredArea(PlayerSprite.CurrentPosition, viewport.Width, viewport.Height);
+            ExploredMask.SetData(ExploredPixels);
+            foreach (var position in RevealPositions)
+                RevealPosition(position, viewport.Width, viewport.Height); 
+        }
+        if (LeaveTrail) RevealPosition(PlayerSprite.CurrentPosition, viewport.Width, viewport.Height);
         FogOfWarEffect.Parameters["ExploredTexture"].SetValue(ExploredMask);
         FogOfWarEffect.Parameters["PlayerPosition"].SetValue(PlayerSprite.CurrentPosition);
         FogOfWarEffect.Parameters["ScreenSize"].SetValue(new Vector2(viewport.Width, viewport.Height));
@@ -63,7 +72,13 @@ public class FogManager
         sb.Begin(SpriteSortMode.FrontToBack);
     }
 
-    private void UpdateExploredArea(Vector2 center, int width, int height)
+    public void ResetExploredArea()
+    {
+        ExploredMask = null;
+        LastRecordedPosition = null;
+    }
+
+    private void RevealPosition(Vector2 center, int width, int height)
     {
         if (LastRecordedPosition == center) return;
 
@@ -87,7 +102,7 @@ public class FogManager
             }
         }
 
-        ExploredMask!.SetData(ExploredPixels);
+        ExploredMask.SetData(ExploredPixels);
         LastRecordedPosition = center;
     }
 }
