@@ -62,6 +62,9 @@ public class FileNames
     public readonly static string LavaFizzAudio = "audio/fizz";
     public readonly static string StoneScrapeAudio = "audio/stoneScrape";
     public readonly static string DeathAudio = "audio/entityDeath";
+    public readonly static string WaterGurgleAudio = "audio/water";
+    public readonly static string LavaBubbleAudio = "audio/lava";
+    public readonly static string IceSlideAudio = "audio/iceSlide";
     public readonly static string FogOfWarEffect = "Effects/FogOfWarEffect";
 
 }

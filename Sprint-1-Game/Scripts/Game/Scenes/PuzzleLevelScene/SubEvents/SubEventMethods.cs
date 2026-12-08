@@ -1,5 +1,6 @@
 using Scripts.GameComponents;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 
 namespace Scripts.Game;
 
@@ -112,5 +113,15 @@ public class SubEventMethods()
         if(!isObject) sprite = spriteGrid.GetTileSprite(coord);
         sprite.SetState(state);
         sprite.IdleName = state;
+    }
+
+    public static List<Vector2> GetListOfObjectPositions(LevelContext context, List<IObject> objects)
+    {
+        List<Vector2> positions = [];
+        foreach (var obj in objects)
+        {
+            positions.Add(SpriteGrid.CalculateLiteralPos(context, obj.Position));
+        }
+        return positions;
     }
 }
