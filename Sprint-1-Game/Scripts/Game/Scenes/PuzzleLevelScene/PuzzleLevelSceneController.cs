@@ -8,7 +8,7 @@ using GUMProject.Screens;
 
 namespace Scripts.Game;
 
-public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window, GameClock gameClock) : ISceneController
+public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window, GameClock gameClock) : ISceneController
 {
     private PuzzleLevel Level;
     private LevelFileParser LevelFileParser;
@@ -114,6 +114,10 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         else if (buttonInput.IsPressed(InputNames.ToggleObjectView))
         {
             Level.ToggleObjectHide();
+        }
+        else if (buttonInput.IsPressed(InputNames.PlayLevel) && Level.Context.LevelEditorMode)
+        {
+            sceneManager.EditLevel(Level.LevelStart);
         }
         gameClock.Update(dtMs);
         Level.Update(dtMs);        // Exits to the main menu upon a levels completion
