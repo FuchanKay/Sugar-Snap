@@ -16,7 +16,7 @@ public class SnapEvent() : ILevelEvent
         subEventStack.Push(new FrogHopSubEvent());
         subEventStack.Push(new SeedGrowthSubEvent());
         subEventStack.Push(new BugRotateSubEvent());
-        subEventStack.Push(new WarlockSwapSubEvent());
+        subEventStack.Push(new WarlockSwapSubEvent(subEventStack, true));
         subEventStack.Push(new SnapAnimationSubEvent());
     }
 }

@@ -1,19 +1,27 @@
-using System.Linq;
+using System.Collections.Generic;
 namespace Scripts.Game;
 
 using Scripts.GameComponents;
 
-public class WarlockSwapSubEvent() : ILevelSubEvent
+public class WarlockSwapSubEvent(Stack<ILevelSubEvent> subEventStack, bool doWandRaiseAnimation) : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
         var warlockPointer = gridPointer.GetObjectPointers(ObjectIds.Warlock);
         bool warlockExists = warlockPointer.Count > 0;
 
-        if (warlockExists)
+        if(warlockExists && doWandRaiseAnimation)
         {
             audioManager.PlaySound(SoundNames.MagicSparkle);
-            var warlock = warlockPointer.First();
+            SubEventMethods.AnimateObject(spriteGrid, warlockPointer[0].Position, AnimationNames.WandRaise);
+            subEventStack.Push(new WarlockSwapSubEvent(subEventStack, false));
+
+            return;
+        }
+
+        if (warlockExists)
+        {
+            var warlock = warlockPointer[0];
             var playerCoord = gridPointer.GetPlayerCoord();
             var playerObj = gridPointer.GetObject(playerCoord);
 
