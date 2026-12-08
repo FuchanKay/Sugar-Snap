@@ -21,9 +21,6 @@ public class OpenExitSubEvent() : ILevelSubEvent
 
     private static void OpenDoor(SpriteGrid spriteGrid, Coordinate doorCoord)
     {
-        var doorSprite = spriteGrid.GetObjectSprite(doorCoord);
-        doorSprite = doorSprite.ConvertToAnimated(AnimationNames.DoorOpening);
-        spriteGrid.SetObjectSprite(doorCoord, doorSprite);
-        spriteGrid.StartObjectAnimation(doorCoord);
+        SubEventMethods.AnimateObject(spriteGrid, doorCoord, AnimationNames.DoorOpening);
     }
 }
