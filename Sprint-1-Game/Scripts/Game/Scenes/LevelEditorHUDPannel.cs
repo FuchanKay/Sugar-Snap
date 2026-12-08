@@ -25,7 +25,8 @@ public class LevelEditorHUDPanel(UIFontAtlas uIFontAtlas)
                                     + "Cycle Left: A\n"
                                     + "Undo: Z\n"
                                     + "Redo: Y\n"
-                                    + "Play Level: M\n";
+                                    + "Play Level: M\n"
+                                    + "Type Level Name and \nPress Enter to Save...\n";
 
     }
     public void Update(int dtMs)
