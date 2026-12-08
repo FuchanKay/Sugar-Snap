@@ -18,7 +18,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     private readonly int MaxEventsQueued = 2;
     public ILevelEvent CurrentEvent = new MovePlayerEvent(Directions.East, false);
     private string[] LevelFile;
-    private GridPointer LevelStart;
+    public LevelState LevelStart { get; private set; }
 
     public void Init(int levelIndex)
     {
@@ -52,13 +52,13 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     }
 
     public void Init(GridPointer grid, LevelContext context)
-    {
-        LevelStart = grid.Clone();
+    {    
         UndoHistory.Clear();
         SubEventStack.Clear();
         Context = context;
         Context.LevelEditorMode = true;
         CurrentLevelState = new LevelState(grid, new InventoryManager(), context);
+        LevelStart = CurrentLevelState.Clone();
         SpriteGrid.Init(grid, Context);
     }
 
@@ -135,7 +135,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
         else
         {
-            CurrentLevelState.GridPointer = LevelStart.Clone();
+            CurrentLevelState = LevelStart.Clone();
         }
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);

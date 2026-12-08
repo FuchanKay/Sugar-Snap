@@ -8,7 +8,7 @@ using GUMProject.Screens;
 
 namespace Scripts.Game;
 
-public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window) : ISceneController
+public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window) : ISceneController
 {
     private PuzzleLevel Level;
     private LevelFileParser LevelFileParser;
@@ -115,12 +115,15 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         {
             Level.ToggleObjectHide();
         }
+        else if (buttonInput.IsPressed(InputNames.PlayLevel) && Level.Context.LevelEditorMode)
+        {
+            sceneManager.EditLevel(Level.LevelStart);
+        }
 
-        Level.Update(dtMs);
-        // Exits to the main menu upon a levels completion
+        Level.Update(dtMs);        // Exits to the main menu upon a levels completion
         if (Level.Context.LevelIsCompleted && Level.Context.LevelEditorMode)
         {
-            sceneManager.Restart();
+            sceneManager.EditLevel(Level.LevelStart);
         }
         else if (Level.Context.LevelIsCompleted && !sceneManager.SceneTransition.IsActive)
         {
@@ -128,7 +131,9 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
             if (CurrentLevelIndex >= FileNames.LevelFileNames.Length)
             {
                 sceneManager.SceneTransition.StartSceneTransition(SceneNames.GameCredits);
-            } else {
+            }
+            else
+            {
                 LevelTransition.StartLevelTransition(CurrentLevelIndex);
             }
         }

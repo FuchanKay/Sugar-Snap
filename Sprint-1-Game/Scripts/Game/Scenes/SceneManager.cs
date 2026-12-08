@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
-using Microsoft.Xna.Framework.Content;
 
 namespace Scripts.Game;
 
@@ -89,6 +88,16 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
             CurrentScene = scene;
             var sceneAsPuzzleLevel = CurrentScene as PuzzleLevelSceneController;
             sceneAsPuzzleLevel.Init(grid, level);
+        }
+    }
+
+    public void EditLevel(LevelState state)
+    {
+        if (NameSceneMap.TryGetValue(SceneNames.LevelEditor, out ISceneController scene))
+        {
+            CurrentScene = scene;
+            var sceneAsLevelEditor = CurrentScene as LevelEditorSceneController;
+            sceneAsLevelEditor.Init(state);
         }
     }
 
