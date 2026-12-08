@@ -24,10 +24,7 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         TileSpriteManager.Init(gridPointer, context, tileSpriteFactory);
         EffectSpriteManager.Init(context, effectSpriteFactory);
         FogOfWar = context.FogOfWar;
-    }
 
-    public void FogOfWarInit(GridPointer gridPointer, LevelContext context)
-    {
         List<Vector2> revealPositions = [];
         foreach (var door in gridPointer.GetObjectPointers(ObjectIds.Door))
         {
@@ -36,6 +33,11 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         }
         bool leaveTrail = FogOfWar == FogOfWarState.Trail;
         FogManager.Init(ObjectSpriteManager.PlayerSprite, ShaderManager.GetEffect(ShaderEffectNames.FogOfWar), leaveTrail, revealPositions);
+    }
+
+    public void ResetFog()
+    {
+        FogManager.ResetExploredArea();
     }
 
     // OBJECT SPRITE METHODS

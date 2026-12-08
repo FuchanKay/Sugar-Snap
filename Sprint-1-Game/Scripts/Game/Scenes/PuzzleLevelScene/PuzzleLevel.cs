@@ -48,7 +48,6 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         gameLayoutManager.LevelLayout(Context);
         CurrentLevelState = new LevelState(levelFileParser.CreateGrids(LevelFile), new InventoryManager(), Context);
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
-        SpriteGrid.FogOfWarInit(CurrentLevelState.GridPointer, Context);
     }
 
     public void Init(GridPointer grid, LevelContext context)
@@ -139,7 +138,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
-        SpriteGrid.FogOfWarInit(CurrentLevelState.GridPointer, Context);
+        SpriteGrid.ResetFog();
 
         SubEventStack.Clear();
         EventQueue.Clear();
