@@ -7,7 +7,6 @@ public class TextureLoader (ITextureAtlas textureAtlas)
     public void BindAllTextures()
     {
         TextureAtlas.AddTexture(TextureNames.Player, FileNames.PlayerTexture);
-        TextureAtlas.AddTexture(TextureNames.CreditsSprout, FileNames.CreditsSproutTexture);
         TextureAtlas.AddTexture(TextureNames.TileSprites, FileNames.TileTextures);
         BindButtonTextures();
         BindObjectTextures();
@@ -18,21 +17,18 @@ public class TextureLoader (ITextureAtlas textureAtlas)
     {
         TextureAtlas.AddTexture(TextureNames.ObjectSprites, FileNames.ObjectTextures);
         TextureAtlas.AddTexture(TextureNames.Wall, FileNames.WallTexture);
-        TextureAtlas.AddTexture(TextureNames.Bomb, FileNames.BombTexture);
-        TextureAtlas.AddTexture(TextureNames.Key, FileNames.KeyTexture);
-        TextureAtlas.AddTexture(TextureNames.Explosion, FileNames.ExplosionTexture);
     }
 
     private void BindEnemyTextures()
     {
         TextureAtlas.AddTexture(TextureNames.Skeleton, FileNames.SkeletonTexture);
-        TextureAtlas.AddTexture(TextureNames.Warlock, FileNames.WarlockTexture);
         TextureAtlas.AddTexture(TextureNames.RedLizard, FileNames.RedLizardTexture);
         TextureAtlas.AddTexture(TextureNames.BlueLizard, FileNames.BlueLizardTexture);
         TextureAtlas.AddTexture(TextureNames.Bat, FileNames.BatTexture);
         TextureAtlas.AddTexture(TextureNames.Frog, FileNames.FrogTexture);
         TextureAtlas.AddTexture(TextureNames.Zombie, FileNames.ZombieTexture);
         TextureAtlas.AddTexture(TextureNames.EffectSprites, FileNames.EffectTextures);
+        TextureAtlas.AddTexture(TextureNames.NpcSprites, FileNames.NpcTextures);
     }
     private void BindButtonTextures()
     {

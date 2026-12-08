@@ -50,14 +50,14 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
             case ObjectIds.Bomb:
                 sprite = new StaticSprite(textureAtlas);
                 regionName = RegionNames.Bomb;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Bomb);
-                spriteScale = context.GridScale * 0.5f;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
+                spriteScale = context.GridScale * 4.0f;
                 break;
             case ObjectIds.Key:
-                sprite = new StaticSprite(textureAtlas);
-                regionName = RegionNames.Key;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Key);
-                spriteScale = context.GridScale * 0.25f;
+                sprite = new AnimatedSprite(textureAtlas);
+                regionName = obj.RegionName;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
+                spriteScale = context.GridScale * 2.0f;
                 break;
             case ObjectIds.Door:
                 sprite = new StaticSprite(textureAtlas);
@@ -74,9 +74,15 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
             case ObjectIds.TimedBomb:
                 sprite = new StaticSprite(textureAtlas);
                 regionName = RegionNames.TimedBomb;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Bomb);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.ObjectSprites);
                 sprite.Color = Color.Red;
                 spriteScale = context.GridScale * 0.5f;
+                break;
+            case ObjectIds.Firefly:
+                sprite = new AnimatedSprite(textureAtlas);
+                regionName = AnimationNames.FireflyIdle;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.NpcSprites);
+                spriteScale = context.GridScale * 4.0f;
                 break;
             case ObjectIds.Skeleton:
                 sprite = new StaticSprite(textureAtlas);
@@ -84,9 +90,10 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
                 sprite.Texture = textureAtlas.GetTexture(TextureNames.Skeleton);
                 break;
             case ObjectIds.Warlock:
-                sprite = new StaticSprite(textureAtlas);
-                regionName = RegionNames.Warlock;
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Warlock);
+                sprite = new AnimatedSprite(textureAtlas);
+                regionName = AnimationNames.WarlockIdle;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.NpcSprites);
+                spriteScale = context.GridScale * 4.25f;
                 break;
             case ObjectIds.BlueLizard:
                 sprite = new StaticSprite(textureAtlas);

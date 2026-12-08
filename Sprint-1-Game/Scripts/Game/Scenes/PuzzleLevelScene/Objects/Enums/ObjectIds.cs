@@ -18,5 +18,6 @@ public enum ObjectIds
     Door,
     Key,
     PumpkinSeed,
-    VineSeed
+    VineSeed,
+    Firefly
 }

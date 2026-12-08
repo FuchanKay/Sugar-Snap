@@ -1,4 +1,4 @@
-Test Level,10,10,_,,,,,,
+Test Level,10,10,Dark,,,,,,
 Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt
 Dirt,Dirt,Dirt,Ice,Ice,Ice,Ice,Ice,Ice,Dirt
 Dirt,VineSeed,Ice,Ice,Ice,Ice,Dirt,Dirt,Dirt,Dirt
@@ -14,7 +14,7 @@ CornerWall,Wall,Wall,Wall,ClosedDoor,Wall,Wall,Wall,Wall,CornerWall.1
 Wall.3,Player,_,_,_,_,_,Bomb,_,Wall.1
 Wall.3,_,_,_,_,Pumpkin,Rock,Bomb,Bomb,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
-Wall.3,_,_,_,_,_,_,_,_,Wall.1
+Wall.3,_,Firefly,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,Rock,_,_,Wall.1
 Wall.3,Zombie,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,Pumpkin,Bomb,Wall.1

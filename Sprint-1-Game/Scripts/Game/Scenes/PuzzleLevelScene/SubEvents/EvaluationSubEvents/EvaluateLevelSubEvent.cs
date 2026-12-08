@@ -9,7 +9,7 @@ public class EvaluateLevelSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevel
     {
         subEventStack.Push(new CheckNonWalkableTilesSubEvent(subEventStack));
         subEventStack.Push(new CheckEnemiesAttackSubEvent(subEventStack));
-        subEventStack.Push(new IceSlideSubEvent(subEventStack));
+        subEventStack.Push(new IceSlideSubEvent(subEventStack, true));
 
         bool keysExist = gridPointer.GetObjectPointers(ObjectIds.Key).Count > 0;
         bool enemiesExist = gridPointer.GetEnemyCount() > 0;

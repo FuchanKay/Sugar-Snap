@@ -13,6 +13,8 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
     private readonly EffectSpriteManager EffectSpriteManager = new();
     private readonly ShaderManager ShaderManager = shaderManager;
     private readonly FogManager FogManager = new();
+    private LevelContext Context;
+    private bool LightsOn = false;
     private bool HideObjectLayer = false;
     private FogOfWarState FogOfWar;
     public readonly int PushDuration = 400;
@@ -24,15 +26,22 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         TileSpriteManager.Init(gridPointer, context, tileSpriteFactory);
         EffectSpriteManager.Init(context, effectSpriteFactory);
         FogOfWar = context.FogOfWar;
+        Context = context;
+    }
 
-        List<Vector2> revealPositions = [];
-        foreach (var door in gridPointer.GetObjectPointers(ObjectIds.Door))
-        {
-            var position = CalculateLiteralPos(context, door.Position);
-            revealPositions.Add(position);
-        }
+    public void FogOfWarInit(GridPointer gridPointer, LevelContext context)
+    {
+        var revealPositions = SubEventMethods.GetListOfObjectPositions(context, gridPointer.GetObjectPointers(ObjectIds.Door));
+        var togglePositions = SubEventMethods.GetListOfObjectPositions(context, gridPointer.GetObjectPointers(ObjectIds.Firefly));
         bool leaveTrail = FogOfWar == FogOfWarState.Trail;
-        FogManager.Init(ObjectSpriteManager.PlayerSprite, ShaderManager.GetEffect(ShaderEffectNames.FogOfWar), leaveTrail, revealPositions);
+        FogManager.Init(ObjectSpriteManager.PlayerSprite, ShaderManager.GetEffect(ShaderEffectNames.FogOfWar), leaveTrail, revealPositions, togglePositions);
+    }
+
+    public void ToggleLightedPositions(List<IObject> objects)
+    {
+        var togglePositions = SubEventMethods.GetListOfObjectPositions(Context, objects);
+        LightsOn = !LightsOn;
+        FogManager.ToggleLightedPositions(togglePositions, LightsOn);
     }
 
     public void ResetFog()

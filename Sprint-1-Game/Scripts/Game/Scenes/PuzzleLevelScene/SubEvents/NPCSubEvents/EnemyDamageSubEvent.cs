@@ -6,6 +6,7 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : IL
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
+        // queue of enemies to take damage, for each enemy that takes damage reduce 
         var obj = gridPointer.GetObject(enemyCoord);
         if (!(obj is IEnemy)) return;
         

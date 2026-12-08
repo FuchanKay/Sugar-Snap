@@ -16,11 +16,13 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private GridPointer CurrentGrid = new();
     private SpriteGrid SpriteGrid;
     private LevelEditorPalette LevelEditorPalette;
+    private LevelNameTextBox LevelNameTextBox;
     
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
     private readonly EffectSpriteFactory EffectSpriteFactory = new(textureAtlas);
     private LevelEditorHUDPanel HUD = new(uIFontAtlas);
+    private LevelConfirmationHUD LevelConfirmationHUD = new(uIFontAtlas);
     private readonly List<GridPointer> UndoHistory = [];
     private readonly List<GridPointer> RedoHistory = [];
     private readonly int UndoHistoryMaxLength = 2000;
@@ -63,6 +65,86 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     public void Update(int dtMs)
     {
         SpriteGrid.Update(dtMs);
+
+        if (!LevelNameTextBox.IsFocused())
+        {
+            UpdateLevelEditorInputs(dtMs);
+        } 
+        
+        if (LevelNameTextBox.CheckAndResetNameConfirmation())
+        {
+            Save();
+        }
+
+        LevelConfirmationHUD.Update(dtMs);
+    }
+
+    public void Draw(SpriteBatch sb)
+    {
+        Brush.Draw(sb);
+        SpriteGrid.Draw(sb);
+        LevelEditorPalette.ObjectSelectorSpriteGrid.Draw(sb);
+        LevelEditorPalette.TileSelectorSpriteGrid.Draw(sb);
+        HUD.Draw(sb);
+        LevelConfirmationHUD.Draw(sb);
+    }
+
+    private void Undo()
+    {
+        var top = UndoHistory.Count - 1;
+        RedoHistory.Add(CurrentGrid);
+        CurrentGrid = UndoHistory[top];
+        UndoHistory.RemoveAt(top);
+        SpriteGrid.Init(CurrentGrid, Context);
+        Brush.Init(CurrentGrid);
+    }
+    private void Redo()
+    {
+        var top = RedoHistory.Count - 1;
+        UndoHistory.Add(CurrentGrid);
+        CurrentGrid = RedoHistory[top];
+        RedoHistory.RemoveAt(top);
+        SpriteGrid.Init(CurrentGrid, Context);
+        Brush.Init(CurrentGrid);
+    }
+
+    private void Save()
+    {
+        Context.LevelName = LevelNameTextBox.GetLevelName();
+        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+        LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
+        LevelNameTextBox.ClearLevelName();
+    }
+
+    private void InitLevelEditorGrid()
+    {
+        CurrentGrid.Init();
+        var levelFileName = FileNames.LevelFileNames[1];
+        string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
+        LevelFileParser levelFileParser = new();
+        Context.LevelName = levelFileParser.GetLevelName(levelFile);
+        Context.LevelWidth = levelFileParser.GetLevelWidth(levelFile);
+        Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
+        CurrentGrid = levelFileParser.CreateGrids(levelFile);
+
+        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
+        SpriteGrid.Init(CurrentGrid, Context);
+    }
+
+    private void InitUI()
+    {
+        Gum.GumService.Default.Root.Children.Clear();
+        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
+        LevelEditorPalette.Init();
+        LevelEditorPalette.CreateLevelEditorPanel();
+        LevelNameTextBox = new();
+        LevelNameTextBox.CreateLevelNameTextBox();
+        LevelConfirmationHUD = new(uIFontAtlas);
+        LevelConfirmationHUD.Init();
+    }
+
+    private void UpdateLevelEditorInputs(int dtMs)
+    {
         Brush.Update(dtMs);
 
         var objCoord = Coordinate.Zero;
@@ -128,6 +210,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             sceneManager.PlayLevel(CurrentGrid, Context);
         }
+        else if (buttonInput.IsPressed(InputNames.Save))
+        {
+            Save();
+        }
         if (buttonInput.IsReleased(InputNames.Undo))
         {
             UndoBufferTimerMs = UndoRedoBufferMs;
@@ -136,56 +222,5 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             RedoBufferTimeMs = UndoRedoBufferMs;
         }
-    }
-
-    public void Draw(SpriteBatch sb)
-    {
-        Brush.Draw(sb);
-        SpriteGrid.Draw(sb);
-        LevelEditorPalette.ObjectSelectorSpriteGrid.Draw(sb);
-        LevelEditorPalette.TileSelectorSpriteGrid.Draw(sb);
-        HUD.Draw(sb);
-    }
-
-    private void Undo()
-    {
-        var top = UndoHistory.Count - 1;
-        RedoHistory.Add(CurrentGrid);
-        CurrentGrid = UndoHistory[top];
-        UndoHistory.RemoveAt(top);
-        SpriteGrid.Init(CurrentGrid, Context);
-        Brush.Init(CurrentGrid);
-    }
-    private void Redo()
-    {
-        var top = RedoHistory.Count - 1;
-        UndoHistory.Add(CurrentGrid);
-        CurrentGrid = RedoHistory[top];
-        RedoHistory.RemoveAt(top);
-        SpriteGrid.Init(CurrentGrid, Context);
-        Brush.Init(CurrentGrid);
-    }
-
-    private void InitLevelEditorGrid()
-    {
-        CurrentGrid.Init();
-        var levelFileName = FileNames.LevelFileNames[1];
-        string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
-        LevelFileParser levelFileParser = new();
-        Context.LevelName = levelFileParser.GetLevelName(levelFile);
-        Context.LevelWidth = levelFileParser.GetLevelWidth(levelFile);
-        Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
-        CurrentGrid = levelFileParser.CreateGrids(levelFile);
-
-        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
-        SpriteGrid.Init(CurrentGrid, Context);
-    }
-
-    private void InitUI()
-    {
-        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
-        LevelEditorPalette.Init();
-        Gum.GumService.Default.Root.Children.Clear();
-        LevelEditorPalette.CreateLevelEditorPanel();
     }
 }

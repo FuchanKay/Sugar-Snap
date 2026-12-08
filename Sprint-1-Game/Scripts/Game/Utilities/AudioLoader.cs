@@ -26,10 +26,13 @@ public class AudioLoader (ContentManager content, IAudioManager audioManager)
         AudioManager.MapSound(SoundNames.LavaFizz, content.Load<SoundEffect>(FileNames.LavaFizzAudio), 0.75f);
         AudioManager.MapSound(SoundNames.StoneScrape, content.Load<SoundEffect>(FileNames.StoneScrapeAudio), 0.75f);
         AudioManager.MapSound(SoundNames.Death, content.Load<SoundEffect>(FileNames.DeathAudio), 0.5f);
+        AudioManager.MapSound(SoundNames.IceSlide, content.Load<SoundEffect>(FileNames.IceSlideAudio), 0.1f);
     }
     
     private void MapSongs()
     {
         AudioManager.MapSong(SoundNames.Song, content.Load<Song>(FileNames.SongAudio), 0.2f);
+        AudioManager.MapSong(SoundNames.WaterGurgle, content.Load<Song>(FileNames.WaterGurgleAudio), 0.5f);
+        AudioManager.MapSong(SoundNames.LavaBubble, content.Load<Song>(FileNames.LavaBubbleAudio), 0.5f);
     }
 }
