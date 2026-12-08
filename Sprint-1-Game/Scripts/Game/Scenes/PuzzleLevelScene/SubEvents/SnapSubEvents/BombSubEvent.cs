@@ -13,6 +13,7 @@ public class BombSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
         foreach(var bomb in bombs)
         {
             SubEventMethods.AnimateObject(spriteGrid, bomb.Position, AnimationNames.BombFizzle);
+            audioManager.PlaySound(SoundNames.LavaFizz);
         }
 
         subEventStack.Push(new BombExplosionSubEvent(bombs, subEventStack));
