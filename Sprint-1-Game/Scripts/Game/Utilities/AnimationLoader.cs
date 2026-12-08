@@ -105,5 +105,8 @@ public class AnimationLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddAnimation(AnimationNames.ZombieWalkWest, 1, 0, 3, 32, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.ZombieWalkEast, 2, 0, 3, 32, 64, 80);
         TextureAtlas.AddAnimation(AnimationNames.ZombieWalkNorth, 3, 0, 3, 32, 64, 80);
+
+        TextureAtlas.AddAnimation(AnimationNames.WarlockIdle, 0, 0, 2, 64, 64, idleDelay);
+        TextureAtlas.AddAnimation(AnimationNames.WandRaise, 0, 1, 5, 64, 64);
     }
 }

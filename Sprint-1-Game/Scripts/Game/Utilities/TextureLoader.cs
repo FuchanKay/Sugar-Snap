@@ -23,13 +23,13 @@ public class TextureLoader (ITextureAtlas textureAtlas)
     private void BindEnemyTextures()
     {
         TextureAtlas.AddTexture(TextureNames.Skeleton, FileNames.SkeletonTexture);
-        TextureAtlas.AddTexture(TextureNames.Warlock, FileNames.WarlockTexture);
         TextureAtlas.AddTexture(TextureNames.RedLizard, FileNames.RedLizardTexture);
         TextureAtlas.AddTexture(TextureNames.BlueLizard, FileNames.BlueLizardTexture);
         TextureAtlas.AddTexture(TextureNames.Bat, FileNames.BatTexture);
         TextureAtlas.AddTexture(TextureNames.Frog, FileNames.FrogTexture);
         TextureAtlas.AddTexture(TextureNames.Zombie, FileNames.ZombieTexture);
         TextureAtlas.AddTexture(TextureNames.EffectSprites, FileNames.EffectTextures);
+        TextureAtlas.AddTexture(TextureNames.NpcSprites, FileNames.NpcTextures);
     }
     private void BindButtonTextures()
     {

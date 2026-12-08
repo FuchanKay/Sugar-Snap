@@ -9,13 +9,13 @@ public class FileNames
     public readonly static string TileTextures = "Images/tile-sprites";
     public readonly static string ObjectTextures = "Images/object-sprites";
     public readonly static string EffectTextures = "Images/effect-sprites";
+    public readonly static string NpcTextures = "Images/npc-sprites";
     public readonly static string WallTexture = "Images/stonewall";
     public readonly static string PlayerTexture = "Images/player-sprites";
     public readonly static string KeyTexture = "Images/key";
     public readonly static string SlashTexture = "Images/skeletonAttackEffect";
 
     public readonly static string SkeletonTexture = "Images/skeleton";
-    public readonly static string WarlockTexture = "Images/warlock";
     public readonly static string BlueLizardTexture = "Images/blue-lizard-sprites";
     public readonly static string RedLizardTexture = "Images/red-lizard-sprites";
     public readonly static string BatTexture = "Images/bat";
