@@ -78,6 +78,12 @@ public class ObjectSpriteFactory(ITextureAtlas textureAtlas)
                 sprite.Color = Color.Red;
                 spriteScale = context.GridScale * 0.5f;
                 break;
+            case ObjectIds.Firefly:
+                sprite = new AnimatedSprite(textureAtlas);
+                regionName = AnimationNames.FireflyIdle;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.NpcSprites);
+                spriteScale = context.GridScale * 4.0f;
+                break;
             case ObjectIds.Skeleton:
                 sprite = new StaticSprite(textureAtlas);
                 regionName = RegionNames.Skeleton;
