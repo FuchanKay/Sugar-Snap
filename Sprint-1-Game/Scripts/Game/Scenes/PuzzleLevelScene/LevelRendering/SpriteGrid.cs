@@ -26,7 +26,7 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         EffectSpriteManager.Init(context, effectSpriteFactory);
         FogOfWar = context.FogOfWar;
         Context = context;
-        SetLightedPositions(gridPointer.GetObjectPointers(ObjectIds.Firefly), context.ToggleLightsOn);
+        SetLightedPositions(gridPointer.GetObjectPointers(ObjectIds.Firefly), context.LightsOn);
     }
 
     public void FogOfWarInit(GridPointer gridPointer, LevelContext context)

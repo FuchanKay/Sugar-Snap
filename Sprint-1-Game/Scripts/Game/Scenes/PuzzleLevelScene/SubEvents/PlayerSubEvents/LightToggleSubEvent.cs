@@ -10,7 +10,7 @@ public class LightToggleSubEvent() : ILevelSubEvent
         var fireflies = gridPointer.GetObjectPointers(ObjectIds.Firefly);
         // able to add more to list in the future
         List<IObject> toggleables = [..fireflies];
-        context.ToggleLightsOn = !context.ToggleLightsOn;
-        spriteGrid.SetLightedPositions(toggleables, context.ToggleLightsOn);
+        context.LightsOn = !context.LightsOn;
+        spriteGrid.SetLightedPositions(toggleables, context.LightsOn);
     }
 }

@@ -141,7 +141,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             CurrentLevelState = LevelStart.Clone();
         }
         Context.PlayerIsDead = false;
-        Context.ToggleLightsOn = false;
+        Context.LightsOn = false;
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SpriteGrid.ResetFog();
