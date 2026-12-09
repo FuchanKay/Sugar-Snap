@@ -25,6 +25,8 @@ public class LevelState
 
     public bool Equals(LevelState levelState)
     {
-        return GridPointer.Equals(levelState.GridPointer) && InventoryManager.Equals(levelState.InventoryManager);
+        return GridPointer.Equals(levelState.GridPointer) 
+        && InventoryManager.Equals(levelState.InventoryManager)
+        && Context.ToggleLightsOn == levelState.Context.ToggleLightsOn;
     }
 }

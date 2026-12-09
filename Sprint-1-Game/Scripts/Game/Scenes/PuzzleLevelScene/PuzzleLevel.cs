@@ -140,13 +140,14 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         {
             CurrentLevelState = LevelStart.Clone();
         }
+        Context.PlayerIsDead = false;
+        Context.ToggleLightsOn = false;
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SpriteGrid.ResetFog();
 
         SubEventStack.Clear();
         EventQueue.Clear();
-        Context.PlayerIsDead = false;
     }
 
     public void ToggleObjectHide()
