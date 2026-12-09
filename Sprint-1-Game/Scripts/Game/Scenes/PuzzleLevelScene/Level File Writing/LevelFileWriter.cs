@@ -86,7 +86,7 @@ public class LevelFileWriter()
 
     private static string WriteObject(Grid grid)
     {
-        string ObjectName = grid.Object.RegionName.Replace(" ", string.Empty);
+        string ObjectName = grid.Object.RegionName;
         string ObjectDirection = ((int)grid.Object.Direction).ToString();
 
         return ObjectName + DirectionDelimiter + ObjectDirection;
