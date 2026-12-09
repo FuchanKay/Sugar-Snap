@@ -119,6 +119,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
         var top = UndoHistory.Count - 1;
         CurrentLevelState = UndoHistory[top];
+        Context = CurrentLevelState.Context;
         UndoHistory.RemoveAt(top);
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SubEventStack.Clear();
@@ -139,13 +140,14 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         {
             CurrentLevelState = LevelStart.Clone();
         }
+        Context.PlayerIsDead = false;
+        Context.LightsOn = false;
         CurrentLevelState.InventoryManager = new InventoryManager();
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SpriteGrid.ResetFog();
 
         SubEventStack.Clear();
         EventQueue.Clear();
-        Context.PlayerIsDead = false;
     }
 
     public void ToggleObjectHide()

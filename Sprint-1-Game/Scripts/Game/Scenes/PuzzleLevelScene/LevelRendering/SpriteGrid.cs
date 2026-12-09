@@ -14,7 +14,6 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
     private readonly ShaderManager ShaderManager = shaderManager;
     private readonly FogManager FogManager = new();
     private LevelContext Context;
-    private bool LightsOn = false;
     private bool HideObjectLayer = false;
     private FogOfWarState FogOfWar;
     public readonly int PushDuration = 400;
@@ -27,6 +26,7 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         EffectSpriteManager.Init(context, effectSpriteFactory);
         FogOfWar = context.FogOfWar;
         Context = context;
+        SetLightedPositions(gridPointer.GetObjectPointers(ObjectIds.Firefly), context.LightsOn);
     }
 
     public void FogOfWarInit(GridPointer gridPointer, LevelContext context)
@@ -37,11 +37,10 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         FogManager.Init(ObjectSpriteManager.PlayerSprite, ShaderManager.GetEffect(ShaderEffectNames.FogOfWar), leaveTrail, revealPositions, togglePositions);
     }
 
-    public void ToggleLightedPositions(List<IObject> objects)
+    public void SetLightedPositions(List<IObject> objects, bool lightsOn)
     {
         var togglePositions = SubEventMethods.GetListOfObjectPositions(Context, objects);
-        LightsOn = !LightsOn;
-        FogManager.ToggleLightedPositions(togglePositions, LightsOn);
+        FogManager.ToggleLightedPositions(togglePositions, lightsOn);
     }
 
     public void ResetFog()
