@@ -173,6 +173,7 @@ public class LevelFileParser()
             RegionNames.Bat => ObjectFactory.CreateBat(),
             RegionNames.Frog => ObjectFactory.CreateFrog(),
             RegionNames.Zombie => ObjectFactory.CreateZombie(),
+            RegionNames.Firefly => ObjectFactory.CreateFirefly(),
             _ => throw new Exception($"Unknown object value: {objectValue} at position ({x}, {y})")
         };
         return obj;

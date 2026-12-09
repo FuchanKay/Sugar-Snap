@@ -25,7 +25,6 @@ public class RegionNames
     public const string Key = "Key";
     public const string TimedBomb = "TimedBomb";
     public const string Explosion = "Explosion";
-    public const string Player = "Player";
 
     // tiles
     public const string DirtTile = "Dirt";
@@ -44,8 +43,11 @@ public class RegionNames
     public const string BugTile = "Bug";
     public const string BugTileCC = "CCBug";
     public const string LaserBeam = "LaserBeam";
+    public const string Firefly = "Firefly";
 
     // player/npc states
+    public const string Player = "Player";
+    public const string Heart = "Heart";
     public const string IdleSouth = "ObjectIdleSouth";
     public const string IdleNorth = "ObjectIdleNorth";
     public const string IdleEast = "ObjectIdleEast";
