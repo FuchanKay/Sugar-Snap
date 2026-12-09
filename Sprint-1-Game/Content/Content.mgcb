@@ -76,6 +76,20 @@
 /processorParam:Version=3.8.5.1
 /build:Audio/song.mp3
 
+#begin Audio/water.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Audio/water.mp3
+
+#begin Audio/lava.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Audio/lava.mp3
+
 #begin Audio/stoneScrape.mp3
 /importer:Mp3Importer
 /processor:SoundEffectProcessor
@@ -89,6 +103,13 @@
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
 /build:Audio/waterSplash.mp3
+
+#begin Audio/iceSlide.mp3
+/importer:Mp3Importer
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Audio/iceSlide.mp3
 
 #begin Effects/FogOfWarEffect.fx
 /importer:EffectImporter
@@ -140,19 +161,6 @@
 /processorParam:Version=3.8.5.1
 /build:Images/blue-lizard-sprites.png
 
-#begin Images/bomb.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/bomb.png
-
 #begin Images/effect-sprites.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -178,32 +186,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Images/Exit game button.png;Images/exit-button
-
-#begin Images/explosion.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/explosion.png
-
-#begin Images/explosionAtlas.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/explosionAtlas.png
 
 #begin Images/frog.png
 /importer:TextureImporter
@@ -243,19 +225,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Images/hud_font_sheet.png
-
-#begin Images/key.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/key.png
 
 #begin Images/LevelEditorButton.png
 /importer:TextureImporter
@@ -308,19 +277,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Images/Play game button.png;Images/play-button
-
-#begin Images/player-heart-credits.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/player-heart-credits.png
 
 #begin Images/player-sprites.png
 /importer:TextureImporter
@@ -400,7 +356,7 @@
 /processorParam:Version=3.8.5.1
 /build:Images/TitleSceneBackground.png
 
-#begin Images/warlock.png
+#begin Images/npc-sprites.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -411,7 +367,7 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
-/build:Images/warlock.png
+/build:Images/npc-sprites.png
 
 #begin Images/zombie.png
 /importer:TextureImporter
@@ -431,6 +387,15 @@
 
 #begin Levels/Level10.csv
 /copy:Levels/Level10.csv
+
+#begin Levels/Level11.csv
+/copy:Levels/Level11.csv
+
+#begin Levels/Level12.csv
+/copy:Levels/Level12.csv
+
+#begin Levels/Level13.csv
+/copy:Levels/Level13.csv
 
 #begin Levels/Level2.csv
 /copy:Levels/Level2.csv

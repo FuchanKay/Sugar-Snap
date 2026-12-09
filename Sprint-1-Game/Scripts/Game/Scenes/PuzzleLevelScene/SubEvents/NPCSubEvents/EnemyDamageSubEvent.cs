@@ -6,8 +6,9 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : IL
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
+        // queue of enemies to take damage, for each enemy that takes damage reduce 
         var obj = gridPointer.GetObject(enemyCoord);
-        if (!gridPointer.EnemyReferences.Contains(obj)) return;
+        if (!(obj is IEnemy)) return;
         
         var enemy = obj as IEnemy;
         enemy.Health--;
@@ -24,7 +25,7 @@ public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : IL
         var doorPointers = gridPointer.GetObjectPointers(ObjectIds.Door);
         var door = doorPointers.First() as DoorObject;
         bool closedDoorExists = doorPointers.Count > 0 && !door.IsOpen;
-        if (gridPointer.EnemyReferences.Count == 1 && closedDoorExists)
+        if (gridPointer.GetEnemyCount() == 1 && closedDoorExists)
         {
             SubEventMethods.CreateNewObject(spriteGrid, gridPointer, enemyCoord, ObjectFactory.CreateKey());
         }

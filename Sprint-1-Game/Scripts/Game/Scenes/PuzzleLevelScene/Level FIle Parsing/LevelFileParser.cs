@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using static Scripts.Game.LevelContext;
 
 namespace Scripts.Game;
 
@@ -35,11 +36,13 @@ public class LevelFileParser()
         return int.Parse(headerParts[HeightIdx]);
     }
 
-    public bool GetFogOfWar(string[] levelFile)
+    public FogOfWarState GetFogOfWar(string[] levelFile)
     {
         string[] headerParts = levelFile[0].Split(Delimiter);
         string fogOfWarIndicator = headerParts[FogOfWarIdx];
-        return fogOfWarIndicator.Equals("Dark");
+        if (fogOfWarIndicator.Equals("Fog")) return FogOfWarState.Trail;
+        if (fogOfWarIndicator.Equals("Dark")) return FogOfWarState.NoTrail;
+        return FogOfWarState.None;
     }
 
     public GridPointer CreateGrids(string[] levelFile)

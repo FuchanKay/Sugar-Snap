@@ -4,19 +4,22 @@ using System;
 
 namespace GUMProject.Screens
 {
-    partial class GameSceneUI : IUpdateScreen, ILevelScreen
+    partial class GameSceneUI : IUpdateScreen, ILevelScreen, IClockScreen
     {
-        private int Clock = 0;
         private InventorySetup InventorySetup;
         private PuzzleLevel PuzzleLevel;
+        private GameClock GameClock;
         partial void CustomInitialize()
         {
             InventorySetup = new();
-            Clock = 0;
         }
         public void FetchLevel(PuzzleLevel puzzleLevel)
         {
             PuzzleLevel = puzzleLevel;
+        }
+        public void FetchClock(GameClock gameClock)
+        {
+            GameClock = gameClock;
         }
         private void SetSlotFromLevel()
         {
@@ -35,11 +38,12 @@ namespace GUMProject.Screens
             SetSlotFromLevel();
             GameSceneHUDInstance.LevelTitleMenuInstance.LevelTitleText = $"{PuzzleLevel.Context.LevelName}";
             GameSceneHUDInstance.InventoryMenuInstance.HandleKeyboardInput();
-            Clock += dtMs;
-            TimeSpan formattedClock = TimeSpan.FromMilliseconds(Clock);
-            GameSceneHUDInstance.TimeMenuInstance.TimeText = $"{formattedClock:hh\\:mm\\:ss}";
-            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.CurrentLevelState.GridPointer.EnemyReferences.Count}";
+
+            GameSceneHUDInstance.TimeMenuInstance.TimeText = GameClock.ClockString;
+            GameSceneHUDInstance.EnemyCounterMenuInstance.EnemyCounterText = $"{PuzzleLevel.CurrentLevelState.GridPointer.GetEnemyCount()}";
 
         }
+
+
     }
 }

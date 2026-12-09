@@ -7,12 +7,18 @@
 	#define PS_SHADERMODEL ps_4_0_level_9_1
 #endif
 
+#define MAX_TOGGLEABLES 50
+
 Texture2D ExploredTexture;
 
 float2 PlayerPosition;
 float2 ScreenSize;
 float Radius;
 float FadeWidth;
+
+int ToggleableCount;
+float2 ToggleablePositions[MAX_TOGGLEABLES];
+float ToggleableRadius;
 
 // Samples each pixel at a position (U, V)
 sampler2D ExploredSampler = sampler_state
@@ -38,8 +44,17 @@ float4 MainPS(VertexShaderOutput input) : COLOR
 	float currentReveal = 1.0 - saturate((distance(pixelPosition, PlayerPosition) - Radius) / FadeWidth);
 	float explored = tex2D(ExploredSampler, input.TextureCoordinates).r;
 
-	float fogAlpha = 1.0 - max(explored, currentReveal);
-	return float4(0, 0, 0, fogAlpha);
+	float reveal = max(explored, currentReveal);
+
+	[unroll]
+	for (int i = 0; i < MAX_TOGGLEABLES; i++) {
+		if (i < ToggleableCount) {
+			float toggleReveal = 1.0 - saturate((distance(pixelPosition, ToggleablePositions[i]) - ToggleableRadius) / FadeWidth);
+			reveal = max(reveal, toggleReveal);
+		}
+	}
+
+	return float4(0, 0, 0, 1.0 - reveal);
 }
 
 technique SpriteDrawing

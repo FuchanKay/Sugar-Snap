@@ -151,6 +151,14 @@ public class ObjectFactory()
         };
     }
 
+    public static IObject CreateFirefly()
+    {
+        return new Firefly
+        {
+            Direction = Directions.South,
+        };
+    }
+
     public static IObject CreateSkeleton()
     {
         return new Skeleton

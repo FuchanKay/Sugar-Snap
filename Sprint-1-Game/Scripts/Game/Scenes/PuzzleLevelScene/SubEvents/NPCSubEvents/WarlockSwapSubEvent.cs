@@ -1,9 +1,10 @@
-using System.Linq;
+using System.Collections.Generic;
 namespace Scripts.Game;
 
+using System.Linq;
 using Scripts.GameComponents;
 
-public class WarlockSwapSubEvent() : ILevelSubEvent
+public class WarlockSwapSubEvent(Stack<ILevelSubEvent> subEventStack, bool doWandRaiseAnimation) : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
@@ -12,7 +13,14 @@ public class WarlockSwapSubEvent() : ILevelSubEvent
 
         if (warlockExists)
         {
-            audioManager.PlaySound(SoundNames.MagicSparkle);
+            if(doWandRaiseAnimation)
+            {
+                audioManager.PlaySound(SoundNames.MagicSparkle);
+                SubEventMethods.AnimateObject(spriteGrid, warlockPointer.First().Position, AnimationNames.WandRaise);
+                subEventStack.Push(new WarlockSwapSubEvent(subEventStack, false));
+
+                return;
+            }
             var warlock = warlockPointer.First();
             var playerCoord = gridPointer.GetPlayerCoord();
             var playerObj = gridPointer.GetObject(playerCoord);

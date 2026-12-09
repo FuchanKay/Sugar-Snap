@@ -4,7 +4,7 @@ using Scripts.GameComponents;
 
 namespace Scripts.Game;
 
-public class GameCreditsSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window) : ISceneController
+public class GameCreditsSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window, GameClock gameClock) : ISceneController
 {
     private readonly static int ExitGameButtonX = 200, ExitGameButtonY = 400;
     private Button ExitGameButton;
@@ -37,7 +37,7 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
     private void CreditsTextInit()
     {
         GameCompleteMessage.Init(FontNames.DungeonFont);
-        GameCompleteMessage.Text = "Thank you for playing!\n\nGame Created By:\nFuma\nMallory\nSadie\nYongan\nLucas";
+        GameCompleteMessage.Text = $"Thank you for playing!\nTotal Time Spend: {gameClock.ClockString}\n\nGame Created By:\nFuma\nMallory\nSadie\nYongan\nLucas";
         GameCompleteMessage.Pos = new Vector2((window.ClientBounds.Width - GameCompleteMessage.Size.X) / 4f, (window.ClientBounds.Height - GameCompleteMessage.Size.Y)/4f);
         GameCompleteMessage.Color = Color.Gold;
         
@@ -45,8 +45,8 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
 
     private void SproutHeartInit()
     {
-        SproutHeart.Texture = textureAtlas.GetTexture(TextureNames.CreditsSprout);
-        SproutHeart.IdleName = RegionNames.DirtTile;
+        SproutHeart.Texture = textureAtlas.GetTexture(TextureNames.Player);
+        SproutHeart.IdleName = RegionNames.Heart;
         SproutHeart.SetState(SproutHeart.IdleName);
         Vector2 sproutPosition = new((window.ClientBounds.Width * (3f / 5f)), (window.ClientBounds.Height) / 2f);
         SproutHeart.CurrentPosition = sproutPosition;

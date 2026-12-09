@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
-using Microsoft.Xna.Framework.Content;
 
 namespace Scripts.Game;
 
@@ -16,6 +15,7 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
     private QuitConfirmationPopup QuitConfirmation;
     public enum GameStates {Play, Paused};
     public GameStates currentGameState = GameStates.Play;
+    private GameClock GameClock = new();
 
     public void Init()
     {
@@ -92,6 +92,16 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         }
     }
 
+    public void EditLevel(LevelState state)
+    {
+        if (NameSceneMap.TryGetValue(SceneNames.LevelEditor, out ISceneController scene))
+        {
+            CurrentScene = scene;
+            var sceneAsLevelEditor = CurrentScene as LevelEditorSceneController;
+            sceneAsLevelEditor.Init(state);
+        }
+    }
+
     public void ExitGame()
     {
         ShouldExit = true;
@@ -111,10 +121,10 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         var levelEditorScene = new LevelEditorSceneController(this, buttonInput, mouseInput, audioManager, textureAtlas, uIFontAtlas, shaderManager);
         NameSceneMap.TryAdd(SceneNames.LevelEditor, levelEditorScene);
 
-        var puzzleLevelScene = new PuzzleLevelSceneController(this, buttonInput, audioManager, shaderManager, textureAtlas, uIFontAtlas, window);
+        var puzzleLevelScene = new PuzzleLevelSceneController(this, buttonInput, audioManager, shaderManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.PuzzleLevel, puzzleLevelScene);
 
-        var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window);
+        var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.GameCredits, gameCreditsScene);
     }
 }

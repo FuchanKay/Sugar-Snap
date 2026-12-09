@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
+using static Scripts.Game.LevelContext;
 
 namespace Scripts.Game;
 
@@ -12,8 +13,9 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
     private readonly EffectSpriteManager EffectSpriteManager = new();
     private readonly ShaderManager ShaderManager = shaderManager;
     private readonly FogManager FogManager = new();
+    private LevelContext Context;
     private bool HideObjectLayer = false;
-    private bool FogOfWar = false;
+    private FogOfWarState FogOfWar;
     public readonly int PushDuration = 400;
     public readonly int SlideDuration = 300;
 
@@ -23,11 +25,27 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         TileSpriteManager.Init(gridPointer, context, tileSpriteFactory);
         EffectSpriteManager.Init(context, effectSpriteFactory);
         FogOfWar = context.FogOfWar;
+        Context = context;
+        SetLightedPositions(gridPointer.GetObjectPointers(ObjectIds.Firefly), context.LightsOn);
     }
 
-    public void FogOfWarInit()
+    public void FogOfWarInit(GridPointer gridPointer, LevelContext context)
     {
-        FogManager.Init(ObjectSpriteManager.PlayerSprite, ShaderManager.GetEffect(ShaderEffectNames.FogOfWar), true);
+        var revealPositions = SubEventMethods.GetListOfObjectPositions(context, gridPointer.GetObjectPointers(ObjectIds.Door));
+        var togglePositions = SubEventMethods.GetListOfObjectPositions(context, gridPointer.GetObjectPointers(ObjectIds.Firefly));
+        bool leaveTrail = FogOfWar == FogOfWarState.Trail;
+        FogManager.Init(ObjectSpriteManager.PlayerSprite, ShaderManager.GetEffect(ShaderEffectNames.FogOfWar), leaveTrail, revealPositions, togglePositions);
+    }
+
+    public void SetLightedPositions(List<IObject> objects, bool lightsOn)
+    {
+        var togglePositions = SubEventMethods.GetListOfObjectPositions(Context, objects);
+        FogManager.ToggleLightedPositions(togglePositions, lightsOn);
+    }
+
+    public void ResetFog()
+    {
+        FogManager.ResetExploredArea();
     }
 
     // OBJECT SPRITE METHODS
@@ -123,7 +141,7 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         ObjectSpriteManager.Update(dtMs);
         TileSpriteManager.Update(dtMs);
         EffectSpriteManager.Update(dtMs);
-        if(FogOfWar) FogManager.Update(ObjectSpriteManager.PlayerSprite);
+        if(FogOfWar != FogOfWarState.None) FogManager.Update(ObjectSpriteManager.PlayerSprite);
     }
 
     public void Draw(SpriteBatch sb)
@@ -131,7 +149,7 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         TileSpriteManager.Draw(sb);
         if (!HideObjectLayer) ObjectSpriteManager.Draw(sb);
         EffectSpriteManager.Draw(sb);
-        if(FogOfWar) FogManager.Draw(sb);
+        if(FogOfWar != FogOfWarState.None) FogManager.Draw(sb);
     }
 
     public bool IsIdle()

@@ -8,7 +8,7 @@ using GUMProject.Screens;
 
 namespace Scripts.Game;
 
-public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window) : ISceneController
+public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window, GameClock gameClock) : ISceneController
 {
     private PuzzleLevel Level;
     private LevelFileParser LevelFileParser;
@@ -34,7 +34,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
 
     public void Init()
     {
-        Gum.GumService.Default.Root.Children.Clear();
+        GumService.Default.Root.Children.Clear();
         GameLayoutManager.Init(window);
         LevelFileParser = new LevelFileParser();
         Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
@@ -42,7 +42,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         LevelTransition = new WipeTransition(Level);
         Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
         Screen.AddToRoot();
-        InitDeathMessage();        
+        InitDeathMessage();   
     }
 
     public void Init(GridPointer grid, LevelContext level)
@@ -115,12 +115,15 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         {
             Level.ToggleObjectHide();
         }
-
-        Level.Update(dtMs);
-        // Exits to the main menu upon a levels completion
+        else if (buttonInput.IsPressed(InputNames.PlayLevel) && Level.Context.LevelEditorMode)
+        {
+            sceneManager.EditLevel(Level.LevelStart);
+        }
+        gameClock.Update(dtMs);
+        Level.Update(dtMs);        // Exits to the main menu upon a levels completion
         if (Level.Context.LevelIsCompleted && Level.Context.LevelEditorMode)
         {
-            sceneManager.Restart();
+            sceneManager.EditLevel(Level.LevelStart);
         }
         else if (Level.Context.LevelIsCompleted && !sceneManager.SceneTransition.IsActive)
         {
@@ -128,7 +131,9 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
             if (CurrentLevelIndex >= FileNames.LevelFileNames.Length)
             {
                 sceneManager.SceneTransition.StartSceneTransition(SceneNames.GameCredits);
-            } else {
+            }
+            else
+            {
                 LevelTransition.StartLevelTransition(CurrentLevelIndex);
             }
         }
@@ -137,6 +142,7 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
             if(item is InteractiveGue asInteractiveGue)
             {
                 (asInteractiveGue.FormsControlAsObject as ILevelScreen)?.FetchLevel(Level);
+                (asInteractiveGue.FormsControlAsObject as IClockScreen)?.FetchClock(gameClock);
                 (asInteractiveGue.FormsControlAsObject as IUpdateScreen)?.Update(dtMs);
                 
             }

@@ -1,8 +1,6 @@
 namespace Scripts.Game;
 
 using System.Collections.Generic;
-using System.Reflection;
-using Microsoft.Xna.Framework.Media;
 using Scripts.GameComponents;
 
 public class PickItemSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent

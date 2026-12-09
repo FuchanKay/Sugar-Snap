@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Gum.DataTypes.Variables;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
 
@@ -35,6 +34,22 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     public void Init()
     {
         InitLevelEditorGrid();
+        InitUI();
+
+        UndoHistory.Clear();
+        UndoHistory.Add(CurrentGrid.Clone());
+
+        Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
+        Brush.Init(CurrentGrid);
+
+        HUD = new(uIFontAtlas);
+        HUD.Init();
+    }
+
+    public void Init(LevelState levelState)
+    {
+        CurrentGrid = levelState.GridPointer.Clone();
+        Context = levelState.Context.Clone();
         InitUI();
 
         UndoHistory.Clear();

@@ -1,5 +1,6 @@
 using Scripts.GameComponents;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 
 namespace Scripts.Game;
 
@@ -20,7 +21,7 @@ public class SubEventMethods()
         gridPointer.SetObject(playerCoord, ObjectFactory.CreateEmpty());
         gridPointer.SetObject(destinationCoord, playerObj);
 
-        AddJustMovedObject(gridPointer, direction, gridPointer.GetPlayerCoord(), playerObj);
+        gridPointer.AddJustMovedObject(direction, playerObj);
     }
 
     public static void MoveObject(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate coord, Directions direction, string animationName, string idleName)
@@ -36,7 +37,7 @@ public class SubEventMethods()
         gridPointer.SetObject(coord, ObjectFactory.CreateEmpty());
         gridPointer.SetObject(destCoord, obj);
 
-        AddJustMovedObject(gridPointer, direction, destCoord, obj);
+        gridPointer.AddJustMovedObject(direction, obj);
     }
 
     public static void PushObject(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate startCoord, Directions direction, IAudioManager audioManager)
@@ -54,7 +55,7 @@ public class SubEventMethods()
 
         if (pushedObj.Id == ObjectIds.Rock) audioManager.PlaySound(SoundNames.StoneScrape);
 
-        AddJustMovedObject(gridPointer, direction, endCoord, pushedObj);
+        gridPointer.AddJustMovedObject(direction, pushedObj);
     }
 
     public static void AnimateTile(SpriteGrid spriteGrid, Coordinate coord, string animationName)
@@ -114,9 +115,13 @@ public class SubEventMethods()
         sprite.IdleName = state;
     }
 
-    private static void AddJustMovedObject(GridPointer gridPointer, Directions direction, Coordinate coord, IObject obj)
+    public static List<Vector2> GetListOfObjectPositions(LevelContext context, List<IObject> objects)
     {
-        if (gridPointer.ObjectsJustMoved.ContainsKey(direction) == false) gridPointer.ObjectsJustMoved[direction] = new List<IObject>();
-        gridPointer.ObjectsJustMoved[direction].Add(obj);
+        List<Vector2> positions = [];
+        foreach (var obj in objects)
+        {
+            positions.Add(SpriteGrid.CalculateLiteralPos(context, obj.Position));
+        }
+        return positions;
     }
 }
