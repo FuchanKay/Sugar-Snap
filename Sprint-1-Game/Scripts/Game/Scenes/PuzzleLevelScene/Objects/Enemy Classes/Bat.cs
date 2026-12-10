@@ -9,12 +9,13 @@ public class Bat : IEnemy
             Direction = Direction
         };
     }
+    public bool Equals(IObject other)
+    {
+        return other.Id == ObjectIds.Bat;
+    }
     public ObjectIds Id => ObjectIds.Bat;
     public Directions Direction { get; set; } = Directions.South;
+    public Coordinate Position { get; set; }
     public string RegionName => RegionNames.Bat;
-    public bool IsPushable => false;
-    public bool IsDestructible => true;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
     public int Health { get; set; } = 1;
 }

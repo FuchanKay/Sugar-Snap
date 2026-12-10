@@ -9,60 +9,37 @@ public class BugRotateSubEvent() : ILevelSubEvent
         var clockwiseBugs = gridPointer.GetTilePointers(TileIds.Bug);
         var counterclockwiseBugs = gridPointer.GetTilePointers(TileIds.CCBug);
 
-        foreach (var bugCoord in clockwiseBugs.Keys)
+        foreach (var bug in clockwiseBugs)
         {
-            RotateClockwise(spriteGrid, gridPointer, bugCoord);
+            RotateClockwise(spriteGrid, gridPointer, bug.Position);
         }
-        foreach (var bugCoord in counterclockwiseBugs.Keys)
+        foreach (var ccbug in counterclockwiseBugs)
         {
-            RotateCounterclockwise(spriteGrid, gridPointer, bugCoord);
+            RotateCounterclockwise(spriteGrid, gridPointer, ccbug.Position);
         }
     }
 
     private void RotateClockwise(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate bugCoord)
     {
-        var bug = spriteGrid.GetTileSprite(bugCoord);
-        bug = bug.ConvertToAnimated(AnimationNames.BugTileRotate);
-        spriteGrid.SetTileSprite(bugCoord, bug);
-        spriteGrid.StartTileAnimation(bugCoord);
+        SubEventMethods.AnimateTile(spriteGrid, bugCoord, AnimationNames.BugTileRotate);
 
         var grid = gridPointer.GetGrid(bugCoord);
         var gridObj = grid.Object;
-        if (gridObj.IsRotatable)
+        if (gridObj is IRotatable)
         {
-            var currDirection = gridObj.Direction;
-            var nextDirection = (Directions)(((int)currDirection + 1) % 4);
-            gridObj.Direction = nextDirection;
-
-            var sprite = spriteGrid.GetObjectSprite(bugCoord);
-            sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateClockwiseFrom(currDirection));
-            sprite.IdleName = RegionNames.ToIdleRegionName(nextDirection);
-            spriteGrid.SetObjectSprite(bugCoord, sprite);
-            spriteGrid.StartObjectAnimation(bugCoord);
+            SubEventMethods.RotateObject(spriteGrid, gridObj, bugCoord, true);
         }
     }
 
     private static void RotateCounterclockwise(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate bugCoord)
     {
-        var bug = spriteGrid.GetTileSprite(bugCoord);
-        bug = bug.ConvertToAnimated(AnimationNames.BugTileRotateCC);
-        spriteGrid.SetTileSprite(bugCoord, bug);
-        spriteGrid.StartTileAnimation(bugCoord);
+        SubEventMethods.AnimateTile(spriteGrid, bugCoord, AnimationNames.BugTileRotateCC);
 
         var grid = gridPointer.GetGrid(bugCoord);
         var gridObj = grid.Object;
-        if (gridObj.IsRotatable)
+        if (gridObj is IRotatable)
         {
-            var currDirection = gridObj.Direction;
-            var nextDirection = (Directions)(((int)currDirection + 7) % 4);
-            gridObj.Direction = nextDirection;
-
-            var sprite = spriteGrid.GetObjectSprite(bugCoord);
-            sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateCounterclockwiseFrom(currDirection));
-            sprite.IdleName = RegionNames.ToIdleRegionName(nextDirection);
-            spriteGrid.SetObjectSprite(bugCoord, sprite);
-            spriteGrid.StartObjectAnimation(bugCoord);
+            SubEventMethods.RotateObject(spriteGrid, gridObj, bugCoord, false);
         }
-
     }
 }

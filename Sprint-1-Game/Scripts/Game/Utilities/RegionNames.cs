@@ -13,13 +13,13 @@ public class RegionNames
     public readonly static string CornerWall = "Corner Wall";
     public readonly static string InvertedCornerWall = "Inverted Corner Wall";
     public readonly static string StandaloneWall = "Standalone Wall";
+    public readonly static string SingleStandaloneWall = "Single Standalone Wall";
     public readonly static string StandaloneWallConnector = "Standalone Wall Connector";
     public readonly static string StandaloneWallCorner = "Standalone Wall Corner";
+    public readonly static string StandaloneWallCap = "Standalone Wall Cap";
     public readonly static string TopOfWall = "Top of Wall";
     public readonly static string ClosedDoor = "Closed Door";
-    public readonly static string OpenDoor = "Open Door";
     public readonly static string Bomb = "Bomb";
-    public readonly static string Key = "Key";
     public readonly static string TimedBomb = "Timed Bomb";
     public readonly static string Explosion = "Explosion";
 
@@ -35,11 +35,8 @@ public class RegionNames
     public readonly static string PitTile = "Pit";
     public readonly static string BoulderPitTile = "Boulder Pit";
     public readonly static string PumpkinPitTile = "Pumpkin Pit";
-    public readonly static string WaterTile = "Water";
     public readonly static string IceTile = "Ice";
-    public readonly static string BoulderWaterTile = "Boulder Water";
-    public readonly static string PumpkinWaterTile = "Pumpkin Water";
-    public readonly static string LavaTile = "Lava";
+    public readonly static string InventorySlot = "InventorySlot";
     public readonly static string BugTile = "Bug";
     public readonly static string BugTileCC = "CCBug";
     public readonly static string LaserBeam = "Laser Beam";
@@ -49,6 +46,7 @@ public class RegionNames
     public readonly static string IdleNorth = "Object Idle North";
     public readonly static string IdleEast = "Object Idle East";
     public readonly static string IdleWest = "Object Idle West";
+    public readonly static string Heart = "Player Heart";
     public readonly static string LizardMouthOpenNorth = "Lizard Mouth Open North";
     public readonly static string LizardMouthOpenEast = "Lizard Mouth Open East";
     public readonly static string LizardMouthOpenSouth = "Lizard Mouth Open South";
@@ -64,8 +62,6 @@ public class RegionNames
     public readonly static string ZombieIdleS = "Zombie Idle South";
     public readonly static string ZombieIdleW = "Zombie Idle West";
     public readonly static string Skeleton = "Skeleton";
-    public readonly static string Slash = "Slash";
-    public readonly static string Warlock = "Warlock";
     public readonly static string Bat = "Bat";
 
     public static string ToIdleRegionName(Directions direction)

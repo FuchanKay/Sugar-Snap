@@ -82,6 +82,16 @@ public class ObjectFactory()
         return CreateSkinnedWall(direction, RegionNames.StandaloneWall);
     }
 
+    public static IObject CreateSingleStandaloneWall(Directions direction)
+    {
+        return CreateSkinnedWall(direction, RegionNames.SingleStandaloneWall);
+    }
+
+    public static IObject CreateStandaloneWallCap(Directions direction)
+    {
+        return CreateSkinnedWall(direction, RegionNames.StandaloneWallCap);
+    }
+
     public static IObject CreateStandaloneWallConnector(Directions direction)
     {
         return CreateSkinnedWall(direction, RegionNames.StandaloneWallConnector);
@@ -118,6 +128,8 @@ public class ObjectFactory()
         return new DoorObject
         {
             Direction = Directions.South,
+            RegionName = RegionNames.ClosedDoor,
+            IsOpen = false,
         };
     }
 
@@ -126,13 +138,22 @@ public class ObjectFactory()
         return new DoorObject
         {
             Direction = Directions.South,
-            IsOpen = true
+            IsOpen = true,
+            RegionName = AnimationNames.OpenDoorIdle
         };
     }
 
     public static IObject CreateTimedBomb()
     {
         return new TimedBombObject
+        {
+            Direction = Directions.South,
+        };
+    }
+
+    public static IObject CreateFirefly()
+    {
+        return new Firefly
         {
             Direction = Directions.South,
         };
@@ -190,7 +211,7 @@ public class ObjectFactory()
     {
         return new Zombie
         {
-            Direction = Directions.South,
+            Direction = Directions.East,
         };
     }
 }

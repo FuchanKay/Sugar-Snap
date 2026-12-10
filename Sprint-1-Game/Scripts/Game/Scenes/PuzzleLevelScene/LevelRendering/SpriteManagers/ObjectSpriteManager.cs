@@ -9,17 +9,20 @@ namespace Scripts.Game;
 public class ObjectSpriteManager
 {
     public readonly Dictionary<Vector2, ISprite> ObjectSprites = [];
-    public readonly List<ISprite> AnimatingObjectSprites = [];
+    public ISprite PlayerSprite;
+    public readonly List<ISprite> NonIdleObjectSprites = [];
     private LevelContext Context;
     private ObjectSpriteFactory ObjectSpriteFactory;
+    private bool ShouldReset = true;
 
     public void Init(GridPointer gridPointer, LevelContext context, ObjectSpriteFactory objectSpriteFactory)
     {
         Context = context;
         ObjectSpriteFactory = objectSpriteFactory;
+        ShouldReset = true;
 
         ObjectSprites.Clear();
-        AnimatingObjectSprites.Clear();
+        NonIdleObjectSprites.Clear();
 
         for (int y = 0; y < context.LevelHeight; y++)
         {
@@ -34,7 +37,9 @@ public class ObjectSpriteManager
 
                 if (obj.Id != ObjectIds.Empty)
                 {
-                    ObjectSprites.Add(spriteCoord, objectSpriteFactory.CreateObjectSprite(obj, spriteCoord, context));
+                    var objectSprite = objectSpriteFactory.CreateObjectSprite(obj, spriteCoord, context);
+                    ObjectSprites.Add(spriteCoord, objectSprite);
+                    if(obj.Id == ObjectIds.Player) PlayerSprite = objectSprite;
                 }
             }
         }
@@ -90,12 +95,13 @@ public class ObjectSpriteManager
     public void StartObjectAnimation(Coordinate coord)
     {
         var sprite = GetObjectSprite(coord);
-        AnimatingObjectSprites.Add(sprite);
+        NonIdleObjectSprites.Add(sprite);
     }
 
     public void Update(int dtMs)
     {
-        UpdateAnimatingObjects(dtMs);
+        UpdateNonIdleAnimations(dtMs);
+        UpdateIdleObjects(dtMs);
     }
 
     public void Draw(SpriteBatch sb)
@@ -107,38 +113,50 @@ public class ObjectSpriteManager
         }
     }
 
-    private void UpdateAnimatingObjects(int dtMs)
+    private void UpdateIdleObjects(int dtMs)
     {
-        var ShouldResetToIdle = true;
-        foreach (var sprite in AnimatingObjectSprites)
+        foreach(var sprite in ObjectSprites.Values)
         {
+            if(NonIdleObjectSprites.Contains(sprite)) continue;
+            sprite.Update(dtMs);
+        }
+    }
+
+    private void UpdateNonIdleAnimations(int dtMs)
+    {
+        foreach (var sprite in NonIdleObjectSprites)
+        {
+            var isPlayer = sprite.CurrentPosition == PlayerSprite.CurrentPosition;
+
             ObjectSprites.Remove(sprite.CurrentPosition);
             sprite.Update(dtMs);
-            if (!ObjectSprites.ContainsKey(sprite.CurrentPosition))
+
+            if (isPlayer) PlayerSprite = sprite;
+
+            if(!ObjectSprites.TryAdd(sprite.CurrentPosition, sprite))
             {
-                ObjectSprites.Add(sprite.CurrentPosition, sprite);
-            } else
-            {
-                ShouldResetToIdle = false;
+                ShouldReset = false;
             }
         }
-        var finishedSprites = AnimatingObjectSprites.FindAll(sprite => sprite.IsFinished);
-        if (ShouldResetToIdle) ResetToIdle(finishedSprites);
-        AnimatingObjectSprites.RemoveAll(sprite => sprite.IsFinished);
+        var finishedSprites = NonIdleObjectSprites.FindAll(sprite => sprite.IsFinished);
+        if(ShouldReset) ResetToIdle(finishedSprites);
+        NonIdleObjectSprites.RemoveAll(sprite => sprite.IsFinished);
     }
 
     private void ResetToIdle(List<ISprite> finishedSprites)
     {
         foreach (var sprite in finishedSprites)
         {
-            var staticSprite = sprite.ConvertToStatic(sprite.IdleName);
+            ISprite idleSprite;
+            if(sprite.IdleName.Contains('-'))
+            {
+                idleSprite = sprite.ConvertToAnimated(sprite.IdleName);
+            } else
+            {
+                idleSprite = sprite.ConvertToStatic(sprite.IdleName);
+            }
 
-            // reset sprite stored at pos to new static sprite
-            Vector2 currPos = staticSprite.CurrentPosition;
-            ObjectSprites.Remove(currPos);
-            ObjectSprites.Add(currPos, staticSprite);
+            ObjectSprites[idleSprite.CurrentPosition] = idleSprite;
         }
-
-        finishedSprites.Clear();
     }
 }

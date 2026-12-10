@@ -1,4 +1,4 @@
-Level 2,15,10,,,,,,,,,,,,
+Dark Maze,15,10,Fog,,,,,,,,,,,
 MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick
 MossyBrick,Dirt,Dirt,Dirt,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,Brick,MossyBrick,Brick,MossyBrick
 MossyBrick,Dirt,Dirt,Dirt,MossyBrick,MossyBrick,Brick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,Brick,MossyBrick,MossyBrick,MossyBrick
@@ -11,12 +11,12 @@ MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,Mos
 MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick
 _,_,_,_,_,_,_,_,_,_,_,_,_,_,_
 CornerWall,Wall,Wall,Wall,SingleWallConnector,Wall,Wall,Wall,Wall,Wall,SingleWallConnector,Wall,SingleWallConnector,Wall,CornerWall.1
-Wall.3,_,_,_,SingleWall.1,_,_,_,_,_,SingleWall.1,_,SingleWall.1,OpenDoor,Wall.1
-Wall.3,_,Player,_,SingleWall.1,_,Rock,SingleWall,SingleWallCorner,_,_,Rock,_,_,Wall.1
-Wall.3,_,_,_,SingleWall.1,_,_,_,SingleWall.1,_,SingleWall.1,_,SingleWall,SingleWall,SingleWallConnector.1
-CornerWall.3,Wall.2,ICornerWall,Rock,SingleWallCorner.2,SingleWall,SingleWall,_,SingleWall.1,_,SingleWall.1,_,_,Rock,Wall.1
+Wall.3,_,_,_,SingleWall.1,_,_,_,_,_,SingleWallCap,_,SingleWallCap,OpenDoor,Wall.1
+Wall.3,_,Player,_,SingleWall.1,_,Rock,SingleWallCap.1,SingleWallCorner,_,_,Rock,_,_,Wall.1
+Wall.3,_,_,_,SingleWall.1,_,_,_,SingleWall.1,_,SingleWallCap.2,_,SingleWallCap.1,SingleWall,SingleWallConnector.1
+CornerWall.3,Wall.2,ICornerWall,Rock,SingleWallCorner.2,SingleWall,SingleWallCap.3,_,SingleWall.1,_,SingleWallCap,_,_,Rock,Wall.1
 WallTop.1,WallTop.1,Wall.3,_,_,Rock,_,_,SingleWall.1,Rock,_,Rock,Rock,Rock,Wall.1
-WallTop.1,WallTop.1,Wall.3,_,SingleWall.1,_,SingleWall.1,_,SingleWall.1,_,Rock,Rock,_,_,Wall.1
+WallTop.1,WallTop.1,Wall.3,_,SingleWallCap.2,_,OneSingleWall,_,SingleWall.1,_,Rock,Rock,_,_,Wall.1
 WallTop.1,WallTop.1,CornerWall.3,ICornerWall,SingleWall.1,_,_,_,SingleWall.1,Rock,_,_,Rock,Rock,Wall.1
 WallTop.1,WallTop.1,WallTop,CornerWall.3,SingleWallConnector.2,Wall.2,Wall.2,Wall.2,SingleWallConnector.2,Rock,_,_,_,_,Wall.1
 WallTop.1,WallTop.1,WallTop,WallTop,WallTop,WallTop,WallTop,WallTop,CornerWall.3,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,CornerWall.2

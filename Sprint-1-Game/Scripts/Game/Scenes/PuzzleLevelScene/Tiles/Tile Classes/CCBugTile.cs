@@ -1,6 +1,6 @@
 namespace Scripts.Game;
 
-public class CCBugTile : ITile
+public class CCBugTile : ITile, IWalkable
 {
     public ITile Clone()
     {
@@ -9,9 +9,12 @@ public class CCBugTile : ITile
 
         };
     }
+    public bool Equals(ITile other)
+    {
+        return other.Id == TileIds.CCBug;
+    }
     public TileIds Id => TileIds.CCBug;
     public string RegionName => RegionNames.BugTileCC;
-    public bool IsWalkable => true;
-    public bool IsRotatable => false;
     public Directions Direction { get; set; }
+    public Coordinate Position { get; set; }
 }

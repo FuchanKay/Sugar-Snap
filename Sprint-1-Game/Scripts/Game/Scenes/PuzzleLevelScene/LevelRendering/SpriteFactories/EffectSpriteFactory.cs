@@ -14,15 +14,15 @@ public class EffectSpriteFactory(ITextureAtlas textureAtlas)
         {
             case EffectIds.Explosion:
                 sprite.SetState(AnimationNames.Explosion);
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.EffectSprites);
                 sprite.IdleName = RegionNames.Explosion;
-                spriteScale = context.GridScale * 8.0f;
+                spriteScale = context.GridScale * 12.0f;
                 break;
             case EffectIds.PlayerDeath:
                 sprite.SetState(AnimationNames.Explosion);
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.EffectSprites);
                 sprite.IdleName = RegionNames.Explosion;
-                spriteScale = context.GridScale * 3.5f;
+                spriteScale = context.GridScale * 4.5f;
                 sprite.Color = Color.SpringGreen;
                 break;
             case EffectIds.RedLaserBeam:
@@ -33,10 +33,10 @@ public class EffectSpriteFactory(ITextureAtlas textureAtlas)
                 spriteScale = context.GridScale * 4.0f;
                 break;
             case EffectIds.RedLaserImpact:
-                sprite.SetState(AnimationNames.LaserImpact);
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
+                sprite.SetState(AnimationNames.Explosion);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.EffectSprites);
                 sprite.IdleName = RegionNames.Explosion;
-                spriteScale = context.GridScale * 4.5f;
+                spriteScale = context.GridScale * 5.0f;
                 sprite.Color = Color.Orange;
                 break;
             case EffectIds.BlueLaserBeam:
@@ -47,17 +47,17 @@ public class EffectSpriteFactory(ITextureAtlas textureAtlas)
                 spriteScale = context.GridScale * 4.0f;
                 break;
             case EffectIds.BlueLaserImpact:
-                sprite.SetState(AnimationNames.LaserImpact);
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
+                sprite.SetState(AnimationNames.Explosion);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.EffectSprites);
                 sprite.IdleName = RegionNames.Explosion;
-                spriteScale = context.GridScale * 4.5f;
+                spriteScale = context.GridScale * 5.0f;
                 sprite.Color = Color.DodgerBlue;
                 break;
             case EffectIds.EnemyDeath:
                 sprite.SetState(AnimationNames.Explosion);
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.EffectSprites);
                 sprite.IdleName = RegionNames.Explosion;
-                spriteScale = context.GridScale * 3.5f;
+                spriteScale = context.GridScale * 4.5f;
                 sprite.Color = Color.DarkRed;
                 break;
             case EffectIds.LavaSplash:
@@ -72,17 +72,16 @@ public class EffectSpriteFactory(ITextureAtlas textureAtlas)
                 break;
             case EffectIds.WarlockSpell:
                 sprite.SetState(AnimationNames.Explosion);
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Explosion);
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.EffectSprites);
                 sprite.IdleName = RegionNames.Explosion;
-                spriteScale = context.GridScale * 3.5f;
+                spriteScale = context.GridScale * 4.5f;
                 sprite.Color = Color.Purple;
                 break;
             case EffectIds.Slash:
                 sprite.SetState(AnimationNames.Slash);
-                sprite.Texture = textureAtlas.GetTexture(TextureNames.Slash);
-                sprite.IdleName = RegionNames.Slash;
-                spriteScale = context.GridScale * 0.8f;
-                sprite.Color = Color.White;
+                sprite.Texture = textureAtlas.GetTexture(TextureNames.EffectSprites);
+                sprite.IdleName = AnimationNames.Slash;
+                spriteScale = context.GridScale * 4.0f;
                 break;
             default:
                 break;

@@ -1,26 +1,24 @@
 using System.Collections.Generic;
 using System.Linq;
 using Scripts.GameComponents;
+
 namespace Scripts.Game;
 
 public class SnapEvent() : ILevelEvent
 {
-    public Stack<ILevelSubEvent> SubEventStack { get; } = [];
-    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager, List<LevelStateHistory> levelStateHistory)
+    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager, Stack<ILevelSubEvent> subEventStack)
     {
-        SubEventStack.Push(new EvaluateLevelSubEvent(SubEventStack, levelStateHistory));
+        SubEventMethods.AnimateObject(spriteGrid, gridPointer.GetPlayerCoord(), AnimationNames.PlayerSnap);
+        audioManager.PlaySound(SoundNames.Snap);
 
-        var bombCoords = gridPointer.GetObjectPointers(ObjectIds.Bomb).Keys.ToList();
-        var timedBombCoords = gridPointer.GetObjectPointers(ObjectIds.TimedBomb).Keys.ToList();
-
-        SubEventStack.Push(new BlueLizardAttackSubEvent(SubEventStack, levelStateHistory));
-        SubEventStack.Push(new BombSnapSubEvent(bombCoords, SubEventStack));
-        SubEventStack.Push(new TimedBombSnapSubEvent(timedBombCoords, SubEventStack));
-        SubEventStack.Push(new FrogHopSubEvent());
-        SubEventStack.Push(new FrogHopSubEvent());
-        SubEventStack.Push(new SeedGrowthSubEvent(SubEventStack));
-        SubEventStack.Push(new BugRotateSubEvent());
-        SubEventStack.Push(new WarlockSwapSubEvent());
-        SubEventStack.Push(new SnapAnimationSubEvent());
+        subEventStack.Push(new EvaluateLevelSubEvent(subEventStack));
+        subEventStack.Push(new BlueLizardAttackSubEvent(subEventStack));
+        subEventStack.Push(new BombSubEvent(subEventStack));
+        subEventStack.Push(new FrogHopSubEvent());
+        subEventStack.Push(new FrogHopSubEvent());
+        subEventStack.Push(new SeedGrowthSubEvent());
+        subEventStack.Push(new BugRotateSubEvent());
+        subEventStack.Push(new WarlockSwapSubEvent(subEventStack, true));
+        subEventStack.Push(new LightToggleSubEvent());
     }
 }

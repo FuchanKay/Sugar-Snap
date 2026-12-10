@@ -7,6 +7,7 @@ public interface IAudioManager
 {
     void PlaySound(string sound);
     void PlaySong(string song);
+    void StopSongs();
     void SoundVolumeUp();
     void SoundVolumeDown();
     void SongVolumeUp();

@@ -13,5 +13,8 @@ public class SoundNames
     public readonly static string LavaFizz = "Lava Fizz";
     public readonly static string StoneScrape = "Stone Scrape";
     public readonly static string Death = "Death";
+    public readonly static string WaterGurgle = "Water Gurgle";
+    public readonly static string LavaBubble = "Lava Bubble";
+    public readonly static string IceSlide = "Ice Slide";
 
 }

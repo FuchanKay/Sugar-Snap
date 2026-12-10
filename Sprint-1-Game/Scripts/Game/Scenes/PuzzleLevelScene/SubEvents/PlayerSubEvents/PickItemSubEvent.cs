@@ -1,14 +1,12 @@
 namespace Scripts.Game;
 
 using System.Collections.Generic;
-using CsvHelper.Configuration.Attributes;
 using Scripts.GameComponents;
 
 public class PickItemSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-
         var playerCoord = gridPointer.GetPlayerCoord();
         var playerObj = gridPointer.GetObject(playerCoord);
         var playerDirection = playerObj.Direction;
@@ -17,45 +15,43 @@ public class PickItemSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEv
         var itemGrid = gridPointer.GetGrid(targetCoord);
         var itemObj = itemGrid.Object;
         var itemTile = itemGrid.Tile;
-        if (itemObj.IsPickable)
+        if (itemObj is ICollectable)
         {
             if (inventoryManager.AddItem(itemObj))
             {
-                gridPointer.SetObject(targetCoord, ObjectFactory.CreateEmpty());
-                spriteGrid.RemoveObjectSprite(targetCoord);
-                audioManager.PlaySound(SoundNames.Pickup);
+                PickupObject(gridPointer, spriteGrid, audioManager, targetCoord);
             }
             return;
         }
         else if (itemTile.Id == TileIds.VineSeed)
         {
-            itemObj = ObjectFactory.CreateVineSeed(itemTile.Direction);
-            if (inventoryManager.AddItem(itemObj))
-            {
-                var dirtTile = TileFactory.CreateDirtTile();
-                gridPointer.SetTile(targetCoord, dirtTile);
-                spriteGrid.SetNewTileSprite(targetCoord, dirtTile);
-            }
-
-
+            PickupObjectFromTile(ObjectFactory.CreateVineSeed(itemTile.Direction), TileFactory.CreateDirtTile(), inventoryManager, gridPointer, spriteGrid, targetCoord, audioManager);
         }
         else if (itemTile.Id == TileIds.PumpkinSeed)
         {
-            itemObj = ObjectFactory.CreatePumpkinSeed();
-            if (inventoryManager.AddItem(itemObj))
-            {
-                var dirtTile = TileFactory.CreateDirtTile();
-                gridPointer.SetTile(targetCoord, dirtTile);
-                spriteGrid.SetNewTileSprite(targetCoord, dirtTile);
-            }
-
+            PickupObjectFromTile(ObjectFactory.CreatePumpkinSeed(), TileFactory.CreateDirtTile(), inventoryManager, gridPointer, spriteGrid, targetCoord, audioManager);
         }
         else if (itemObj.Id == ObjectIds.Key)
         {
-            gridPointer.SetObject(targetCoord, ObjectFactory.CreateEmpty());
-            spriteGrid.RemoveObjectSprite(targetCoord);
-            audioManager.PlaySound(SoundNames.Pickup);
+            PickupObject(gridPointer, spriteGrid, audioManager, targetCoord);
             subEventStack.Push(new OpenExitSubEvent());
         }
+    }
+
+    private static void PickupObjectFromTile(IObject itemObj, ITile tile, InventoryManager inventoryManager, GridPointer gridPointer, SpriteGrid spriteGrid, Coordinate targetCoord, IAudioManager audioManager)
+    {
+        if (inventoryManager.AddItem(itemObj))
+        {
+            gridPointer.SetTile(targetCoord, tile);
+            spriteGrid.SetNewTileSprite(targetCoord, tile);
+            audioManager.PlaySound(SoundNames.Pickup);
+        }
+    }
+
+    private static void PickupObject(GridPointer gridPointer, SpriteGrid spriteGrid, IAudioManager audioManager, Coordinate targetCoord)
+    {
+        gridPointer.SetObject(targetCoord, ObjectFactory.CreateEmpty());
+        spriteGrid.RemoveObjectSprite(targetCoord);
+        audioManager.PlaySound(SoundNames.Pickup);
     }
 }

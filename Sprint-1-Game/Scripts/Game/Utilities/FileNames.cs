@@ -7,26 +7,22 @@ public class FileNames
     public readonly static string LevelEditorButtonTexture = "Images/level-editor-button";
 
     public readonly static string TileTextures = "Images/tile-sprites";
-    public readonly static string IcePlaceholder = "Images/iceTile";
     public readonly static string ObjectTextures = "Images/object-sprites";
     public readonly static string EffectTextures = "Images/effect-sprites";
+    public readonly static string NpcTextures = "Images/npc-sprites";
     public readonly static string WallTexture = "Images/stonewall";
-    public readonly static string DoorTexture = "Images/door";
     public readonly static string PlayerTexture = "Images/player-sprites";
-    public readonly static string BombTexture = "Images/bomb";
-    public readonly static string KeyTexture = "Images/key";
-    public readonly static string ExplosionTexture = "Images/explosionAtlas";
     public readonly static string SlashTexture = "Images/skeletonAttackEffect";
 
     public readonly static string SkeletonTexture = "Images/skeleton";
-    public readonly static string WarlockTexture = "Images/warlock";
     public readonly static string BlueLizardTexture = "Images/blue-lizard-sprites";
     public readonly static string RedLizardTexture = "Images/red-lizard-sprites";
     public readonly static string BatTexture = "Images/bat";
     public readonly static string FrogTexture = "Images/frog";
     public readonly static string ZombieTexture = "Images/zombie";
     public readonly static string FontTexture = "Images/hud_font_sheet";
-
+    public readonly static string GameTitle = "Images/GameTitle";
+    public readonly static string TitleSceneBackground = "Images/TitleSceneBackground";
     public readonly static string[] LevelFileNames = ["Content/Levels/level1.csv", 
     "Content/Levels/level2.csv", 
     "Content/Levels/level3.csv", 
@@ -37,7 +33,21 @@ public class FileNames
     "Content/Levels/level8.csv",
     "Content/Levels/level9.csv",
     "Content/Levels/level10.csv",
-    "Content/Levels/test.csv"];
+    "Content/Levels/level11.csv",
+    "Content/Levels/level12.csv",
+    "Content/Levels/level13.csv"
+    ];
+
+    public readonly static string[] ObjectSelectorFileNames = 
+    [
+    "Content/PaletteGrids/object-grid-1.csv",
+    ];
+
+    public readonly static string[] TileSelectorFileNames = 
+    [
+    "Content/PaletteGrids/tile-grid-1.csv",
+    "Content/PaletteGrids/tile-grid-2.csv",
+    ];
 
     public readonly static string SnapAudio = "audio/snap";
     public readonly static string SongAudio = "audio/song";
@@ -52,6 +62,9 @@ public class FileNames
     public readonly static string LavaFizzAudio = "audio/fizz";
     public readonly static string StoneScrapeAudio = "audio/stoneScrape";
     public readonly static string DeathAudio = "audio/entityDeath";
-
+    public readonly static string WaterGurgleAudio = "audio/water";
+    public readonly static string LavaBubbleAudio = "audio/lava";
+    public readonly static string IceSlideAudio = "audio/iceSlide";
+    public readonly static string FogOfWarEffect = "Effects/FogOfWarEffect";
 
 }

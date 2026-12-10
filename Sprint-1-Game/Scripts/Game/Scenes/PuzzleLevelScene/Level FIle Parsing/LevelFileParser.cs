@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using static Scripts.Game.LevelContext;
 
 namespace Scripts.Game;
 
@@ -10,6 +11,7 @@ public class LevelFileParser()
     private readonly int NameIdx = 0;
     private readonly int WidthIdx = 1;
     private readonly int HeightIdx = 2;
+    private readonly int FogOfWarIdx = 3;
     private readonly int SpacerRow = 1;
     public static string[] ParseLevelFile(string levelFilePath)
     {
@@ -32,6 +34,15 @@ public class LevelFileParser()
     {
         string[] headerParts = levelFile[0].Split(Delimiter);
         return int.Parse(headerParts[HeightIdx]);
+    }
+
+    public FogOfWarState GetFogOfWar(string[] levelFile)
+    {
+        string[] headerParts = levelFile[0].Split(Delimiter);
+        string fogOfWarIndicator = headerParts[FogOfWarIdx];
+        if (fogOfWarIndicator.Equals("Fog")) return FogOfWarState.Trail;
+        if (fogOfWarIndicator.Equals("Dark")) return FogOfWarState.NoTrail;
+        return FogOfWarState.None;
     }
 
     public GridPointer CreateGrids(string[] levelFile)
@@ -104,6 +115,12 @@ public class LevelFileParser()
             "Ice" => TileFactory.CreateIceTile(),
             "Bug" => TileFactory.CreateBugTile(),
             "CCBug" => TileFactory.CreateCCBugTile(),
+            "PitBoulder" => TileFactory.CreatePitBoulderTile(),
+            "WaterBoulder" => TileFactory.CreateWaterBoulderTile(),
+            "PitPumpkin" => TileFactory.CreatePitPumpkinTile(),
+            "WaterPumpkin" => TileFactory.CreateWaterPumpkinTile(),
+            "VineStart" => TileFactory.CreateVineStartTile(),
+            "Vine" => TileFactory.CreateVineTile(),
             _ => throw new Exception($"Unknown tile value: {tileValue} at position ({x}, {y})")
         };
         return tile;
@@ -139,6 +156,8 @@ public class LevelFileParser()
             "CornerWall" => ObjectFactory.CreateCornerWall(direction),
             "ICornerWall" => ObjectFactory.CreateInvertedCornerWall(direction),
             "SingleWall" => ObjectFactory.CreateStandaloneWall(direction),
+            "OneSingleWall" => ObjectFactory.CreateSingleStandaloneWall(direction),
+            "SingleWallCap" => ObjectFactory.CreateStandaloneWallCap(direction),
             "SingleWallCorner" => ObjectFactory.CreateStandaloneWallCorner(direction),
             "SingleWallConnector" => ObjectFactory.CreateStandaloneWallConnector(direction),
             "WallTop" => ObjectFactory.CreateTopOfWall(direction),
@@ -147,6 +166,7 @@ public class LevelFileParser()
             "OpenDoor" => ObjectFactory.CreateOpenDoor(),
             "Key" => ObjectFactory.CreateKey(),
             "TimedBomb" => ObjectFactory.CreateTimedBomb(),
+            "Firefly" => ObjectFactory.CreateFirefly(),
             "Skeleton" => ObjectFactory.CreateSkeleton(),
             "Warlock" => ObjectFactory.CreateWarlock(),
             "BlueLizard" => ObjectFactory.CreateBlueLizard(direction),

@@ -1,10 +1,14 @@
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
+using Gum;
+using Gum.Managers;
+using Gum.Wireframe;
+using GUMProject.Screens;
+
 namespace Scripts.Game;
 
-public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ITextureAtlas textureAtlas, SpriteFontManager spriteFontManager, GameWindow window) : ISceneController
+public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager buttonInput, IAudioManager audioManager, ShaderManager shaderManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window, GameClock gameClock) : ISceneController
 {
     private PuzzleLevel Level;
     private LevelFileParser LevelFileParser;
@@ -12,28 +16,45 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
     private readonly EffectSpriteFactory EffectSpriteFactory = new(textureAtlas);
     private GameLayoutManager GameLayoutManager = new();
-    private UIManager UIManager = new(spriteFontManager);
     private readonly IAudioManager AudioManager = audioManager;
+    private readonly ShaderManager ShaderManager = shaderManager;
     private ILevelTransition LevelTransition;
     public int CurrentLevelIndex = 0;
+    private readonly int MovementInputBufferMs = 200;
+    private readonly (string Primary, string Alternate, Directions Direction, int BufferTimer)[] DirectionalInputs =
+    [
+        (InputNames.MoveNorth, InputNames.MoveNorthAlt, Directions.North, 200),
+        (InputNames.MoveEast, InputNames.MoveEastAlt, Directions.East, 200),
+        (InputNames.MoveSouth, InputNames.MoveSouthAlt, Directions.South, 200),
+        (InputNames.MoveWest, InputNames.MoveWestAlt, Directions.West, 200)
+    ];
     // Loading a SpriteFont Description using the content pipeline
+    private GraphicalUiElement Screen;
+    private UIFont DeathMessage = new(uIFontAtlas);
 
     public void Init()
     {
+        GumService.Default.Root.Children.Clear();
         GameLayoutManager.Init(window);
         LevelFileParser = new LevelFileParser();
-        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, GameLayoutManager);
+        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
         Level.Init(CurrentLevelIndex);
-        UIManager.Init(Level);
         LevelTransition = new WipeTransition(Level);
+        Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
+        Screen.AddToRoot();
+        InitDeathMessage();   
     }
 
     public void Init(GridPointer grid, LevelContext level)
     {
+        Gum.GumService.Default.Root.Children.Clear();
         GameLayoutManager.Init(window);
-        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, GameLayoutManager);
+        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
         Level.Init(grid, level);
-        UIManager.Init(Level);
+        LevelTransition = new WipeTransition(Level);
+        Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
+        Screen.AddToRoot();
+        InitDeathMessage();
     }
 
     public void Update(int dtMs)
@@ -41,26 +62,19 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         if (LevelTransition.IsActive)
         {
             LevelTransition.Update(dtMs);
+            Level.EventQueue.Clear();
             Level.Update(dtMs);
             return;
         }
-
-        var lockMove = buttonInput.IsHeld(InputNames.LShift);
-        if (buttonInput.IsPressed(InputNames.MoveNorth) || buttonInput.IsPressed(InputNames.MoveNorthAlt))
+        else if (sceneManager.SceneTransition.IsActive)
         {
-            Level.EnqueueEvent(new MovePlayerEvent(Directions.North, lockMove));
+            Level.Update(dtMs);
+            return;
         }
-        else if (buttonInput.IsPressed(InputNames.MoveEast) || buttonInput.IsPressed(InputNames.MoveEastAlt))
+        if (CheckDirectionalInput(dtMs, out var direction))
         {
-            Level.EnqueueEvent(new MovePlayerEvent(Directions.East, lockMove));
-        }
-        else if (buttonInput.IsPressed(InputNames.MoveSouth) || buttonInput.IsPressed(InputNames.MoveSouthAlt))
-        {
-            Level.EnqueueEvent(new MovePlayerEvent(Directions.South, lockMove));
-        }
-        else if (buttonInput.IsPressed(InputNames.MoveWest) || buttonInput.IsPressed(InputNames.MoveWestAlt))
-        {
-            Level.EnqueueEvent(new MovePlayerEvent(Directions.West, lockMove));
+            var lockMove = buttonInput.IsHeld(InputNames.LShift);
+            Level.EnqueueEvent(new MovePlayerEvent(direction, lockMove));
         }
         else if (buttonInput.IsPressed(InputNames.ChangeLevel) && !Level.Context.LevelEditorMode)
         {
@@ -78,7 +92,6 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         else if (buttonInput.IsPressed(InputNames.UseItem2))
         {
             Level.EnqueueEvent(new UseItemEvent(1));
-
         }
         else if (buttonInput.IsPressed(InputNames.UseItem3))
         {
@@ -102,26 +115,85 @@ public class PuzzleLevelSceneController(ISceneManager sceneManager, IInputManage
         {
             Level.ToggleObjectHide();
         }
-
-        Level.Update(dtMs);
-        UIManager.Update(dtMs);
-
-        // Exits to the main menu upon a levels completion
+        else if (buttonInput.IsPressed(InputNames.PlayLevel) && Level.Context.LevelEditorMode)
+        {
+            sceneManager.EditLevel(Level.LevelStart);
+        }
+        gameClock.Update(dtMs);
+        Level.Update(dtMs);        // Exits to the main menu upon a levels completion
         if (Level.Context.LevelIsCompleted && Level.Context.LevelEditorMode)
         {
-            sceneManager.Restart();
+            sceneManager.EditLevel(Level.LevelStart);
         }
-        else if (Level.Context.LevelIsCompleted)
+        else if (Level.Context.LevelIsCompleted && !sceneManager.SceneTransition.IsActive)
         {
-            CurrentLevelIndex = (CurrentLevelIndex + 1) % FileNames.LevelFileNames.Length;
-            LevelTransition.StartLevelTransition(CurrentLevelIndex);
+            CurrentLevelIndex += 1;
+            if (CurrentLevelIndex >= FileNames.LevelFileNames.Length)
+            {
+                sceneManager.SceneTransition.StartSceneTransition(SceneNames.GameCredits);
+            }
+            else
+            {
+                LevelTransition.StartLevelTransition(CurrentLevelIndex);
+            }
+        }
+        foreach(var item in GumService.Default.Root.Children)
+        {
+            if(item is InteractiveGue asInteractiveGue)
+            {
+                (asInteractiveGue.FormsControlAsObject as ILevelScreen)?.FetchLevel(Level);
+                (asInteractiveGue.FormsControlAsObject as IClockScreen)?.FetchClock(gameClock);
+                (asInteractiveGue.FormsControlAsObject as IUpdateScreen)?.Update(dtMs);
+                
+            }
         }
     }
     public void Draw(SpriteBatch sb)
     {
-
         Level.Draw(sb);
-        UIManager.Draw(sb);
+        if(Level.Context.PlayerIsDead) DeathMessage.Draw(sb);
         if(LevelTransition.IsActive) LevelTransition.Draw(sb);
+    }
+
+    private bool CheckDirectionalInput(int dtMs, out Directions directionToMove)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            var primaryInput = DirectionalInputs[i].Primary;
+            var altInput = DirectionalInputs[i].Alternate;
+            var direction = DirectionalInputs[i].Direction;
+            if (buttonInput.IsPressed(primaryInput) || buttonInput.IsPressed(altInput))
+            {
+                directionToMove = direction;
+                return true;
+            }
+            else if (buttonInput.IsHeld(primaryInput) || buttonInput.IsHeld(altInput))
+            {
+                DirectionalInputs[i].BufferTimer -= dtMs;
+                if (DirectionalInputs[i].BufferTimer < 0 && Level.SubEventStackIsEmpty())
+                {
+                    DirectionalInputs[i].BufferTimer = MovementInputBufferMs;
+                    directionToMove = direction;
+                    return true;
+                } 
+            }
+            else if (buttonInput.IsReleased(primaryInput) || buttonInput.IsReleased(altInput))
+            {
+                DirectionalInputs[i].BufferTimer = MovementInputBufferMs;
+            }
+        }
+        
+        directionToMove = Directions.North;
+        return false;
+    }
+
+    private void InitDeathMessage()
+    {
+        DeathMessage.Init(FontNames.DungeonFont);
+        DeathMessage.Text = "Press Z to Undo, or R to Restart";
+        DeathMessage.Color = Color.DarkRed;
+        DeathMessage.OriginEnum = UIFont.GenericOrigin.Center;
+        float LevelScreenRatio = 4f/5f;
+        DeathMessage.Pos = new Vector2(window.ClientBounds.Width * (LevelScreenRatio / 2f), window.ClientBounds.Height/2f);
     }
 }

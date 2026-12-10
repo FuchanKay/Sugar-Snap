@@ -6,10 +6,10 @@ public class FrogHopSubEvent() : EnemiesMoveSubEvent
 {
     public override void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var frogCoords = gridPointer.GetObjectPointers(ObjectIds.Frog).Keys.ToList();
-        foreach (var frogCoord in frogCoords)
+        var frogs = gridPointer.GetObjectPointers(ObjectIds.Frog);
+        foreach (var frog in frogs)
         {
-            PathFindToPlayer(spriteGrid, gridPointer, frogCoord);
+            PathFindToPlayer(spriteGrid, gridPointer, frog.Position);
         }
     }
 }

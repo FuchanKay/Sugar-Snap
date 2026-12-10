@@ -9,13 +9,14 @@ public class Zombie : IEnemy
             Direction = Direction
         };
     }
+    public bool Equals(IObject other)
+    {
+        return other.Id == ObjectIds.Zombie;
+    }
     public ObjectIds Id => ObjectIds.Zombie;
-    public Directions Direction { get; set; } = Directions.South;
-    public string RegionName => RegionNames.ToZombieIdleRegionName(Directions.South);
-    public bool IsPushable => true;
-    public bool IsDestructible => true;
-    public bool IsRotatable => false;
-    public bool IsPickable => false;
+    public Directions Direction { get; set; } = Directions.East;
+    public Coordinate Position { get; set; }
+    public string RegionName => RegionNames.ToZombieIdleRegionName(Directions.East);
     public int Health { get; set; } = 1;
 
 }

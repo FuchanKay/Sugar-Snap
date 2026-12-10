@@ -14,6 +14,7 @@ public class SongController : IAudioController
         Song song = songConfig.Song;
         float VolumeMultiplier = songConfig.Volume;
         MediaPlayer.Volume = Volume * VolumeMultiplier;
+        MediaPlayer.IsRepeating = true;
         MediaPlayer.Play(song);
     }
 

@@ -1,4 +1,4 @@
-# Sprint-1 Game
+# Sugar Snap
 
 *Name Pending* is a grid-based puzzle game built with C# and MonoGame. Move through the level, push objects, and use the special tiles and objects to solve the room.
 
@@ -24,6 +24,7 @@ A/D => Cycle current object/tile
 Left-Click => Draw object/tile
 H => Hide objects on screen
 M => Test the current level (switches to gameplay controls).
+U => Save current level to level files (must type name for level first)
 
 ### Tiles
 

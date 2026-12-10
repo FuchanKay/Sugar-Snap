@@ -16,6 +16,7 @@ public class InputNames
     public readonly static string TileBrushMode = "Tile Brush Mode";
     public readonly static string CycleBrushLeft = "Cycle Brush Left";
     public readonly static string CycleBrushRight = "Cycle Brush Right";
+    public readonly static string Save = "Save";
     public readonly static string LShift = "Left Shift";
     public readonly static string LCtrl = "Left Ctrl";
     public readonly static string Snap = "Snap";
@@ -26,6 +27,7 @@ public class InputNames
     public readonly static string UseItem2 = "Use Item 2";
     public readonly static string UseItem3 = "Use Item 3";
     public readonly static string ExitGame = "Exit Game";
+    public readonly static string Resume = "Resume";
     public readonly static string ResetGame = "Reset Game";
     public readonly static string ResetLevel = "Reset Level";
     public readonly static string PlayLevel = "Play Level";

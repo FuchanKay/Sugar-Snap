@@ -4,7 +4,7 @@ namespace Scripts.Game;
 
 public class InventoryManager()
 {
-    private readonly IObject[] PlayerItems =
+    public readonly IObject[] PlayerItems =
         [
                 ObjectFactory.CreateEmpty(),
                 ObjectFactory.CreateEmpty(),
@@ -43,6 +43,16 @@ public class InventoryManager()
         }
         return clone;
     }
+
+    public bool Equals(InventoryManager inventory)
+    {
+        for (int i = 0; i < PlayerItems.Length; i++)
+        {
+            if (!PlayerItems[i].Equals(inventory.PlayerItems[i])) return false;
+        }
+        return true;
+    }
+
     public override string ToString()
     {
         int inventorySize = PlayerItems.Length;
@@ -53,7 +63,7 @@ public class InventoryManager()
         }
         return itemString;
     }
-    private static string ObjectIdToString(ObjectIds objectIds)
+    public static string ObjectIdToString(ObjectIds objectIds)
     {
         string idString = "";
         switch (objectIds)

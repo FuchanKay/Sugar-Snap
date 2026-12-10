@@ -3,26 +3,29 @@ using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
 
 namespace Scripts.Game;
-
-public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, ITextureAtlas textureAtlas, SpriteFontManager spriteFontManager) : ISceneController
+public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
 {
     private LevelContext Context = new()
     {
         RawSpriteWidthPx = 256,
         RawSpriteHeightPx = 256,
-        GridScale = 0.175f,
-        PuzzleOffsetX = 50,
-        PuzzleOffsetY = 50,
+        GridScale = 0.1875f,
+        PuzzleOffsetX = 160,
+        PuzzleOffsetY = 160,
     };
     private GridPointer CurrentGrid = new();
+    private SpriteGrid SpriteGrid;
+    private LevelEditorPalette LevelEditorPalette;
+    private LevelNameTextBox LevelNameTextBox;
+    
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
     private readonly EffectSpriteFactory EffectSpriteFactory = new(textureAtlas);
-    private LevelEditorHUDPanel HUD = new(spriteFontManager);
+    private LevelEditorHUDPanel HUD = new(uIFontAtlas);
+    private LevelConfirmationHUD LevelConfirmationHUD = new(uIFontAtlas);
     private readonly List<GridPointer> UndoHistory = [];
     private readonly List<GridPointer> RedoHistory = [];
     private readonly int UndoHistoryMaxLength = 2000;
-    private SpriteGrid SpriteGrid;
     private IBrush Brush;
     private readonly int UndoRedoBufferMs = 400;
     private int UndoBufferTimerMs = 0;
@@ -30,8 +33,92 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
     public void Init()
     {
-        CurrentGrid.Init();
+        InitLevelEditorGrid();
+        InitUI();
+
         UndoHistory.Clear();
+        UndoHistory.Add(CurrentGrid.Clone());
+
+        Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
+        Brush.Init(CurrentGrid);
+
+        HUD = new(uIFontAtlas);
+        HUD.Init();
+    }
+
+    public void Init(LevelState levelState)
+    {
+        CurrentGrid = levelState.GridPointer.Clone();
+        Context = levelState.Context.Clone();
+        InitUI();
+
+        UndoHistory.Clear();
+        UndoHistory.Add(CurrentGrid.Clone());
+
+        Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
+        Brush.Init(CurrentGrid);
+
+        HUD = new(uIFontAtlas);
+        HUD.Init();
+    }
+
+    public void Update(int dtMs)
+    {
+        SpriteGrid.Update(dtMs);
+
+        if (!LevelNameTextBox.IsFocused())
+        {
+            UpdateLevelEditorInputs(dtMs);
+        } 
+        
+        if (LevelNameTextBox.CheckAndResetNameConfirmation())
+        {
+            Save();
+        }
+
+        LevelConfirmationHUD.Update(dtMs);
+    }
+
+    public void Draw(SpriteBatch sb)
+    {
+        Brush.Draw(sb);
+        SpriteGrid.Draw(sb);
+        LevelEditorPalette.ObjectSelectorSpriteGrid.Draw(sb);
+        LevelEditorPalette.TileSelectorSpriteGrid.Draw(sb);
+        HUD.Draw(sb);
+        LevelConfirmationHUD.Draw(sb);
+    }
+
+    private void Undo()
+    {
+        var top = UndoHistory.Count - 1;
+        RedoHistory.Add(CurrentGrid);
+        CurrentGrid = UndoHistory[top];
+        UndoHistory.RemoveAt(top);
+        SpriteGrid.Init(CurrentGrid, Context);
+        Brush.Init(CurrentGrid);
+    }
+    private void Redo()
+    {
+        var top = RedoHistory.Count - 1;
+        UndoHistory.Add(CurrentGrid);
+        CurrentGrid = RedoHistory[top];
+        RedoHistory.RemoveAt(top);
+        SpriteGrid.Init(CurrentGrid, Context);
+        Brush.Init(CurrentGrid);
+    }
+
+    private void Save()
+    {
+        Context.LevelName = LevelNameTextBox.GetLevelName();
+        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+        LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
+        LevelNameTextBox.ClearLevelName();
+    }
+
+    private void InitLevelEditorGrid()
+    {
+        CurrentGrid.Init();
         var levelFileName = FileNames.LevelFileNames[1];
         string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
         LevelFileParser levelFileParser = new();
@@ -40,22 +127,33 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
         CurrentGrid = levelFileParser.CreateGrids(levelFile);
 
-        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory);
+        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
         SpriteGrid.Init(CurrentGrid, Context);
-
-        UndoHistory.Add(CurrentGrid.Clone());
-
-        Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
-        Brush.Init(CurrentGrid);
-
-        HUD = new(spriteFontManager);
-        HUD.Init();
     }
 
-    public void Update(int dtMs)
+    private void InitUI()
     {
-        SpriteGrid.Update(dtMs);
+        Gum.GumService.Default.Root.Children.Clear();
+        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
+        LevelEditorPalette.Init();
+        LevelEditorPalette.CreateLevelEditorPanel();
+        LevelNameTextBox = new();
+        LevelNameTextBox.CreateLevelNameTextBox();
+        LevelConfirmationHUD = new(uIFontAtlas);
+        LevelConfirmationHUD.Init();
+    }
+
+    private void UpdateLevelEditorInputs(int dtMs)
+    {
         Brush.Update(dtMs);
+
+        var objCoord = Coordinate.Zero;
+        var tileCoord = Coordinate.Zero;
+        var clickedObjectSelector = mouseInput.IsPressed(InputNames.Select) && LevelEditorMouseCoordinates.TryGetGridCoordinate(mouseInput, LevelEditorPalette.ObjectSelectorContext, out objCoord);
+        var clickedTileSelector = mouseInput.IsPressed(InputNames.Select) && LevelEditorMouseCoordinates.TryGetGridCoordinate(mouseInput, LevelEditorPalette.TileSelectorContext, out tileCoord);
+        var objNotEmpty = LevelEditorPalette.ObjectSelectorGrid.GetObject(objCoord).Id != ObjectIds.Empty;
+        var tileNotEmpty = LevelEditorPalette.TileSelectorGrid.GetTile(tileCoord).Id != TileIds.Empty;
+        
 
         if (UndoHistory.Count > UndoHistoryMaxLength) UndoHistory.RemoveAt(0);
 
@@ -68,15 +166,17 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
             Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
             Brush.Init(CurrentGrid);
         }
-        else if (buttonInput.IsPressed(InputNames.ObjectPaintBrushMode))
+        else if (buttonInput.IsPressed(InputNames.ObjectPaintBrushMode) || clickedObjectSelector)
         {
-            Brush = new ObjectPaintBrush(buttonInput, mouseInput, SpriteGrid, Context, ObjectSpriteFactory, UndoHistory, RedoHistory);
+            Brush = new ObjectPaintBrush(buttonInput, mouseInput, audioManager, SpriteGrid, Context, LevelEditorPalette.ObjectSelectorContext, LevelEditorPalette.ObjectSelectorGrid, ObjectSpriteFactory, UndoHistory, RedoHistory);
             Brush.Init(CurrentGrid);
+            if(clickedObjectSelector && objNotEmpty) Brush.SetSelection(objCoord);
         }
-        else if (buttonInput.IsPressed(InputNames.TileBrushMode))
+        else if (buttonInput.IsPressed(InputNames.TileBrushMode) || clickedTileSelector)
         {
-            Brush = new TilePaintBrush(buttonInput, mouseInput, SpriteGrid, Context, TileSpriteFactory, UndoHistory, RedoHistory);
+            Brush = new TilePaintBrush(buttonInput, mouseInput, audioManager, SpriteGrid, Context, LevelEditorPalette.TileSelectorContext, LevelEditorPalette.TileSelectorGrid, TileSpriteFactory, UndoHistory, RedoHistory);
             Brush.Init(CurrentGrid);
+            if(clickedTileSelector && tileNotEmpty) Brush.SetSelection(tileCoord);
         }
         else if (buttonInput.IsPressed(InputNames.Undo) && UndoHistory.Count > 0)
         {
@@ -110,6 +210,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             sceneManager.PlayLevel(CurrentGrid, Context);
         }
+        else if (buttonInput.IsPressed(InputNames.Save))
+        {
+            Save();
+        }
         if (buttonInput.IsReleased(InputNames.Undo))
         {
             UndoBufferTimerMs = UndoRedoBufferMs;
@@ -118,31 +222,5 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         {
             RedoBufferTimeMs = UndoRedoBufferMs;
         }
-    }
-
-    public void Draw(SpriteBatch sb)
-    {
-        SpriteGrid.Draw(sb);
-        Brush.Draw(sb);
-        HUD.Draw(sb);
-    }
-
-    private void Undo()
-    {
-        var top = UndoHistory.Count - 1;
-        RedoHistory.Add(CurrentGrid);
-        CurrentGrid = UndoHistory[top];
-        UndoHistory.RemoveAt(top);
-        SpriteGrid.Init(CurrentGrid, Context);
-        Brush.Init(CurrentGrid);
-    }
-    private void Redo()
-    {
-        var top = RedoHistory.Count - 1;
-        UndoHistory.Add(CurrentGrid);
-        CurrentGrid = RedoHistory[top];
-        RedoHistory.RemoveAt(top);
-        SpriteGrid.Init(CurrentGrid, Context);
-        Brush.Init(CurrentGrid);
     }
 }

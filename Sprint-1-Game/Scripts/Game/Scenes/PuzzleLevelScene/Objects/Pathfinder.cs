@@ -12,6 +12,7 @@ public class Pathfinder()
             X = -1,
             Y = -1
         };
+        Coordinate nextPoint = nullCoord;
         var playerCoord = gridPointer.GetPlayerCoord();
         var startingNeighbors = GetValidNeighbors(gridPointer, enemyCoord);
         if (startingNeighbors.Contains(playerCoord)) return nullCoord;
@@ -21,28 +22,34 @@ public class Pathfinder()
         var visitedCoords = new HashSet<Coordinate> { enemyCoord };
         coordinateQueue.Enqueue(enemyCoord);
 
-        while (coordinateQueue.Count > 0)
+        while (coordinateQueue.Count > 0 && nextPoint == nullCoord)
         {
-            var current = coordinateQueue.Dequeue();
-            List<Coordinate> neighbors = GetValidNeighbors(gridPointer, current);
-            foreach (var next in neighbors)
-            {
-                if (!visitedCoords.Add(next)) continue;
-
-                if (current.X == enemyCoord.X && current.Y == enemyCoord.Y)
-                {
-                    nextMove[next] = next;
-                }
-                else
-                {
-                    nextMove[next] = nextMove[current];
-                }
-
-                if (next.X == playerCoord.X && next.Y == playerCoord.Y) return nextMove[next];
-                coordinateQueue.Enqueue(next);
-            }
+            nextPoint = SearchNeighborsOfCurrentCoord(coordinateQueue, visitedCoords, nextMove, gridPointer, playerCoord, enemyCoord);
         }
-        return nullCoord;
+        return nextPoint;
+    }
+
+    private static Coordinate SearchNeighborsOfCurrentCoord(Queue<Coordinate> coordinateQueue, HashSet<Coordinate> visitedCoords, Dictionary<Coordinate, Coordinate> nextMove, GridPointer gridPointer, Coordinate playerCoord, Coordinate enemyCoord)
+    {
+        var current = coordinateQueue.Dequeue();
+        List<Coordinate> neighbors = GetValidNeighbors(gridPointer, current);
+        foreach (var next in neighbors)
+        {
+            if (!visitedCoords.Add(next)) continue;
+
+            if (current.X == enemyCoord.X && current.Y == enemyCoord.Y)
+            {
+                nextMove[next] = next;
+            }
+            else
+            {
+                nextMove[next] = nextMove[current];
+            }
+
+            if (next.X == playerCoord.X && next.Y == playerCoord.Y) return nextMove[next];
+            coordinateQueue.Enqueue(next);
+        }
+        return new Coordinate { X = -1, Y = -1 };
     }
 
     public static List<Directions> GetValidDirections(GridPointer gridPointer, Coordinate coord)
@@ -51,7 +58,8 @@ public class Pathfinder()
         List<Directions> validDirections = [];
         foreach (var direction in directions)
         {
-            var targetGrid = gridPointer.GetGrid(coord + Coordinate.ToCoordinate(direction));
+            var targetCoord = coord + Coordinate.ToCoordinate(direction);
+            var targetGrid = gridPointer.GetGrid(targetCoord);
             if (CanMove(targetGrid))
             {
                 validDirections.Add(direction);
@@ -65,7 +73,7 @@ public class Pathfinder()
         var destinationTile = destinationGrid.Tile;
         var isDestinationEmpty = destinationGrid.Object.Id == ObjectIds.Empty;
 
-        return destinationTile.IsWalkable && destinationTile.Id != TileIds.Lava && isDestinationEmpty;
+        return destinationTile is IWalkable && destinationTile.Id != TileIds.Lava && isDestinationEmpty;
     }
 
     private static List<Coordinate> GetValidNeighbors(GridPointer gridPointer, Coordinate coord)
@@ -74,8 +82,8 @@ public class Pathfinder()
         List<Coordinate> validCoordinates = [];
         foreach (var direction in directions)
         {
-            var targetGrid = gridPointer.GetGrid(coord + Coordinate.ToCoordinate(direction));
             var targetCoord = coord + Coordinate.ToCoordinate(direction);
+            var targetGrid = gridPointer.GetGrid(targetCoord);
             if (CanMoveTowardPlayer(targetGrid))
             {
                 validCoordinates.Add(targetCoord);
@@ -89,7 +97,7 @@ public class Pathfinder()
         var destinationTile = destinationGrid.Tile;
         var isDestinationEmpty = destinationGrid.Object.Id == ObjectIds.Empty || destinationGrid.Object.Id == ObjectIds.Player;
 
-        return destinationTile.IsWalkable && isDestinationEmpty;
+        return destinationTile is IWalkable && isDestinationEmpty;
     }
 
     public static Coordinate GetPlayerCoord(GridPointer gridPointer, Coordinate coord)
@@ -107,9 +115,8 @@ public class Pathfinder()
         return coord;
     }
 
-    public static Stack<Coordinate> GetLineOfSight(GridPointer gridPointer, Coordinate coord, Directions direction)
+    public static Coordinate GetNextObjectCoord(GridPointer gridPointer, Coordinate coord, Directions direction)
     {
-        Stack<Coordinate> lineOfSight = [];
         var dirCoord = coord + Coordinate.ToCoordinate(direction);
         var dirGrid = gridPointer.GetGrid(dirCoord);
 
@@ -117,10 +124,8 @@ public class Pathfinder()
         {
             dirCoord += Coordinate.ToCoordinate(direction);
             dirGrid = gridPointer.GetGrid(dirCoord);
-            lineOfSight.Push(dirCoord);
         }
-        lineOfSight.Push(dirCoord);
 
-        return lineOfSight;
+        return dirCoord;
     }
 }

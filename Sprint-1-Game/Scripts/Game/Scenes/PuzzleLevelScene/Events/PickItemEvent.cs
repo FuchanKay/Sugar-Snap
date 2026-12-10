@@ -4,10 +4,9 @@ namespace Scripts.Game;
 
 public class PickItemEvent() : ILevelEvent
 {
-    public Stack<ILevelSubEvent> SubEventStack { get; } = [];
-    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager, List<LevelStateHistory> levelStateHistory)
+    public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager, Stack<ILevelSubEvent> subEventStack)
     {
-        SubEventStack.Push(new EvaluateLevelSubEvent(SubEventStack, levelStateHistory));
-        SubEventStack.Push(new PickItemSubEvent(SubEventStack));
+        subEventStack.Push(new EvaluateLevelSubEvent(subEventStack));
+        subEventStack.Push(new PickItemSubEvent(subEventStack));
     }
 }

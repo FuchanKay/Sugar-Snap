@@ -2,31 +2,32 @@ using System.Linq;
 using Scripts.GameComponents;
 namespace Scripts.Game;
 
-public class EnemyDamageSubEvent(Coordinate enemyCoord) : ILevelSubEvent
+public class EnemyDamageSubEvent(Coordinate enemyCoord, EffectIds effectId) : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        if (!gridPointer.EnemyCollection.ContainsKey(enemyCoord)) return;
-        var enemy = gridPointer.EnemyCollection[enemyCoord];
+        // queue of enemies to take damage, for each enemy that takes damage reduce 
+        var obj = gridPointer.GetObject(enemyCoord);
+        if (!(obj is IEnemy)) return;
+        
+        var enemy = obj as IEnemy;
         enemy.Health--;
         if (enemy.Health == 0)
         {
             audioManager.PlaySound(SoundNames.Death);
-            KillEnemy(spriteGrid, gridPointer);
+            KillEnemy(spriteGrid, gridPointer, effectId);
         }
     }
 
-    private void KillEnemy(SpriteGrid spriteGrid, GridPointer gridPointer)
+    private void KillEnemy(SpriteGrid spriteGrid, GridPointer gridPointer, EffectIds effectId)
     {
-        spriteGrid.PlayEffect(EffectIds.EnemyDeath, enemyCoord);
+        spriteGrid.PlayEffect(effectId, enemyCoord);
         var doorPointers = gridPointer.GetObjectPointers(ObjectIds.Door);
-        var door = doorPointers.First().Value as DoorObject;
+        var door = doorPointers.First() as DoorObject;
         bool closedDoorExists = doorPointers.Count > 0 && !door.IsOpen;
-        if (gridPointer.EnemyCollection.Count == 1 && closedDoorExists)
+        if (gridPointer.GetEnemyCount() == 1 && closedDoorExists)
         {
-            var obj = ObjectFactory.CreateKey();
-            gridPointer.SetObject(enemyCoord, obj);
-            spriteGrid.SetNewObjectSprite(enemyCoord, obj);
+            SubEventMethods.CreateNewObject(spriteGrid, gridPointer, enemyCoord, ObjectFactory.CreateKey());
         }
         else
         {

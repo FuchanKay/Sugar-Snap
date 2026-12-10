@@ -9,10 +9,12 @@ public class LavaTile : ITile
 
         };
     }
+    public bool Equals(ITile other)
+    {
+        return other.Id == TileIds.Lava;
+    }
     public TileIds Id => TileIds.Lava;
-    public string RegionName => RegionNames.LavaTile;
-    public bool IsWalkable => false;
-    public bool IsRotatable => false;
-
+    public string RegionName => AnimationNames.LavaIdle;
     public Directions Direction { get; set; }
+    public Coordinate Position { get; set; }
 }

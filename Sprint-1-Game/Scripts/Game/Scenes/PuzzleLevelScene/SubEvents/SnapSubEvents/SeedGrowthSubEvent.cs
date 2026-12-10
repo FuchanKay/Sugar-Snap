@@ -1,46 +1,31 @@
 namespace Scripts.Game;
 
-using System.Collections.Generic;
 using Scripts.GameComponents;
 
-public class SeedGrowthSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSubEvent
+public class SeedGrowthSubEvent : ILevelSubEvent
 {
     public void Execute(SpriteGrid spriteGrid, GridPointer gridPointer, InventoryManager inventoryManager, LevelContext context, IAudioManager audioManager)
     {
-        var vineSeedCoords = gridPointer.GetTilePointers(TileIds.VineSeed).Keys;
-        var pumpkinSeedCoords = gridPointer.GetTilePointers(TileIds.PumpkinSeed).Keys;
+        var vineSeeds = gridPointer.GetTilePointers(TileIds.VineSeed);
+        var pumpkinSeeds = gridPointer.GetTilePointers(TileIds.PumpkinSeed);
 
-        foreach (var coord in vineSeedCoords)
+        foreach (var vineSeed in vineSeeds)
         {
-            GrowVine(spriteGrid, gridPointer, coord);
+            GrowVine(spriteGrid, gridPointer, vineSeed.Position);
         }
-        foreach (var coord in pumpkinSeedCoords)
+        foreach (var pumpkinSeed in pumpkinSeeds)
         {
-            GrowPumpkin(spriteGrid, gridPointer, coord);
+            GrowPumpkin(spriteGrid, gridPointer, pumpkinSeed.Position);
         }
     }
 
-    private void GrowPumpkin(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate seedCoord)
+    private static void GrowPumpkin(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate seedCoord)
     {
-
         if (gridPointer.GetObject(seedCoord).Id != ObjectIds.Empty) return;
-        var dirtTile = TileFactory.CreateDirtTile();
-        gridPointer.SetTile(seedCoord, dirtTile);
-        spriteGrid.SetNewTileSprite(seedCoord, dirtTile);
-
-        var pumpkinObj = ObjectFactory.CreatePumpkin();
-        if (gridPointer.GetObject(seedCoord).Id == ObjectIds.Player)
-        {
-            subEventStack.Push(new PlayerDeathSubEvent());
-            return;
-        }
-        gridPointer.SetObject(seedCoord, pumpkinObj);
-        spriteGrid.SetNewObjectSprite(seedCoord, pumpkinObj);
-
-        var pumpkinSprite = spriteGrid.GetObjectSprite(seedCoord);
-        var growthAnimation = pumpkinSprite.ConvertToAnimated(AnimationNames.PumpkinGrowth);
-        spriteGrid.SetObjectSprite(seedCoord, growthAnimation);
-        spriteGrid.StartObjectAnimation(seedCoord);
+        
+        SubEventMethods.CreateNewTile(spriteGrid, gridPointer, seedCoord, TileFactory.CreateDirtTile());
+        SubEventMethods.CreateNewObject(spriteGrid, gridPointer, seedCoord, ObjectFactory.CreatePumpkin());
+        SubEventMethods.AnimateObject(spriteGrid, seedCoord, AnimationNames.PumpkinGrowth);
     }
 
     private static void GrowVine(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate seedCoord)
@@ -48,22 +33,17 @@ public class SeedGrowthSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSub
         var direction = gridPointer.GetTile(seedCoord).Direction;
         var vineRotation = Utilities.ToRadians(direction);
 
-        var startVineTile = TileFactory.CreateVineStartTile();
-        startVineTile.Direction = direction;
-        gridPointer.SetTile(seedCoord, startVineTile);
-        spriteGrid.AddIterableTileSprite(startVineTile, seedCoord, seedCoord, vineRotation);
+        SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, seedCoord, direction, vineRotation, TileFactory.CreateVineStartTile());
 
-        // until tile is walkable
         var dirCoord = Coordinate.ToCoordinate(direction);
         var nextCoord = seedCoord + dirCoord;
         var tile = gridPointer.GetTile(nextCoord);
         var vineTile = TileFactory.CreateVineTile();
-        vineTile.Direction = direction;
 
-        while (!tile.IsWalkable)
+        while (!(tile is IWalkable))
         {
-            gridPointer.SetTile(nextCoord, vineTile);
-            spriteGrid.AddIterableTileSprite(vineTile, seedCoord, nextCoord, vineRotation);
+            SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, direction, vineRotation, vineTile);
+
             nextCoord += dirCoord;
             tile = gridPointer.GetTile(nextCoord);
         }
@@ -71,10 +51,7 @@ public class SeedGrowthSubEvent(Stack<ILevelSubEvent> subEventStack) : ILevelSub
         var oppositeDirection = Utilities.Rotate180(direction);
         var oppositeRotation = Utilities.ToRadians(oppositeDirection);
 
-        var endVineTile = TileFactory.CreateVineStartTile();
-        endVineTile.Direction = oppositeDirection;
-        gridPointer.SetTile(nextCoord, endVineTile);
-        spriteGrid.AddIterableTileSprite(endVineTile, seedCoord, nextCoord, oppositeRotation);
+        SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, oppositeDirection, oppositeRotation, TileFactory.CreateVineStartTile());
         spriteGrid.StartIterableTile(seedCoord);
     }
 }
