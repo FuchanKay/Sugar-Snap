@@ -94,7 +94,8 @@ public class SubEventMethods()
         obj.Direction = nextDirection;
 
         var sprite = spriteGrid.GetObjectSprite(coord);
-        sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateClockwiseFrom(currDirection));
+        if(clockwise) sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateClockwiseFrom(currDirection));
+        else sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateCounterclockwiseFrom(currDirection));
         sprite.IdleName = RegionNames.ToIdleRegionName(nextDirection);
         spriteGrid.SetObjectSprite(coord, sprite);
         spriteGrid.StartObjectAnimation(coord);

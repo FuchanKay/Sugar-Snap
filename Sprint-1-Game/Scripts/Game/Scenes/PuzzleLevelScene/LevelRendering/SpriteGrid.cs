@@ -144,6 +144,11 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         if(FogOfWar != FogOfWarState.None) FogManager.Update(ObjectSpriteManager.PlayerSprite);
     }
 
+    public void UpdatePlayerSprite(ISprite playerSprite)
+    {
+        ObjectSpriteManager.PlayerSprite = playerSprite;
+    }
+
     public void Draw(SpriteBatch sb)
     {
         TileSpriteManager.Draw(sb);
