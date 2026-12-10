@@ -9,7 +9,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     {
         RawSpriteWidthPx = 256,
         RawSpriteHeightPx = 256,
-        GridScale = 0.1875f,
+        GridScale = 0.12f,
         PuzzleOffsetX = 160,
         PuzzleOffsetY = 160,
     };
@@ -119,7 +119,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void InitLevelEditorGrid()
     {
         CurrentGrid.Init();
-        var levelFileName = FileNames.LevelFileNames[1];
+        var levelFileName = FileNames.LevelFileNames[10];
         string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
         LevelFileParser levelFileParser = new();
         Context.LevelName = levelFileParser.GetLevelName(levelFile);
