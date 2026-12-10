@@ -5,64 +5,75 @@ namespace Scripts.Game;
 public class RegionNames
 {
     // objects
-    public readonly static string Rock = "Rock";
-    public readonly static string Pumpkin = "Pumpkin";
-    public readonly static string PumpkinSeed = "Pumpkin Seed";
-    public readonly static string VineSeed = "Vine Seed";
-    public readonly static string Wall = "Wall";
-    public readonly static string CornerWall = "Corner Wall";
-    public readonly static string InvertedCornerWall = "Inverted Corner Wall";
-    public readonly static string StandaloneWall = "Standalone Wall";
-    public readonly static string SingleStandaloneWall = "Single Standalone Wall";
-    public readonly static string StandaloneWallConnector = "Standalone Wall Connector";
-    public readonly static string StandaloneWallCorner = "Standalone Wall Corner";
-    public readonly static string StandaloneWallCap = "Standalone Wall Cap";
-    public readonly static string TopOfWall = "Top of Wall";
-    public readonly static string ClosedDoor = "Closed Door";
-    public readonly static string Bomb = "Bomb";
-    public readonly static string TimedBomb = "Timed Bomb";
-    public readonly static string Explosion = "Explosion";
+    public const string Empty = "_";
+    public const string Rock = "Rock";
+    public const string Pumpkin = "Pumpkin";
+    public const string PumpkinSeed = "PumpkinSeed";
+    public const string VineSeed = "VineSeed";
+    public const string Wall = "Wall";
+    public const string CornerWall = "CornerWall";
+    public const string InvertedCornerWall = "ICornerWall";
+    public const string StandaloneWall = "StandaloneWall";
+    public const string SingleStandaloneWall = "SingleStandaloneWall";
+    public const string StandaloneWallConnector = "StandaloneWallConnector";
+    public const string StandaloneWallCorner = "StandaloneWallCorner";
+    public const string StandaloneWallCap = "StandaloneWallCap";
+    public const string WallTop = "WallTop";
+    public const string ClosedDoor = "ClosedDoor";
+    public const string OpenDoor = "OpenDoor";
+    public const string Bomb = "Bomb";
+    public const string Key = "Key";
+    public const string TimedBomb = "TimedBomb";
+    public const string Explosion = "Explosion";
 
     // tiles
-    public readonly static string DirtTile = "Dirt";
-    public readonly static string GrassTile = "Grass";
-    public readonly static string BrickTile = "Brick";
-    public readonly static string MossyBrickTile = "Mossy Brick";
-    public readonly static string PumpkinSeedTile = "Pumpkin Seed";
-    public readonly static string VineSeedTile = "Vine Seed";
-    public readonly static string VineStartTile = "Vine Start";
-    public readonly static string VineTile = "Vine";
-    public readonly static string PitTile = "Pit";
-    public readonly static string BoulderPitTile = "Boulder Pit";
-    public readonly static string PumpkinPitTile = "Pumpkin Pit";
-    public readonly static string IceTile = "Ice";
-    public readonly static string InventorySlot = "InventorySlot";
-    public readonly static string BugTile = "Bug";
-    public readonly static string BugTileCC = "CCBug";
-    public readonly static string LaserBeam = "Laser Beam";
+    public const string DirtTile = "Dirt";
+    public const string GrassTile = "Grass";
+    public const string BrickTile = "Brick";
+    public const string MossyBrickTile = "MossyBrick";
+    public const string PumpkinSeedTile = "PumpkinSeed";
+    public const string VineSeedTile = "VineSeed";
+    public const string VineStartTile = "VineStart";
+    public const string VineTile = "Vine";
+    public const string PitTile = "Pit";
+    public const string BoulderPitTile = "BoulderPit";
+    public const string PumpkinPitTile = "PumpkinPit";
+    public const string IceTile = "Ice";
+    public const string InventorySlot = "InventorySlot";
+    public const string BugTile = "Bug";
+    public const string BugTileCC = "CCBug";
+    public const string LaserBeam = "LaserBeam";
+    public const string Firefly = "Firefly";
 
     // player/npc states
-    public readonly static string IdleSouth = "Object Idle South";
-    public readonly static string IdleNorth = "Object Idle North";
-    public readonly static string IdleEast = "Object Idle East";
-    public readonly static string IdleWest = "Object Idle West";
-    public readonly static string Heart = "Player Heart";
-    public readonly static string LizardMouthOpenNorth = "Lizard Mouth Open North";
-    public readonly static string LizardMouthOpenEast = "Lizard Mouth Open East";
-    public readonly static string LizardMouthOpenSouth = "Lizard Mouth Open South";
-    public readonly static string LizardMouthOpenWest = "Lizard Mouth Open West";
+    public const string Player = "Player";
+    public const string Heart = "Heart";
+    public const string IdleSouth = "ObjectIdleSouth";
+    public const string IdleNorth = "ObjectIdleNorth";
+    public const string IdleEast = "ObjectIdleEast";
+    public const string IdleWest = "ObjectIdleWest";
 
-    public readonly static string FrogIdleN = "Frog Idle North";
-    public readonly static string FrogIdleE = "Frog Idle East";
-    public readonly static string FrogIdleS = "Frog Idle South";
-    public readonly static string FrogIdleW = "Frog Idle West";
+    public const string BlueLizard = "BlueLizard";
+    public const string RedLizard = "RedLizard";
+    public const string LizardMouthOpenNorth = "LizardMouthOpenNorth";
+    public const string LizardMouthOpenEast = "LizardMouthOpenEast";
+    public const string LizardMouthOpenSouth = "LizardMouthOpenSouth";
+    public const string LizardMouthOpenWest = "LizardMouthOpenWest";
 
-    public readonly static string ZombieIdleN = "Zombie Idle North";
-    public readonly static string ZombieIdleE = "Zombie Idle East";
-    public readonly static string ZombieIdleS = "Zombie Idle South";
-    public readonly static string ZombieIdleW = "Zombie Idle West";
-    public readonly static string Skeleton = "Skeleton";
-    public readonly static string Bat = "Bat";
+    public const string Frog = "Frog";
+    public const string FrogIdleN = "FrogIdleN";
+    public const string FrogIdleE = "FrogIdleE";
+    public const string FrogIdleS = "FrogIdleS";
+    public const string FrogIdleW = "FrogIdleW";
+
+    public const string Zombie = "Zombie";
+    public const string ZombieIdleN = "Zombie Idle North";
+    public const string ZombieIdleE = "Zombie Idle East";
+    public const string ZombieIdleS = "Zombie Idle South";
+    public const string ZombieIdleW = "Zombie Idle West";
+    public const string Skeleton = "Skeleton";
+    public const string Warlock = "Warlock";
+    public const string Bat = "Bat";
 
     public static string ToIdleRegionName(Directions direction)
     {
