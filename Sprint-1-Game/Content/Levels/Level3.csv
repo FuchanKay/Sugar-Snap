@@ -14,7 +14,7 @@ CornerWall,Wall,Wall,Wall,StandaloneWallConnector,Wall,Wall,Wall,Wall,CornerWall
 Wall.3,_,_,_,StandaloneWall.1,_,_,_,_,Wall.1
 Wall.3,_,Bomb,_,StandaloneWallCap.0,_,_,_,_,Wall.1
 Wall.3,_,_,_,Rock,Rock,StandaloneWallCap.2,_,_,Wall.1
-Wall.3,_,_,_,_,Rock,StandaloneWall.1,_,OpenDoor,Wall.1
+Wall.3,_,_,_,_,Rock,StandaloneWall.1,_,-OpenDoorIdle,Wall.1
 Wall.3,_,_,_,Rock,Rock,StandaloneWallCap.0,_,_,Wall.1
 Wall.3,_,_,_,StandaloneWallCap.2,_,_,_,_,Wall.1
 Wall.3,_,Player,_,StandaloneWall.1,_,_,_,_,Wall.1

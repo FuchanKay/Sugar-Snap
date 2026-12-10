@@ -4,9 +4,9 @@ Dirt,Dirt,Dirt,Ice,Ice,Ice,Ice,Ice,Ice,Dirt
 Dirt,VineSeed,Ice,Ice,Ice,Ice,Dirt,Dirt,Dirt,Dirt
 Dirt,Dirt,Water,Water,Lava,Pit,Dirt,Dirt,Dirt,Dirt
 Dirt,Dirt,Dirt,Water,Water,Brick,Dirt,Dirt,Dirt,Dirt
-Dirt,Dirt,Bug,CCBug,Water,Water,Brick,Grass,Dirt,Dirt
-Dirt,Dirt,Dirt,Dirt,Dirt,Water,Water,MossyBrick,Grass,Dirt
-Dirt,Dirt,Dirt,Dirt,Dirt,Water,Water,Grass,Dirt,Dirt
+Dirt,Dirt,Bug,CCBug,Water,Water,Brick,-GrassTileIdle,Dirt,Dirt
+Dirt,Dirt,Dirt,Dirt,Dirt,Water,Water,MossyBrick,-GrassTileIdle,Dirt
+Dirt,Dirt,Dirt,Dirt,Dirt,Water,Water,-GrassTileIdle,Dirt,Dirt
 Dirt,Dirt,Dirt,Dirt,Dirt,Water,Water,Dirt,Dirt,Dirt
 Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt
 _,_,_,_,_,_,_,_,_,_
@@ -14,7 +14,7 @@ CornerWall,Wall,Wall,Wall,ClosedDoor,Wall,Wall,Wall,Wall,CornerWall.1
 Wall.3,Player,_,_,_,_,_,Bomb,_,Wall.1
 Wall.3,_,_,_,_,Pumpkin,Rock,Bomb,Bomb,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
-Wall.3,_,Firefly,_,_,_,_,_,_,Wall.1
+Wall.3,_,-FireflyIdle,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,Rock,_,_,Wall.1
 Wall.3,Zombie,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,Pumpkin,Bomb,Wall.1

@@ -11,7 +11,7 @@ MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,Mos
 MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick,MossyBrick
 _,_,_,_,_,_,_,_,_,_,_,_,_,_,_
 CornerWall,Wall,Wall,Wall,StandaloneWallConnector,Wall,Wall,Wall,Wall,Wall,StandaloneWallConnector,Wall,StandaloneWallConnector,Wall,CornerWall.1
-Wall.3,_,_,_,StandaloneWall.1,_,_,_,_,_,StandaloneWallCap,_,StandaloneWallCap,OpenDoor,Wall.1
+Wall.3,_,_,_,StandaloneWall.1,_,_,_,_,_,StandaloneWallCap,_,StandaloneWallCap,-OpenDoorIdle,Wall.1
 Wall.3,_,Player,_,StandaloneWall.1,_,Rock,StandaloneWallCap.1,StandaloneWallCorner,_,_,Rock,_,_,Wall.1
 Wall.3,_,_,_,StandaloneWall.1,_,_,_,StandaloneWall.1,_,StandaloneWallCap.2,_,StandaloneWallCap.1,StandaloneWall,StandaloneWallConnector.1
 CornerWall.3,Wall.2,ICornerWall,Rock,StandaloneWallCorner.2,StandaloneWall,StandaloneWallCap.3,_,StandaloneWall.1,_,StandaloneWallCap,_,_,Rock,Wall.1

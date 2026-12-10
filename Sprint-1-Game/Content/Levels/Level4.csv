@@ -11,7 +11,7 @@ Dirt,Brick,Dirt,Dirt,Dirt,Dirt,Dirt,Brick,Dirt,Dirt
 Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt
 _,_,_,_,_,_,_,_,_,_
 CornerWall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,CornerWall.1
-Wall.3,Player,_,Skeleton,_,_,OpenDoor,_,Skeleton,Wall.1
+Wall.3,Player,_,Skeleton,_,_,-OpenDoorIdle,_,Skeleton,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,Skeleton,_,_,_,Wall.1
 Wall.3,Skeleton,_,_,_,Skeleton,Skeleton,_,_,Wall.1

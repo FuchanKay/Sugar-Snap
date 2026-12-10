@@ -16,7 +16,7 @@ Wall.3,_,_,_,_,StandaloneWall.1,_,_,_,Wall.1
 Wall.3,_,_,_,_,Rock,_,_,_,Wall.1
 StandaloneWallConnector.3,StandaloneWall,StandaloneWall,_,_,StandaloneWall.1,_,_,_,Wall.1
 Wall.3,_,_,_,_,StandaloneWall.1,_,_,_,Wall.1
-OpenDoor,_,_,Bat,_,StandaloneWall.1,_,Player,_,Wall.1
+-OpenDoorIdle,_,_,-BatFly,_,StandaloneWall.1,_,Player,_,Wall.1
 Wall.3,_,_,_,_,StandaloneWall.1,_,_,_,Wall.1
 StandaloneWallConnector.3,StandaloneWall,StandaloneWall,_,_,StandaloneWall.1,_,_,_,Wall.1
 Wall.3,_,_,_,_,Rock,_,_,_,Wall.1

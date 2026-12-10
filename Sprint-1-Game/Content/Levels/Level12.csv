@@ -23,7 +23,7 @@ Brick,Lava,Brick,Brick,Brick,Brick,Brick
 Brick,Brick,Brick,Brick,Brick,Brick,Brick
 Brick,Brick,Brick,Brick,Brick,Brick,Brick
 _,_,_,_,_,_,_
-CornerWall,Wall,Wall,OpenDoor,Wall,Wall,CornerWall.1
+CornerWall,Wall,Wall,-OpenDoorIdle,Wall,Wall,CornerWall.1
 Wall.3,_,_,_,_,_,Wall.1
 Wall.3,_,Zombie,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,Wall.1
