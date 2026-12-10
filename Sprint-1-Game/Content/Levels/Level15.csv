@@ -21,7 +21,7 @@ Wall.3,_.2,_.2,ICornerWall.2,ICornerWall.1,_.2,_.2,_.2,_.2,_.2,Wall.1
 Wall.3,_.2,Rock.2,_.2,_.2,_.2,_.2,_.2,_.2,-FireflyIdle.2,Wall.1
 StandaloneWallConnector.3,StandaloneWall.2,StandaloneWallCap.3,_.2,ICornerWall.3,ICornerWall.0,_.2,_.2,RedLizard.1,_.2,Wall.1
 Wall.3,Skeleton.2,_.2,_.2,Wall.1,Wall.3,_.2,_.2,Rock.2,_.2,Wall.1
-StandaloneWallConnector.3,StandaloneWall.2,StandaloneWallCap.2,_.2,Wall.1,StandaloneWallConnector.3,StandaloneWallCorner.0,_.2,_.2,ICornerWall.3,CornerWall.2
+StandaloneWallConnector.3,StandaloneWall.2,StandaloneWallCap.3,_.2,Wall.1,StandaloneWallConnector.3,StandaloneWallCorner.0,_.2,_.2,ICornerWall.3,CornerWall.2
 Wall.3,Skeleton.2,_.2,_.2,Wall.1,Skeleton.2,StandaloneWall.1,Rock.2,Rock.2,Wall.1,WallTop.1
 CornerWall.3,Wall.2,ICornerWall.0,_.2,Wall.1,_.2,StandaloneWall.1,Rock.2,Rock.2,ICornerWall.2,CornerWall.1
 CornerWall.0,Wall.0,ICornerWall.1,_.2,Wall.1,_.2,StandaloneWallCap.0,_.2,_.2,_.2,Wall.1
