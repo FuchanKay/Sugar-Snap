@@ -104,7 +104,7 @@ public class ObjectFactory()
 
     public static IObject CreateTopOfWall(Directions direction)
     {
-        return CreateSkinnedWall(direction, RegionNames.TopOfWall);
+        return CreateSkinnedWall(direction, RegionNames.WallTop);
     }
 
     public static IObject CreateBomb()

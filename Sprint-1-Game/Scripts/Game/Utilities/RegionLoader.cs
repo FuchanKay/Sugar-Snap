@@ -52,7 +52,7 @@ public class RegionLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddRegion(RegionNames.CornerWall, 0, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.Wall, 1, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.StandaloneWall, 2, 2, 64, 64);
-        TextureAtlas.AddRegion(RegionNames.TopOfWall, 3, 2, 64, 64);
+        TextureAtlas.AddRegion(RegionNames.WallTop, 3, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.StandaloneWallConnector, 4, 2, 64, 64);
         TextureAtlas.AddRegion(RegionNames.StandaloneWallCorner, 5, 2, 64, 64);
 
