@@ -20,8 +20,8 @@ CornerWall.0,Wall.0,Wall.0,Wall.0,Wall.0,Wall.0,Wall.0,Wall.0,Wall.0,Wall.0,Wall
 Wall.3,_,_,Firefly.2,RedLizard.2,_,_,_,_,_,_,Wall.1
 Wall.3,_,Rock.2,Rock.2,_,_,_,_,_,_,_,OpenDoor.2
 Wall.3,_,Rock.2,_,_,_,_,_,_,_,_,Wall.1
-Wall.3,_,_,_,_,_,_,SingleWallCorner.3,SingleWall.0,SingleWall.0,SingleWall.0,SingleWallConnector.1
-Wall.3,_,_,_,_,_,_,SingleWallCap.0,Rock.2,Firefly.2,Rock.2,Wall.1
+Wall.3,_,_,_,_,_,_,StandaloneWallCorner.3,StandaloneWall.0,StandaloneWall.0,StandaloneWall.0,StandaloneWallConnector.1
+Wall.3,_,_,_,_,_,_,StandaloneWallCap.0,Rock.2,Firefly.2,Rock.2,Wall.1
 Wall.3,_,Rock.2,_,_,_,_,_,_,Rock.2,Rock.2,Wall.1
 Wall.3,Rock.2,_,_,_,_,_,_,Rock.2,Rock.2,_,Wall.1
 Wall.3,Rock.2,Rock.2,_,_,_,_,_,_,_,_,Wall.1
