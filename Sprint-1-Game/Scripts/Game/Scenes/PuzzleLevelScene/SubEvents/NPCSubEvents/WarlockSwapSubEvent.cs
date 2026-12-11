@@ -34,6 +34,8 @@ public class WarlockSwapSubEvent(Stack<ILevelSubEvent> subEventStack, bool doWan
             spriteGrid.SetObjectSprite(playerCoord, warlockSprite);
             gridPointer.SetObject(warlock.Position, playerObj);
             gridPointer.SetObject(playerCoord, warlock);
+
+            spriteGrid.UpdatePlayerSprite(spriteGrid.GetObjectSprite(gridPointer.GetPlayerCoord()));
         }
     }
 }

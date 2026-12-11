@@ -16,6 +16,6 @@ public class PlayerObject : IObject, IRotatable
     public ObjectIds Id => ObjectIds.Player;
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
-    public string RegionName => RegionNames.ToIdleRegionName(Directions.South);
+    public string RegionName => RegionNames.Player;
 
 }

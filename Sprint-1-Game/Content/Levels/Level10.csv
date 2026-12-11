@@ -18,7 +18,7 @@ Wall.3,_,_,Frog,_,_,ClosedDoor,Wall.3,_,_,Wall.1
 Wall.3,_,_,Wall,Wall,Wall,Wall,ICornerWall.1,_,_,Wall.1
 Wall.3,_,_,Rock,_,Player,_,_,_,_,Wall.1
 Wall.3,_,_,ICornerWall.3,Wall.2,Wall.2,Wall.2,Wall.2,_,_,Wall.1
-Wall.3,_,_,Wall.1,Key,_,_,Frog,_,_,Wall.1
+Wall.3,_,_,Wall.1,-KeyIdle,_,_,Frog,_,_,Wall.1
 Wall.3,_,_,Wall.1,Wall.2,Wall.2,Wall.2,ICornerWall,_,_,Wall.1
 Wall.3,_,_,Wall.1,WallTop,WallTop,WallTop,Wall.3,_,_,Wall.1
 CornerWall.3,Wall.2,Wall.2,CornerWall.2,WallTop,WallTop,WallTop,CornerWall.3,Wall.2,Wall.2,CornerWall.2
