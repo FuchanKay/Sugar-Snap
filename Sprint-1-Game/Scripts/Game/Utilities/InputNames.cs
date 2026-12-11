@@ -16,6 +16,7 @@ public class InputNames
     public readonly static string TileBrushMode = "Tile Brush Mode";
     public readonly static string CycleBrushLeft = "Cycle Brush Left";
     public readonly static string CycleBrushRight = "Cycle Brush Right";
+    public readonly static string FogOverride = "Fog Override";
     public readonly static string Save = "Save";
     public readonly static string LShift = "Left Shift";
     public readonly static string LCtrl = "Left Ctrl";

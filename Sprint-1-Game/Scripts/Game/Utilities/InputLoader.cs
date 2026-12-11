@@ -31,6 +31,7 @@ public class InputLoader (IInputManager buttonManager, IInputManager mouseManage
         ButtonInput.MapInput(InputNames.LShift, (int)Keys.LeftShift);
 
         ButtonInput.MapInput(InputNames.ToggleObjectView, (int)Keys.H);
+        ButtonInput.MapInput(InputNames.FogOverride, (int)Keys.Y);
 
         ButtonInput.MapInput(InputNames.Snap, (int)Keys.F);
 

@@ -107,6 +107,10 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         {
             Level.RestartLevel();
         }
+        else if (buttonInput.IsPressed(InputNames.FogOverride))
+        {
+            Level.ToggleFogOverride();
+        }
         else if (buttonInput.IsPressed(InputNames.Undo))
         {
             Level.Undo();
