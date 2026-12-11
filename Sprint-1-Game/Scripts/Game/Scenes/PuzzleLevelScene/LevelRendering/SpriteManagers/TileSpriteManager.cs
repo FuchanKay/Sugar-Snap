@@ -78,13 +78,12 @@ public class TileSpriteManager
         NonIdleTileSprites.Add(sprite);
     }
 
-    public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord, float rotation)
+    public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord)
     {
         var realStartCoord = SpriteGrid.CalculateLiteralPos(Context, startCoord); ;
         var realCurrentCoord = SpriteGrid.CalculateLiteralPos(Context, currentCoord);
 
         var sprite = TileSpriteFactory.CreateTileSprite(tile, realCurrentCoord, Context);
-        sprite.Rotation = rotation;
 
         if (!IterableTileSprites.TryGetValue(realStartCoord, out var spriteList))
         {

@@ -74,7 +74,7 @@ public class LevelFileWriter()
         if (TileID == "Floor")
         {
             var floorTile = (FloorTile)grid.Tile;
-            tileString = floorTile.RegionName.Replace(" ", string.Empty);
+            tileString = floorTile.RegionName.Replace(" ", string.Empty) + DirectionDelimiter + TileDirection;
         }
         else
         {

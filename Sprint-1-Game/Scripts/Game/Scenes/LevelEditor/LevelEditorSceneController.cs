@@ -119,7 +119,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void InitLevelEditorGrid()
     {
         CurrentGrid.Init();
-        var levelFileName = FileNames.LevelFileNames[15];
+        var levelFileName = FileNames.LevelFileNames[16];
         string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
         LevelFileParser levelFileParser = new();
         Context.LevelName = levelFileParser.GetLevelName(levelFile);
