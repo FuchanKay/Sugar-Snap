@@ -22,7 +22,7 @@ Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,ClosedDoor,_,_,_,_,Wall.1
 Wall.3,Skeleton,_,_,_,_,BlueLizard,_,_,_,_,Rock,Wall.1
-Wall.3,_,_,_,_,Bomb,_,_,_,_,Rock,-BatFly,Wall.1
+Wall.3,_,_,_,_,Bomb,_,_,_,_,Rock,Bat,Wall.1
 Wall.3,_,_,Skeleton,_,_,Player,_,_,_,_,Rock,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1

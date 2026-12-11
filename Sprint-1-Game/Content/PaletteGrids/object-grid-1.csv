@@ -3,4 +3,4 @@ _,_,_,_,_,_,_,_,_,_,_,_
 _,_,_,_,_,_,_,_,_,_,_,_
 -,-,-,-,-,-,-,-,-,-,-,-
 Rock,Bomb,ClosedDoor,Player,Skeleton,BlueLizard,Frog,Wall,ICornerWall,SingleStandaloneWall,StandaloneWallCorner,WallTop
-Pumpkin,-FireflyIdle,-OpenDoorIdle,-KeyIdle,-BatFly,RedLizard,-WarlockIdle,CornerWall,StandaloneWall,StandaloneWallCap,StandaloneWallConnector,_
+Pumpkin,-FireflyIdle,-OpenDoorIdle,-KeyIdle,Bat,RedLizard,-WarlockIdle,CornerWall,StandaloneWall,StandaloneWallCap,StandaloneWallConnector,_
