@@ -100,9 +100,9 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         TileSpriteManager.StartTileAnimation(coord);
     }
 
-    public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord, float rotation)
+    public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord)
     {
-        TileSpriteManager.AddIterableTileSprite(tile, startCoord, currentCoord, rotation);
+        TileSpriteManager.AddIterableTileSprite(tile, startCoord, currentCoord);
     }
 
     public void StartIterableTile(Coordinate startCoord)

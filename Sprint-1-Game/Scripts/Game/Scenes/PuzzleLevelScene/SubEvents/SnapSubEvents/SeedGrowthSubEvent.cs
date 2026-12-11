@@ -31,27 +31,25 @@ public class SeedGrowthSubEvent : ILevelSubEvent
     private static void GrowVine(SpriteGrid spriteGrid, GridPointer gridPointer, Coordinate seedCoord)
     {
         var direction = gridPointer.GetTile(seedCoord).Direction;
-        var vineRotation = Utilities.ToRadians(direction);
 
-        SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, seedCoord, direction, vineRotation, TileFactory.CreateVineStartTile());
+        SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, seedCoord, direction, TileFactory.CreateVineStartTile(direction));
 
         var dirCoord = Coordinate.ToCoordinate(direction);
         var nextCoord = seedCoord + dirCoord;
         var tile = gridPointer.GetTile(nextCoord);
-        var vineTile = TileFactory.CreateVineTile();
+        var vineTile = TileFactory.CreateVineTile(direction);
 
         while (!(tile is IWalkable))
         {
-            SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, direction, vineRotation, vineTile);
+            SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, direction, vineTile);
 
             nextCoord += dirCoord;
             tile = gridPointer.GetTile(nextCoord);
         }
 
         var oppositeDirection = Utilities.Rotate180(direction);
-        var oppositeRotation = Utilities.ToRadians(oppositeDirection);
 
-        SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, oppositeDirection, oppositeRotation, TileFactory.CreateVineStartTile());
+        SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, oppositeDirection, TileFactory.CreateVineStartTile(oppositeDirection));
         spriteGrid.StartIterableTile(seedCoord);
     }
 }

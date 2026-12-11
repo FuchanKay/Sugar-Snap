@@ -119,8 +119,8 @@ public class LevelFileParser()
             AnimationNames.WaterBoulderIdle => TileFactory.CreateWaterBoulderTile(),
             "PitPumpkin" => TileFactory.CreatePitPumpkinTile(),
             AnimationNames.WaterPumpkinIdle => TileFactory.CreateWaterPumpkinTile(),
-            "VineStart" => TileFactory.CreateVineStartTile(),
-            "Vine" => TileFactory.CreateVineTile(),
+            "VineStart" => TileFactory.CreateVineStartTile(direction),
+            "Vine" => TileFactory.CreateVineTile(direction),
             _ => throw new Exception($"Unknown tile value: {tileValue} at position ({x}, {y})")
         };
         return tile;
@@ -170,7 +170,7 @@ public class LevelFileParser()
             AnimationNames.WarlockIdle => ObjectFactory.CreateWarlock(),
             RegionNames.BlueLizard => ObjectFactory.CreateBlueLizard(direction),
             RegionNames.RedLizard => ObjectFactory.CreateRedLizard(direction),
-            AnimationNames.BatFly => ObjectFactory.CreateBat(),
+            RegionNames.Bat => ObjectFactory.CreateBat(),
             RegionNames.Frog => ObjectFactory.CreateFrog(),
             RegionNames.Zombie => ObjectFactory.CreateZombie(),
             AnimationNames.FireflyIdle => ObjectFactory.CreateFirefly(),
