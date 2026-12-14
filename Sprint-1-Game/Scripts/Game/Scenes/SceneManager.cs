@@ -137,7 +137,7 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.GameCredits, gameCreditsScene);
 
-        var levelSelectionScene = new LevelSelectionSceneController(this);
+        var levelSelectionScene = new LevelSelectionSceneController(this, audioManager);
         NameSceneMap.TryAdd(SceneNames.LevelSelection, levelSelectionScene);
     }
 }

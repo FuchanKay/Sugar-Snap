@@ -134,7 +134,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void InitUI()
     {
         Gum.GumService.Default.Root.Children.Clear();
-        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
+        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, sceneManager);
         LevelEditorPalette.Init();
         LevelEditorPalette.CreateLevelEditorPanel();
         LevelNameTextBox = new();

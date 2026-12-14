@@ -14,11 +14,11 @@ public class GridPointer
     {
         foreach (var id in Enum.GetValues<ObjectIds>())
         {
-            ObjectReferences.Add(id, []);
+            ObjectReferences.TryAdd(id, []);
         }
         foreach (var id in Enum.GetValues<TileIds>())
         {
-            TileReferences.Add(id, []);
+            TileReferences.TryAdd(id, []);
         }
         EnemyCount = 0;
     }
