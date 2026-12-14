@@ -5,6 +5,9 @@ using Scripts.GameComponents;
 namespace Scripts.Game;
 public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
 {
+    /*
+    TODO: IMPLEMENT DYNAMIC SCALING FOR DIFFERENT LEVEL SIZES
+    */
     private LevelContext Context = new()
     {
         RawSpriteWidthPx = 256,

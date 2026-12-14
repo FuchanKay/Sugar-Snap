@@ -29,6 +29,30 @@ public class GumHelper
         return button;
     }
 
+    public static ScrollViewer MakeScrollViewer(int x, int y, int width, int height, int spacing)
+    {
+        var scrollViewer = new ScrollViewer
+        {
+            X = x,
+            Y = y,
+            Width = width,
+            Height = height
+        };
+        scrollViewer.InnerPanel.StackSpacing = spacing;
+
+        return scrollViewer;
+    }
+
+    public static Panel MakePanel(Dock dock, int yLevel, bool isVisible)
+    {
+        var panel = new Panel();
+        panel.Dock(dock);
+        panel.IsVisible = isVisible;
+        panel.Y = yLevel;
+
+        return panel;
+    }
+
     private static void HandleReturnToMenuClick(ISceneManager sm, IAudioManager am)
     {
         sm.SceneTransition.StartSceneTransition(SceneNames.MainMenu);
