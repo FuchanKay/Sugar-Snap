@@ -8,7 +8,6 @@ public class TextureLoader (ITextureAtlas textureAtlas)
     {
         TextureAtlas.AddTexture(TextureNames.Player, FileNames.PlayerTexture);
         TextureAtlas.AddTexture(TextureNames.TileSprites, FileNames.TileTextures);
-        BindButtonTextures();
         BindObjectTextures();
         BindEnemyTextures();
         BindTittleSceneTextures();
@@ -29,12 +28,6 @@ public class TextureLoader (ITextureAtlas textureAtlas)
         TextureAtlas.AddTexture(TextureNames.Zombie, FileNames.ZombieTexture);
         TextureAtlas.AddTexture(TextureNames.EffectSprites, FileNames.EffectTextures);
         TextureAtlas.AddTexture(TextureNames.NpcSprites, FileNames.NpcTextures);
-    }
-    private void BindButtonTextures()
-    {
-        TextureAtlas.AddTexture(TextureNames.PlayGameButton, FileNames.PlayGameButtonTexture);
-        TextureAtlas.AddTexture(TextureNames.ExitGameButton, FileNames.ExitGameButtonTexture);
-        TextureAtlas.AddTexture(TextureNames.LevelEditorButton, FileNames.LevelEditorButtonTexture);
     }
     private void BindTittleSceneTextures()
     {

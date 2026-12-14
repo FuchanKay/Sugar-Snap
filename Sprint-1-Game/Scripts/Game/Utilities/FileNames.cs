@@ -2,10 +2,6 @@ namespace Scripts.Game;
 
 public class FileNames
 {
-    public readonly static string PlayGameButtonTexture = "Images/play-button";
-    public readonly static string ExitGameButtonTexture = "Images/exit-button";
-    public readonly static string LevelEditorButtonTexture = "Images/level-editor-button";
-
     public readonly static string TileTextures = "Images/tile-sprites";
     public readonly static string ObjectTextures = "Images/object-sprites";
     public readonly static string EffectTextures = "Images/effect-sprites";
