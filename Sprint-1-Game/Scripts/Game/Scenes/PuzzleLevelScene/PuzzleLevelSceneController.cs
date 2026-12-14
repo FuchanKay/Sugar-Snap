@@ -45,9 +45,15 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         InitDeathMessage();   
     }
 
+    public void Init(int levelIndex)
+    {
+        CurrentLevelIndex = levelIndex;
+        Init();
+    }
+
     public void Init(GridPointer grid, LevelContext level)
     {
-        Gum.GumService.Default.Root.Children.Clear();
+        GumService.Default.Root.Children.Clear();
         GameLayoutManager.Init(window);
         Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
         Level.Init(grid, level);

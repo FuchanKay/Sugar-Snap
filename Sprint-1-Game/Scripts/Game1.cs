@@ -23,13 +23,13 @@ public class Game1 : Core
 
     protected override void Initialize()
     {
+        GumUI.Initialize(this, "GUMProject/GUMProject.gumj");
+        InitializeGum();
+
         Setup.Initialize(out var sceneManager);
         SceneManager = sceneManager;
 
-        GumUI.Initialize(this, "GUMProject/GUMProject.gumj");
-
         base.Initialize();
-        InitializeGum();
     }
 
     protected override void LoadContent()

@@ -82,6 +82,16 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         }
     }
 
+    public void GoToLevel(int levelIndex)
+    {
+        if (NameSceneMap.TryGetValue(SceneNames.PuzzleLevel, out ISceneController scene))
+        {
+            CurrentScene = scene;
+            var sceneAsPuzzleLevel = CurrentScene as PuzzleLevelSceneController;
+            sceneAsPuzzleLevel.Init(levelIndex);
+        }
+    }
+
     public void PlayLevel(GridPointer grid, LevelContext level)
     {
         if (NameSceneMap.TryGetValue(SceneNames.PuzzleLevel, out ISceneController scene))
@@ -126,5 +136,8 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
 
         var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.GameCredits, gameCreditsScene);
+
+        var levelSelectionScene = new LevelSelectionSceneController(this);
+        NameSceneMap.TryAdd(SceneNames.LevelSelection, levelSelectionScene);
     }
 }

@@ -1,7 +1,8 @@
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
+using Gum.Forms.Controls;
+using Gum.Wireframe;
 
 namespace Scripts.Game;
 
@@ -12,15 +13,20 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
     private int LevelEditorButtonX, LevelEditorButtonY;
     private int ExitGameButtonX, ExitGameButtonY;
     private TitleSceneBackground TitleSceneBackground = new(textureAtlas);
-    private Button PlayGameButton;
-    private Button LevelEditorButton;
-    private Button ExitGameButton;
-
+    private GameComponents.Button PlayGameButton;
+    private GameComponents.Button LevelEditorButton;
+    private GameComponents.Button ExitGameButton;
+    private Gum.Forms.Controls.Button LevelSelectorButton;
+    private Panel ButtonPanel;
 
 
     public void Init()
     {
         Gum.GumService.Default.Root.Children.Clear();
+        ButtonPanel = new Panel();
+        ButtonPanel.Dock(Dock.Fill);
+        ButtonPanel.AddToRoot();
+
         WindowSize = new Point(gameWindow.ClientBounds.Width, gameWindow.ClientBounds.Height);
         
         TitleSceneBackground.init(WindowSize);
@@ -31,6 +37,12 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
         LevelEditorButtonY = 400;
         ExitGameButtonX = WindowSize.X/2-100; 
         ExitGameButtonY = 500;
+
+        LevelSelectorButton = new Gum.Forms.Controls.Button();
+        SetupButton(LevelSelectorButton, Anchor.TopLeft, WindowSize.X/2-100, 600, 200, 10, "Level Selector", true);
+        LevelSelectorButton.Click += (_, _) =>
+            sceneManager.SwapScene(SceneNames.LevelSelection);
+        ButtonPanel.AddChild(LevelSelectorButton);
 
         PlayGameButton = new PlayGameButton(sceneManager, audioManager, textureAtlas);
         PlayGameButton.Init(PlayGameButtonX, PlayGameButtonY, mouseInput, true);
@@ -56,5 +68,16 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
         PlayGameButton.Draw(sb);
         ExitGameButton.Draw(sb);
         LevelEditorButton.Draw(sb);
+    }
+
+    private void SetupButton(Gum.Forms.Controls.Button button, Anchor anchor, int x, int y, int width, int height, string text, bool isEnabled)
+    {
+        button.Anchor(anchor);
+        button.X = x;
+        button.Y = y;
+        button.Width = width;
+        button.Height = height;
+        button.Text = text;
+        button.IsEnabled = isEnabled;
     }
 }
