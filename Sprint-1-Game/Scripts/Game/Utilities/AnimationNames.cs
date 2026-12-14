@@ -33,7 +33,7 @@ public class AnimationNames
     public readonly static string RotateNE = "-Object Rotate NE";
     public readonly static string RotateES = "-Object Rotate ES";
     public readonly static string PlayerSnap = "-Player Snap";
-    public readonly static string BatFly = "-Bat Fly";
+    public const string BatFly = "-BatFly";
     public readonly static string BugTileRotate = "-Bug Tile Rotate";
     public readonly static string BugTileRotateCC = "-Bug Tile Rotate Counterclockwise";
     public readonly static string DoorOpening = "-Door Opening";
@@ -43,25 +43,25 @@ public class AnimationNames
     public readonly static string WaterSplash = "-Water Splash";
     public readonly static string LavaSplash = "-Lava Splash";
     public readonly static string PumpkinGrowth = "-Pumpkin Growth";
-    public readonly static string GrassTileIdle = "-Grass Tile Idle";
-    public readonly static string VineSeedTileIdle = "-Vine Seed Tile Idle";
-    public readonly static string PumpkinSeedTileIdle = "-Pumpkin Seed Tile Idle";
-    public readonly static string BugTileIdle = "-Bug Tile Idle";
-    public readonly static string CCBugTileIdle = "-CC Bug Tile Idle";
-    public readonly static string OpenDoorIdle = "-Open Door Idle";
-    public readonly static string LavaIdle = "-Lava Idle";
-    public readonly static string WaterIdle = "-Water Idle";
-    public readonly static string WaterBoulderIdle = "-Water Boulder Idle";
-    public readonly static string WaterPumpkinIdle = "-Water Pumpkin Idle";
+    public const string GrassTileIdle = "-GrassTileIdle";
+    public const string VineSeedTileIdle = "-VineSeedTileIdle";
+    public const string PumpkinSeedTileIdle = "-PumpkinSeedTileIdle";
+    public const string BugTileIdle = "-BugTileIdle";
+    public const string CCBugTileIdle = "-CCBugTileIdle";
+    public const string OpenDoorIdle = "-OpenDoorIdle";
+    public const string LavaIdle = "-LavaIdle";
+    public const string WaterIdle = "-WaterIdle";
+    public const string WaterBoulderIdle = "-WaterBoulderIdle";
+    public const string WaterPumpkinIdle = "-WaterPumpkinIdle";
     public readonly static string IdleNorth = "-Idle North";
     public readonly static string IdleSouth = "-Idle South";
     public readonly static string IdleEast = "-Idle East";
     public readonly static string IdleWest = "-Idle West";
     public readonly static string BombFizzle = "-Bomb Fizzle";
-    public readonly static string WarlockIdle = "-Warlock Idle";
+    public const string WarlockIdle = "-WarlockIdle";
     public readonly static string WandRaise = "-Warlock Wand Raise";
-    public readonly static string KeyIdle = "-Key Idle";
-    public readonly static string FireflyIdle = "-Firefly idle";
+    public const string KeyIdle = "-KeyIdle";
+    public const string FireflyIdle = "-FireflyIdle";
 
     public static string ObjectRotateClockwiseFrom(Directions direction)
     {

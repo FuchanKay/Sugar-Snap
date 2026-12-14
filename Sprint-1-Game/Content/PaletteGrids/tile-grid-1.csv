@@ -1,11 +1,11 @@
 ﻿Tiles 1,2,7
-Dirt,Grass,
+Dirt,-GrassTileIdle,
 Brick,MossyBrick,
 VineSeed,PumpkinSeed,
 Ice,Lava,
 Bug,CCBug,
 Pit,Water,
-PitBoulder,WaterBoulder,
+PitBoulder,-WaterBoulderIdle,
 -,-,
 _,_,
 _,_,

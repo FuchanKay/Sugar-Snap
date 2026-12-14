@@ -12,11 +12,11 @@ Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt,Dirt
 _,_,_,_,_,_,_,_,_,_
 CornerWall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,Wall,CornerWall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
-Wall.3,_,_,_,_,_,_,OpenDoor,_,Wall.1
+Wall.3,_,_,_,_,_,_,-OpenDoorIdle,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,Player,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
-Wall.3,_,_,_,_,_,_,Warlock,_,Wall.1
+Wall.3,_,_,_,_,_,_,-WarlockIdle,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,Wall.1
 CornerWall.3,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,CornerWall.2

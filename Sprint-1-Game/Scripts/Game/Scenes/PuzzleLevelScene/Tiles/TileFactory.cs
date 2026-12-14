@@ -9,62 +9,63 @@ public class TileFactory()
 
         };
     }
-    private static ITile CreateFloorTile(string regionName)
+    private static ITile CreateFloorTile(string regionName, Directions direction)
     {
         return new FloorTile
         {
-            RegionName = regionName
+            RegionName = regionName,
+            Direction = direction
         };
     }
 
     public static ITile CreateDirtTile()
     {
-        return CreateFloorTile(RegionNames.DirtTile);
+        return CreateFloorTile(RegionNames.DirtTile, Directions.North);
     }
 
     public static ITile CreateGrassTile()
     {
-        return CreateFloorTile(AnimationNames.GrassTileIdle);
+        return CreateFloorTile(AnimationNames.GrassTileIdle, Directions.North);
     }
 
     public static ITile CreateBrickTile()
     {
-        return CreateFloorTile(RegionNames.BrickTile);
+        return CreateFloorTile(RegionNames.BrickTile, Directions.North);
     }
 
     public static ITile CreateMossyBrickTile()
     {
-        return CreateFloorTile(RegionNames.MossyBrickTile);
+        return CreateFloorTile(RegionNames.MossyBrickTile, Directions.North);
     }
 
     public static ITile CreatePitBoulderTile()
     {
-        return CreateFloorTile(RegionNames.BoulderPitTile);
+        return CreateFloorTile(RegionNames.BoulderPitTile, Directions.North);
     }
 
     public static ITile CreateWaterBoulderTile()
     {
-        return CreateFloorTile(AnimationNames.WaterBoulderIdle);
+        return CreateFloorTile(AnimationNames.WaterBoulderIdle, Directions.North);
     }
 
     public static ITile CreatePitPumpkinTile()
     {
-        return CreateFloorTile(RegionNames.PumpkinPitTile);
+        return CreateFloorTile(RegionNames.PumpkinPitTile, Directions.North);
     }
 
     public static ITile CreateWaterPumpkinTile()
     {
-        return CreateFloorTile(AnimationNames.WaterPumpkinIdle);
+        return CreateFloorTile(AnimationNames.WaterPumpkinIdle, Directions.North);
     }
 
-    public static ITile CreateVineStartTile()
+    public static ITile CreateVineStartTile(Directions direction)
     {
-        return CreateFloorTile(RegionNames.VineStartTile);
+        return CreateFloorTile(RegionNames.VineStartTile, direction);
     }
 
-    public static ITile CreateVineTile()
+    public static ITile CreateVineTile(Directions direction)
     {
-        return CreateFloorTile(RegionNames.VineTile);
+        return CreateFloorTile(RegionNames.VineTile, direction);
     }
     public static ITile CreatePitTile()
     {

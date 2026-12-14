@@ -5,9 +5,9 @@ Brick,Pit,Pit,Pit,Pit,Brick,Brick,Brick,Pit,Pit,Pit,Pit,Brick
 Brick,Pit,Pit,Pit,Pit,Brick,Brick,Brick,Pit,Pit,Pit,Pit,Brick
 Brick,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Brick
 Brick,Brick,Brick,Pit,Pit,Brick,Brick,Brick,Pit,Pit,Brick,Brick,Brick
-Brick,Brick,Brick,Brick,Pit,Grass,Grass,Brick,Pit,Brick,Brick,Brick,Brick
+Brick,Brick,Brick,Brick,Pit,-GrassTileIdle,-GrassTileIdle,Brick,Pit,Brick,Brick,Brick,Brick
 Brick,Brick,Brick,Brick,Pit,Dirt,Bug,Dirt,Pit,Brick,Brick,Brick,Brick
-Brick,Brick,Brick,Brick,Pit,Brick,Grass,Brick,Pit,Brick,Brick,Brick,Brick
+Brick,Brick,Brick,Brick,Pit,Brick,-GrassTileIdle,Brick,Pit,Brick,Brick,Brick,Brick
 Brick,Brick,Brick,Pit,Pit,Brick,Brick,Brick,Pit,Pit,Brick,Brick,Brick
 Brick,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Pit,Brick
 Brick,Pit,Pit,Pit,Pit,Brick,Brick,Brick,Pit,Pit,Pit,Pit,Brick
@@ -27,6 +27,6 @@ Wall.3,_,_,Skeleton,_,_,Player,_,_,_,_,Rock,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1
-Wall.3,_,_,_,_,_,Warlock,_,_,_,_,_,Wall.1
+Wall.3,_,_,_,_,_,-WarlockIdle,_,_,_,_,_,Wall.1
 Wall.3,_,_,_,_,_,_,_,_,_,_,_,Wall.1
 CornerWall.3,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,Wall.2,CornerWall.2

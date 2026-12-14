@@ -421,6 +421,9 @@
 #begin Levels/Level9.csv
 /copy:Levels/Level9.csv
 
+#begin Levels/Level15.csv
+/copy:Levels/Level15.csv
+
 #begin PaletteGrids/object-grid-1.csv
 /copy:PaletteGrids/object-grid-1.csv
 

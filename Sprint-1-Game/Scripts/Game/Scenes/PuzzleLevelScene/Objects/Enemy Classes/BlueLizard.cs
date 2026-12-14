@@ -22,6 +22,6 @@ public class BlueLizard : IEnemy, IPushable, IRotatable
     public ObjectIds Id => ObjectIds.BlueLizard;
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
-    public string RegionName => RegionNames.ToIdleRegionName(Directions.South);
+    public string RegionName => RegionNames.BlueLizard;
     public int Health { get; set; } = 1;
 }
