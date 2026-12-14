@@ -51,19 +51,19 @@ public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpr
         LevelEditorPanel.Dock(Dock.Fill);
         LevelEditorPanel.AddToRoot();
 
-        DownArrowButton = ButtonCreator.MakeButton(Anchor.BottomLeft, 37, -100, 100, 10, "Next", true);
+        DownArrowButton = GumHelper.MakeButton(Anchor.BottomLeft, 37, -100, 100, 10, "Next", true);
         DownArrowButton.Click += HandleDownClicked;
 
-        UpArrowButton = ButtonCreator.MakeButton(Anchor.TopLeft, 37, 180, 100, 10, "Prev", false);
+        UpArrowButton = GumHelper.MakeButton(Anchor.TopLeft, 37, 180, 100, 10, "Prev", false);
         UpArrowButton.Click += HandleUpClicked;
 
-        RightArrowButton = ButtonCreator.MakeButton(Anchor.Top, 205, 40, 40, 10, "N\ne\nx\nt", false);
+        RightArrowButton = GumHelper.MakeButton(Anchor.Top, 205, 40, 40, 10, "N\ne\nx\nt", false);
         RightArrowButton.Click += HandleRightClicked;
 
-        LeftArrowButton = ButtonCreator.MakeButton(Anchor.TopLeft, 175, 40, 40, 10, "P\nr\ne\nv", false);
+        LeftArrowButton = GumHelper.MakeButton(Anchor.TopLeft, 175, 40, 40, 10, "P\nr\ne\nv", false);
         LeftArrowButton.Click += HandleLeftClicked;
 
-        var returnToMenuButton = ButtonCreator.MakeReturnToMenuButton(sceneManager, audioManager, Anchor.TopRight, -180, 40, 200, 10);
+        var returnToMenuButton = GumHelper.MakeReturnToMenuButton(sceneManager, audioManager, Anchor.TopRight, -180, 40, 200, 10);
 
         LevelEditorPanel.AddChild(DownArrowButton);
         LevelEditorPanel.AddChild(UpArrowButton);

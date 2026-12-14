@@ -45,16 +45,20 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
         var buttonX = WindowSize.X/2-100;
         var buttonY = 300;
 
-        PlayGameButton = ButtonCreator.MakeButton(Anchor.TopLeft, buttonX, buttonY, 200, 10, "Play Game", true);
+        PlayGameButton = GumHelper.MakeButton(Anchor.TopLeft, buttonX, buttonY, 200, 10, "Play Game", true);
         PlayGameButton.Click += (_, _) => HandleButtonClicked(SceneNames.PuzzleLevel);
 
-        LevelSelectorButton = ButtonCreator.MakeButton(Anchor.TopLeft, buttonX, buttonY + 50, 200, 10, "Select Level", true);
+        LevelSelectorButton = GumHelper.MakeButton(Anchor.TopLeft, buttonX, buttonY + 50, 200, 10, "Select Level", true);
         LevelSelectorButton.Click += (_, _) => HandleButtonClicked(SceneNames.LevelSelection);
 
-        LevelEditorButton = ButtonCreator.MakeButton(Anchor.TopLeft, buttonX, buttonY + 100, 200, 10, "Level Editor", true);
+        // when level editor clicked, hide og buttons, display options panel
+        // edit existing level, create new level, cancel/go back
+        // edit existing level -> select level to edit -> go to level editor scene
+        // create new level -> options panel: width, height, base tile
+        LevelEditorButton = GumHelper.MakeButton(Anchor.TopLeft, buttonX, buttonY + 100, 200, 10, "Level Editor", true);
         LevelEditorButton.Click += (_, _) => HandleButtonClicked(SceneNames.LevelEditor);
 
-        ExitGameButton = ButtonCreator.MakeButton(Anchor.TopLeft, buttonX, buttonY + 150, 200, 10, "Exit", true);
+        ExitGameButton = GumHelper.MakeButton(Anchor.TopLeft, buttonX, buttonY + 150, 200, 10, "Exit", true);
         ExitGameButton.Click += (_, _) => sceneManager.ExitGame();
 
         ButtonPanel.AddChild(PlayGameButton);

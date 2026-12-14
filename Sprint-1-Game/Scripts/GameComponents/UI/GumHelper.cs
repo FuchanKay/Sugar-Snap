@@ -4,7 +4,7 @@ using Scripts.Game;
 
 namespace Scripts.GameComponents;
 
-public class ButtonCreator
+public class GumHelper
 {
 
     public static Button MakeButton(Anchor anchor, int x, int y, int width, int height, string text, bool isEnabled)
