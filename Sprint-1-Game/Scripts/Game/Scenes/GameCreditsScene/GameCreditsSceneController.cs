@@ -21,7 +21,7 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
         var buttonPanel = new Panel();
         buttonPanel.Dock(Dock.Fill);
         buttonPanel.AddToRoot();
-        MenuReturnButton = ButtonCreator.MakeReturnToMenuButton(sceneManager, audioManager, Anchor.TopLeft, MenuReturnButtonX, MenuReturnButtonY, 200, 10);
+        MenuReturnButton = GumHelper.MakeReturnToMenuButton(sceneManager, audioManager, Anchor.TopLeft, MenuReturnButtonX, MenuReturnButtonY, 200, 10);
         buttonPanel.AddChild(MenuReturnButton);
 
 
