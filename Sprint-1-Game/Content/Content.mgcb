@@ -174,19 +174,6 @@
 /processorParam:Version=3.8.5.1
 /build:Images/effect-sprites.png;Images/effect-sprites
 
-#begin Images/Exit game button.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/Exit game button.png;Images/exit-button
-
 #begin Images/frog.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -226,19 +213,6 @@
 /processorParam:Version=3.8.5.1
 /build:Images/hud_font_sheet.png
 
-#begin Images/LevelEditorButton.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/LevelEditorButton.png;Images/level-editor-button
-
 #begin Images/mario.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -264,19 +238,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Images/object-sprites.png;Images/object-sprites
-
-#begin Images/Play game button.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Images/Play game button.png;Images/play-button
 
 #begin Images/player-sprites.png
 /importer:TextureImporter
