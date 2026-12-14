@@ -24,8 +24,7 @@ public class LevelSelectionSceneController(SceneManager sceneManager, IAudioMana
     {
         GumService.Default.Root.Children.Clear();
 
-        var buttonPanel = new Panel();
-        buttonPanel.Dock(Dock.Fill);
+        var buttonPanel = GumHelper.MakePanel(Dock.Fill, 0, true);
         buttonPanel.AddToRoot();
 
         var gameLevelsButton = GumHelper.MakeButton(Anchor.Top, -200, 100, 200, 10, "Game Levels", true);
@@ -43,19 +42,11 @@ public class LevelSelectionSceneController(SceneManager sceneManager, IAudioMana
         // scroll for dev levels and custom levels
         // when button clicked for dev levels, display dev level scrollable, otherwise display custom levels scrollable
 
-        GameLevelsPanel = new Panel();
-        GameLevelsPanel.Dock(Dock.FillHorizontally);
+        GameLevelsPanel = GumHelper.MakePanel(Dock.FillHorizontally, LevelsPanelY, true);
         GameLevelsPanel.AddToRoot();
-        GameLevelsPanel.IsVisible = true;
-        GameLevelsPanel.Y = LevelsPanelY;
 
-        var levelsScroll = new ScrollViewer();
+        var levelsScroll = GumHelper.MakeScrollViewer(ScrollX, ScrollY, ScrollWidth, ScrollHeight, 2);
         GameLevelsPanel.AddChild(levelsScroll);
-        levelsScroll.X = ScrollX;
-        levelsScroll.Y = ScrollY;
-        levelsScroll.Width = ScrollWidth;
-        levelsScroll.Height = ScrollHeight;
-        levelsScroll.InnerPanel.StackSpacing = 2;
 
         for (int i = 0; i < 13; i++)
         {
@@ -67,19 +58,11 @@ public class LevelSelectionSceneController(SceneManager sceneManager, IAudioMana
             button.Click += (_, _) => GoToLevel(levelIndex);
         }
 
-        CustomLevelsPanel = new Panel();
-        CustomLevelsPanel.Dock(Dock.FillHorizontally);
+        CustomLevelsPanel = GumHelper.MakePanel(Dock.FillHorizontally, LevelsPanelY, false);
         CustomLevelsPanel.AddToRoot();
-        CustomLevelsPanel.IsVisible = false;
-        CustomLevelsPanel.Y = LevelsPanelY;
 
-        var customScroll = new ScrollViewer();
+        var customScroll = GumHelper.MakeScrollViewer(ScrollX, ScrollY, ScrollWidth, ScrollHeight, 2);
         CustomLevelsPanel.AddChild(customScroll);
-        customScroll.X = ScrollX;
-        customScroll.Y = ScrollY;
-        customScroll.Width = ScrollWidth;
-        customScroll.Height = ScrollHeight;
-        customScroll.InnerPanel.StackSpacing = 2;
 
         for (int i = 0; i < 5; i++)
         {
