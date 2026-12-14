@@ -1,13 +1,15 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
+using Gum.Forms.Controls;
+using Gum.Wireframe;
 
 namespace Scripts.Game;
 
 public class GameCreditsSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, GameWindow window, GameClock gameClock) : ISceneController
 {
-    private readonly static int ExitGameButtonX = 200, ExitGameButtonY = 400;
-    private Button ExitGameButton;
+    private readonly static int MenuReturnButtonX = 200, MenuReturnButtonY = 400;
+    private Button MenuReturnButton;
     private UIFont GameCompleteMessage = new(uIFontAtlas);
     private ISprite SproutHeart = new StaticSprite(textureAtlas);
 
@@ -15,21 +17,26 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
     {
         Gum.GumService.Default.Root.Children.Clear();
         audioManager.PlaySong(SoundNames.Song);
-        ExitGameButton = new ExitGameButton(sceneManager, textureAtlas);
-        ExitGameButton.Init(ExitGameButtonX, ExitGameButtonY, mouseInput, true);
+
+        var buttonPanel = new Panel();
+        buttonPanel.Dock(Dock.Fill);
+        buttonPanel.AddToRoot();
+        MenuReturnButton = ButtonCreator.MakeButton(Anchor.TopLeft, MenuReturnButtonX, MenuReturnButtonY, 200, 10, "Return to Main Menu", true);
+        MenuReturnButton.Click += (_, _) => sceneManager.SceneTransition.StartSceneTransition(SceneNames.MainMenu);
+        buttonPanel.AddChild(MenuReturnButton);
+
+
         CreditsTextInit();
         SproutHeartInit();
     }
 
     public void Update(int dtMs)
     {
-        ExitGameButton.Update(dtMs);
         SproutHeart.Update(dtMs);
     }
 
     public void Draw(SpriteBatch sb)
     {
-        ExitGameButton.Draw(sb);
         GameCompleteMessage.Draw(sb);
         SproutHeart.Draw(sb);
     }

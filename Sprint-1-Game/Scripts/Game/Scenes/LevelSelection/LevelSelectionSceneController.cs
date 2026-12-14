@@ -36,7 +36,7 @@ public class LevelSelectionSceneController(SceneManager sceneManager) : ISceneCo
         var returnButton = new Gum.Forms.Controls.Button();
         SetupButton(returnButton, Anchor.TopLeft, 10, 0, 200, 10, "Return", true);
         returnButton.Click += (_,_) =>
-            sceneManager.SwapScene(SceneNames.MainMenu);
+            sceneManager.SceneTransition.StartSceneTransition(SceneNames.MainMenu);
         buttonPanel.AddChild(returnButton);
     }
 
