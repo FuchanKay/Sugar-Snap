@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
-using System.IO;
 
 namespace Scripts.Game;
 public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
@@ -22,6 +21,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private SpriteGrid SpriteGrid;
     private LevelEditorPalette LevelEditorPalette;
     private LevelNameTextBox LevelNameTextBox;
+    private readonly LevelFileParser LevelFileParser = new();
     
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
@@ -53,8 +53,54 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
     public void Init(int width, int height, string tileType)
     {
-        // build level with width, height, tiletype
-        // add walls
+        InitUI();
+
+        Context.LevelWidth = width;
+        Context.LevelHeight = height;
+        CurrentGrid.Init();
+
+        var tile = LevelFileParser.ProcessTile(tileType, 0, 0);
+        var obj = ObjectFactory.CreateEmpty();
+        for(int i = 0; i < width; i++)
+        {
+            for(int j = 0; j < height; j++)
+            {
+                var grid = new Grid()
+                {
+                    Tile = tile,
+                    Object = obj
+                };
+                CurrentGrid.SetGrid(new Coordinate(i, j), grid);
+            }
+        }
+        
+        CurrentGrid.SetObject(new Coordinate(0, 0), ObjectFactory.CreateCornerWall(Directions.North));
+        CurrentGrid.SetObject(new Coordinate(width - 1, 0), ObjectFactory.CreateCornerWall(Directions.East));
+        CurrentGrid.SetObject(new Coordinate(width - 1, height - 1), ObjectFactory.CreateCornerWall(Directions.South));
+        CurrentGrid.SetObject(new Coordinate(0, height - 1), ObjectFactory.CreateCornerWall(Directions.West));
+
+        for (int i = 1; i < width - 1; i++)
+        {
+            CurrentGrid.SetObject(new Coordinate(i, 0), ObjectFactory.CreateWall(Directions.North));
+            CurrentGrid.SetObject(new Coordinate(i, height - 1), ObjectFactory.CreateWall(Directions.South));
+        }
+        for (int i = 1; i < height - 1; i++)
+        {
+            CurrentGrid.SetObject(new Coordinate(0, i), ObjectFactory.CreateWall(Directions.West));
+            CurrentGrid.SetObject(new Coordinate(width - 1, i), ObjectFactory.CreateWall(Directions.East));
+        }
+        
+        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
+        SpriteGrid.Init(CurrentGrid, Context);
+
+        UndoHistory.Clear();
+        UndoHistory.Add(CurrentGrid.Clone());
+
+        Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
+        Brush.Init(CurrentGrid);
+
+        HUD = new(uIFontAtlas);
+        HUD.Init();
     }
 
     public void Init(int index)
@@ -138,11 +184,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         CurrentGrid.Init();
         var levelFileName = FileNames.CustomLevelFileNames[CurrentLevelIndex];
         string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
-        LevelFileParser levelFileParser = new();
-        Context.LevelName = levelFileParser.GetLevelName(levelFile);
-        Context.LevelWidth = levelFileParser.GetLevelWidth(levelFile);
-        Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
-        CurrentGrid = levelFileParser.CreateGrids(levelFile);
+        Context.LevelName = LevelFileParser.GetLevelName(levelFile);
+        Context.LevelWidth = LevelFileParser.GetLevelWidth(levelFile);
+        Context.LevelHeight = LevelFileParser.GetLevelHeight(levelFile);
+        CurrentGrid = LevelFileParser.CreateGrids(levelFile);
 
         SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
         SpriteGrid.Init(CurrentGrid, Context);

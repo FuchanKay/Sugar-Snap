@@ -178,7 +178,7 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
 
     private TextBox WidthBox;
     private TextBox HeightBox;
-    private List<RadioButton> TileOptions = [];
+    private readonly List<RadioButton> TileOptions = [];
     private Label ErrorLabel;
     private void CreateNewLevelSetup()
     {
@@ -296,6 +296,7 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
             return;
         }
 
+        TileOptions.Clear();
         sceneManager.EditLevel(width, height, chosenTile);
         audioManager.PlaySound(SoundNames.Snap);
     }
