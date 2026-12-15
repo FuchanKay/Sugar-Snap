@@ -15,27 +15,11 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
 {
     private Point WindowSize = Point.Zero;
     private TitleSceneBackground TitleSceneBackground = new(textureAtlas);
-    private Button PlayGameButton;
-    private Button LevelEditorButton;
-    private Button ExitGameButton;
-    private Button CustomLevelSelectorButton;
-    private Panel ButtonPanel;
-
-    private Panel GameLevelsPanel;
-    private Panel CustomLevelsPanel;
-    private Panel LevelEditorPanel;
-    private static readonly int ScreenWidth = 1280;
-    private static readonly int ScreenHeight = 720;
-    private static readonly int ButtonWidth = 200;
-    private static readonly int ButtonHeight = 10;
-    private static readonly int ScrollWidth = 200;
-    private static readonly int ScrollHeight = 300;
-    private readonly int ScrollX = (ScreenWidth - ScrollWidth) / 2;
-    private readonly int ScrollY = (ScreenHeight - ScrollHeight) / 2;
 
 
     public void Init()
     {
+        audioManager.StopSongs();
         Gum.GumService.Default.Root.Children.Clear();
         WindowSize = new Point(gameWindow.ClientBounds.Width, gameWindow.ClientBounds.Height);
         
@@ -60,6 +44,24 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
         PlayCustomLevelSetup();
         LevelEditorSetup();
     }
+
+    private Button PlayGameButton;
+    private Button LevelEditorButton;
+    private Button ExitGameButton;
+    private Button CustomLevelSelectorButton;
+    private Panel ButtonPanel;
+
+    private Panel GameLevelsPanel;
+    private Panel CustomLevelsPanel;
+    private Panel LevelEditorPanel;
+    private static readonly int ScreenWidth = 1280;
+    private static readonly int ScreenHeight = 720;
+    private static readonly int ButtonWidth = 200;
+    private static readonly int ButtonHeight = 10;
+    private static readonly int ScrollWidth = 200;
+    private static readonly int ScrollHeight = 300;
+    private readonly int ScrollX = (ScreenWidth - ScrollWidth) / 2;
+    private readonly int ScrollY = (ScreenHeight - ScrollHeight) / 2;
 
     private void ButtonPanelSetup()
     {
@@ -186,6 +188,11 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
         CreateNewLevelPanel.Anchor(Anchor.Center);
         RightEditorPanel.AddChild(CreateNewLevelPanel);
 
+        CreateNewLevelPanel.Visual.WidthUnits = Gum.DataTypes.DimensionUnitType.Absolute;
+        CreateNewLevelPanel.Visual.Width = 300;
+        CreateNewLevelPanel.Visual.HeightUnits = Gum.DataTypes.DimensionUnitType.Absolute;
+        CreateNewLevelPanel.Visual.Height = 500;
+
         var widthLabel = GumHelper.MakeLabel(Anchor.Top, "Enter level width: ", 0, 0);
         var heightLabel = GumHelper.MakeLabel(Anchor.Top, "Enter level height: ", 0, 0);
         var tileSelectLabel = GumHelper.MakeLabel(Anchor.Top, "Select a fill tile: ", 0, 0);
@@ -206,6 +213,7 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
         var submitButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Submit", true);
         submitButton.Click += (_, _) => HandleCreateNewLevelSubmit();
         ErrorLabel = GumHelper.MakeLabel(Anchor.Top, "Click Submit when selections made ", 0, 0);
+        ErrorLabel.Visual.Width = 50;
 
         CreateNewLevelPanel.AddChild(widthLabel);
         CreateNewLevelPanel.AddChild(WidthBox);
@@ -278,15 +286,26 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
     private void HandleCreateNewLevelSubmit()
     {
         var max = 30;
+        var min = 3;
         var strWidth = WidthBox.Text;
         var strHeight = HeightBox.Text;
 
         var selectedTile = TileOptions.FirstOrDefault(r => r.IsChecked == true);
         var chosenTile = selectedTile?.Text ?? "None";
 
-        if(!int.TryParse(strWidth, out var width) || !int.TryParse(strHeight, out var height) || width > max || height > max)
+        if(!int.TryParse(strWidth, out var width) || !int.TryParse(strHeight, out var height))
         {
-            ErrorLabel.Text = "Width and height must be 30 or less";
+            ErrorLabel.Text = "Failed to parse width or height";
+            WidthBox.Text = "";
+            HeightBox.Text = "";
+            return;
+        }
+
+        if(width > max || width < min || height < min || height > max)
+        {
+            ErrorLabel.Text = "Width and height must be at least 3 and at most 30";
+            WidthBox.Text = "";
+            HeightBox.Text = "";
             return;
         }
 
