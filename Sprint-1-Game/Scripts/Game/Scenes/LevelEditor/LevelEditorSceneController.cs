@@ -8,6 +8,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     /*
     TODO: IMPLEMENT DYNAMIC SCALING FOR DIFFERENT LEVEL SIZES
     */
+    public int CurrentLevelIndex = 0;
     private LevelContext Context = new()
     {
         RawSpriteWidthPx = 256,
@@ -47,6 +48,18 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
         HUD = new(uIFontAtlas);
         HUD.Init();
+    }
+
+    public void Init(int width, int height, TileIds tileType)
+    {
+        // build level with width, height, tiletype
+        // add walls
+    }
+
+    public void Init(int levelIndex)
+    {
+        CurrentLevelIndex = levelIndex;
+        Init();
     }
 
     public void Init(LevelState levelState)
@@ -122,7 +135,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void InitLevelEditorGrid()
     {
         CurrentGrid.Init();
-        var levelFileName = FileNames.LevelFileNames[1];
+        var levelFileName = FileNames.LevelFileNames[CurrentLevelIndex];
         string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
         LevelFileParser levelFileParser = new();
         Context.LevelName = levelFileParser.GetLevelName(levelFile);
@@ -211,7 +224,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         }
         else if (buttonInput.IsPressed(InputNames.PlayLevel))
         {
-            sceneManager.PlayLevel(CurrentGrid, Context);
+            sceneManager.PlayEditorLevel(CurrentGrid, Context);
         }
         else if (buttonInput.IsPressed(InputNames.Save))
         {

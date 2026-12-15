@@ -45,10 +45,18 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         InitDeathMessage();   
     }
 
-    public void Init(int levelIndex)
+    public void Init(int levelIndex, bool isCustomLevelMode)
     {
         CurrentLevelIndex = levelIndex;
-        Init();
+        GumService.Default.Root.Children.Clear();
+        GameLayoutManager.Init(window);
+        LevelFileParser = new LevelFileParser();
+        Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
+        Level.Init(CurrentLevelIndex, isCustomLevelMode);
+        LevelTransition = new WipeTransition(Level);
+        Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
+        Screen.AddToRoot();
+        InitDeathMessage();
     }
 
     public void Init(GridPointer grid, LevelContext level)
@@ -82,7 +90,7 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
             var lockMove = buttonInput.IsHeld(InputNames.LShift);
             Level.EnqueueEvent(new MovePlayerEvent(direction, lockMove));
         }
-        else if (buttonInput.IsPressed(InputNames.ChangeLevel) && !Level.Context.LevelEditorMode)
+        else if (buttonInput.IsPressed(InputNames.ChangeLevel) && !Level.Context.LevelEditorMode && !Level.Context.CustomLevelMode)
         {
             CurrentLevelIndex = (CurrentLevelIndex + 1) % FileNames.LevelFileNames.Length;
             Level.Init(CurrentLevelIndex);
@@ -125,11 +133,17 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         {
             sceneManager.EditLevel(Level.LevelStart);
         }
+        
         gameClock.Update(dtMs);
-        Level.Update(dtMs);        // Exits to the main menu upon a levels completion
+        Level.Update(dtMs);
+
         if (Level.Context.LevelIsCompleted && Level.Context.LevelEditorMode)
         {
             sceneManager.EditLevel(Level.LevelStart);
+        }
+        if(Level.Context.LevelIsCompleted && Level.Context.CustomLevelMode)
+        {
+            sceneManager.SceneTransition.StartSceneTransition(SceneNames.MainMenu);
         }
         else if (Level.Context.LevelIsCompleted && !sceneManager.SceneTransition.IsActive)
         {
