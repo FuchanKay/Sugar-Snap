@@ -56,8 +56,9 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     {    
         UndoHistory.Clear();
         SubEventStack.Clear();
-        Context = context;
+        Context = context.Clone();
         Context.LevelEditorMode = true;
+        gameLayoutManager.LevelLayout(Context);
         CurrentLevelState = new LevelState(grid, new InventoryManager(), context);
         LevelStart = CurrentLevelState.Clone();
         SpriteGrid.Init(grid, Context);
