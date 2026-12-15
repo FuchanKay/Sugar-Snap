@@ -101,7 +101,7 @@ public class CheckNonWalkableTilesSubEvent(Stack<ILevelSubEvent> subEventStack) 
             spriteGrid.RemoveObjectSprite(pitCoord);
             gridPointer.SetObject(pitCoord, ObjectFactory.CreateEmpty());
         }
-        else if (obj.Id != ObjectIds.Empty && obj.Id != ObjectIds.Bat)
+        else if (obj.Id != ObjectIds.Empty && obj.Id != ObjectIds.Bat && obj.Id != ObjectIds.Wall)
         {
             gridPointer.SetObject(pitCoord, ObjectFactory.CreateEmpty());
             spriteGrid.RemoveObjectSprite(pitCoord);
@@ -126,7 +126,7 @@ public class CheckNonWalkableTilesSubEvent(Stack<ILevelSubEvent> subEventStack) 
 
             subEventStack.Push(new EnemyDamageSubEvent(lavaCoord, EffectIds.LavaSplash));
         }
-        else if (obj.Id != ObjectIds.Empty && obj.Id != ObjectIds.Key)
+        else if (obj.Id != ObjectIds.Empty && obj.Id != ObjectIds.Key && obj.Id != ObjectIds.Wall)
         {
             spriteGrid.PlayEffect(EffectIds.LavaSplash, lavaCoord);
             audioManager.PlaySound(SoundNames.LavaFizz);
