@@ -82,17 +82,27 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         }
     }
 
-    public void GoToLevel(int levelIndex)
+    public void GoToGameLevel(int levelIndex)
     {
         if (NameSceneMap.TryGetValue(SceneNames.PuzzleLevel, out ISceneController scene))
         {
             CurrentScene = scene;
             var sceneAsPuzzleLevel = CurrentScene as PuzzleLevelSceneController;
-            sceneAsPuzzleLevel.Init(levelIndex);
+            sceneAsPuzzleLevel.Init(levelIndex, false);
         }
     }
 
-    public void PlayLevel(GridPointer grid, LevelContext level)
+    public void PlayCustomLevel(int levelIndex)
+    {
+        if (NameSceneMap.TryGetValue(SceneNames.PuzzleLevel, out ISceneController scene))
+        {
+            CurrentScene = scene;
+            var sceneAsPuzzleLevel = CurrentScene as PuzzleLevelSceneController;
+            sceneAsPuzzleLevel.Init(levelIndex, true);
+        }
+    }
+
+    public void PlayEditorLevel(GridPointer grid, LevelContext level)
     {
         if (NameSceneMap.TryGetValue(SceneNames.PuzzleLevel, out ISceneController scene))
         {
@@ -109,6 +119,26 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
             CurrentScene = scene;
             var sceneAsLevelEditor = CurrentScene as LevelEditorSceneController;
             sceneAsLevelEditor.Init(state);
+        }
+    }
+
+    public void EditLevel(int index)
+    {
+        if (NameSceneMap.TryGetValue(SceneNames.LevelEditor, out ISceneController scene))
+        {
+            CurrentScene = scene;
+            var sceneAsLevelEditor = CurrentScene as LevelEditorSceneController;
+            sceneAsLevelEditor.Init(index);
+        }
+    }
+
+    public void EditLevel(int width, int height, TileIds tileType)
+    {
+        if (NameSceneMap.TryGetValue(SceneNames.LevelEditor, out ISceneController scene))
+        {
+            CurrentScene = scene;
+            var sceneAsLevelEditor = CurrentScene as LevelEditorSceneController;
+            sceneAsLevelEditor.Init(width, height, tileType);
         }
     }
 
