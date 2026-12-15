@@ -165,6 +165,11 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         return SubEventStack.Count == 0;
     }
 
+    public bool CanQueueEvent()
+    {
+        return EventQueue.Count < MaxEventsQueued;
+    }
+
     private void PushCurrentLevelStateHistory()
     {
         var clone = CurrentLevelState.Clone();

@@ -8,14 +8,17 @@ public class AudioManager : IAudioManager
     private readonly SoundController SoundController = new();
     private readonly SongController SongController = new();
     private readonly float VolumeIncrement = 0.1f;
+    public bool isMuted = false;
 
     public void PlaySound(string soundName)
     {
+        if(isMuted) return;
         SoundController.Play(soundName);
     }
 
     public void PlaySong(string songName)
     {
+        if(isMuted) return;
         SongController.Play(songName);
     }
 
@@ -56,5 +59,10 @@ public class AudioManager : IAudioManager
     public void MapSong(string songName, Song song, float baseVolume)
     {
         SongController.MapSong(songName, song, baseVolume);
+    }
+
+    public void SetMute(bool mute)
+    {
+        isMuted = mute;
     }
 }

@@ -40,6 +40,11 @@ public class KeyboardInputManager : IInputManager
         return false;
     }
 
+    public bool IsAnyPressed()
+    {
+        return Keyboard.GetState().GetPressedKeyCount() > 0;
+    }
+
     public bool IsReleased(string input)
     {
         if (InputKeyStateMap.TryGetValue(input, out KeyStatus keyState))
@@ -62,4 +67,5 @@ public class KeyboardInputManager : IInputManager
     {
         InputKeyStateMap.Clear();
     }
+
 }

@@ -126,5 +126,8 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
 
         var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.GameCredits, gameCreditsScene);
+
+        var tutorialScene = new TutorialSceneController(this, buttonInput, audioManager, shaderManager, textureAtlas, uIFontAtlas, window, GameClock);
+        NameSceneMap.TryAdd(SceneNames.Tutorial, tutorialScene);
     }
 }

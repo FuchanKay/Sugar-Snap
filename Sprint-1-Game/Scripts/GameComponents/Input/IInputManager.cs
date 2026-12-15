@@ -12,6 +12,7 @@ public interface IInputManager
     bool IsPressed(string input);
     bool IsReleased(string input);
     //enum button must be type casted to an int
+    bool IsAnyPressed();
     void MapInput(string input, int button);
     void ClearMapping();
 }

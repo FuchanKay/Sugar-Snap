@@ -56,6 +56,15 @@ public class MouseInputManager : IInputManager
         return false;
     }
 
+    public bool IsAnyPressed()
+    {
+        foreach (var inputButtonState in InputButtonStateMap)
+        {
+            if(inputButtonState.Value.Current) return true;
+        }
+        return false;
+    }
+
     public bool IsReleased(string input)
     {
         if (InputButtonStateMap.TryGetValue(input, out var buttonState))

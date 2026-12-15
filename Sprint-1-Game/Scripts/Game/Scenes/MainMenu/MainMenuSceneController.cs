@@ -15,6 +15,8 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
     private Button PlayGameButton;
     private Button LevelEditorButton;
     private Button ExitGameButton;
+    private int AFKTime = 0;
+    private const int TutorialThreshold = 10000;
 
 
 
@@ -45,6 +47,13 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
 
     public void Update(int dtMs)
     {
+        if(sceneManager.SceneTransition.IsActive) return;
+        AFKTime += dtMs;
+        if(AFKTime >= TutorialThreshold)
+        {
+            AFKTime = 0;
+            sceneManager.SceneTransition.StartSceneTransition(SceneNames.Tutorial);
+        }
         PlayGameButton.Update(dtMs);
         ExitGameButton.Update(dtMs);
         LevelEditorButton.Update(dtMs);
