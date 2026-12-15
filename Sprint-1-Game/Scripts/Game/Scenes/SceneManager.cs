@@ -132,7 +132,7 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         }
     }
 
-    public void EditLevel(int width, int height, TileIds tileType)
+    public void EditLevel(int width, int height, string tileType)
     {
         if (NameSceneMap.TryGetValue(SceneNames.LevelEditor, out ISceneController scene))
         {

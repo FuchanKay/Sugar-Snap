@@ -80,7 +80,7 @@ public class LevelFileParser()
         return gridPointer;
     }
 
-    private ITile ProcessTile(string tileValue, int x, int y)
+    public ITile ProcessTile(string tileValue, int x, int y)
     {
         string[] tileParts = tileValue.Split(DirectionDelimiter);
         string tileType = tileParts[0];

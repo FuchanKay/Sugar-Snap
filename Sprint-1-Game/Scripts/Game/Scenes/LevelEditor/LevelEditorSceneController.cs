@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
+using System.IO;
 
 namespace Scripts.Game;
 public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
@@ -50,15 +51,15 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         HUD.Init();
     }
 
-    public void Init(int width, int height, TileIds tileType)
+    public void Init(int width, int height, string tileType)
     {
         // build level with width, height, tiletype
         // add walls
     }
 
-    public void Init(int levelIndex)
+    public void Init(int index)
     {
-        CurrentLevelIndex = levelIndex;
+        CurrentLevelIndex = index;
         Init();
     }
 
@@ -135,7 +136,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void InitLevelEditorGrid()
     {
         CurrentGrid.Init();
-        var levelFileName = FileNames.LevelFileNames[CurrentLevelIndex];
+        var levelFileName = FileNames.CustomLevelFileNames[CurrentLevelIndex];
         string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
         LevelFileParser levelFileParser = new();
         Context.LevelName = levelFileParser.GetLevelName(levelFile);

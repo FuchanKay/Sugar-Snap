@@ -1,7 +1,10 @@
+using System.IO;
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
+using System.Linq;
 namespace Scripts.Game;
 
 public class Setup(ContentManager content, GameWindow window)
@@ -36,6 +39,7 @@ public class Setup(ContentManager content, GameWindow window)
         AddFont();
         AnimationLoader.AddAnimations();
         RegionLoader.AddRegions();
+        InitCustomLevelFileNames();
         sceneManager = new(ButtonInput, MouseInput, AudioManager, ShaderManager, TextureAtlas, UIFontAtlas, window);
         sceneManager.Init();
     }
@@ -58,5 +62,17 @@ public class Setup(ContentManager content, GameWindow window)
     private void LoadEffects()
     {
         ShaderManager.MapEffect(ShaderEffectNames.FogOfWar, content.Load<Effect>(FileNames.FogOfWarEffect));
+    }
+
+    private static void InitCustomLevelFileNames()
+    {
+        FileNames.CustomLevelFileNames.Clear();
+        string folder = Path.Combine(FileNames.GetProjectDirectory(), "Content", "CustomLevels");
+        if(!Directory.Exists(folder)) return;
+
+        foreach (var file in Directory.GetFiles(folder, "*.csv"))
+        {
+            FileNames.CustomLevelFileNames.Add($"Content/CustomLevels/{Path.GetFileName(file)}");
+        }
     }
 }
