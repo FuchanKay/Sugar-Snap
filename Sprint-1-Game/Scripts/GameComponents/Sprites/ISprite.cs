@@ -25,5 +25,6 @@ public interface ISprite
     void SetTargetPosition(Vector2 position);
     StaticSprite ConvertToStatic(string name);
     AnimatedSprite ConvertToAnimated(string name);
+    void ResizeSprite(float ratio, float oldOffsetX, float oldOffsetY, float newOffsetX, float newOffsetY);
 
 }

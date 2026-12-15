@@ -18,6 +18,7 @@ public class Game1 : Core
     Gum.GumService GumUI => Gum.GumService.Default;
     public Game1() : base(Name, ScreenWidth, ScreenHeight, IsFullScreen)
     {
+        Window.AllowUserResizing = true;
         Setup = new(Content, Window);
     }
 

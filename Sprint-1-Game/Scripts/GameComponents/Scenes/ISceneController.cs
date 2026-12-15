@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Scripts.GameComponents;
@@ -12,4 +13,5 @@ public interface ISceneController
     void Update(int dtMs);
 
     void Draw(SpriteBatch sb);
+    void UpdateLayout(Point windowSize);
 }

@@ -34,27 +34,29 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
 
     public void Init()
     {
+        var windowSize = new Point(window.ClientBounds.Width, window.ClientBounds.Height);
         GumService.Default.Root.Children.Clear();
-        GameLayoutManager.Init(window);
+        GameLayoutManager.Init(windowSize);
         LevelFileParser = new LevelFileParser();
         Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
         Level.Init(CurrentLevelIndex);
         LevelTransition = new WipeTransition(Level);
         Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
         Screen.AddToRoot();
-        InitDeathMessage();   
+        InitDeathMessage(windowSize);   
     }
 
     public void Init(GridPointer grid, LevelContext level)
     {
+        var windowSize = new Point(window.ClientBounds.Width, window.ClientBounds.Height);
         Gum.GumService.Default.Root.Children.Clear();
-        GameLayoutManager.Init(window);
+        GameLayoutManager.Init(windowSize);
         Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
         Level.Init(grid, level);
         LevelTransition = new WipeTransition(Level);
         Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
         Screen.AddToRoot();
-        InitDeathMessage();
+        InitDeathMessage(windowSize);
     }
 
     public void Update(int dtMs)
@@ -159,6 +161,14 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         if(LevelTransition.IsActive) LevelTransition.Draw(sb);
     }
 
+    public void UpdateLayout(Point windowSize)
+    {
+        GameLayoutManager.Init(windowSize);
+        GameLayoutManager.LevelLayout(Level.Context);
+        Level.ResizeSprites();
+        InitDeathMessage(windowSize);
+    }
+
     private bool CheckDirectionalInput(int dtMs, out Directions directionToMove)
     {
         for (int i = 0; i < 4; i++)
@@ -191,13 +201,13 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         return false;
     }
 
-    private void InitDeathMessage()
+    private void InitDeathMessage(Point windowSize)
     {
         DeathMessage.Init(FontNames.DungeonFont);
         DeathMessage.Text = "Press Z to Undo, or R to Restart";
         DeathMessage.Color = Color.DarkRed;
         DeathMessage.OriginEnum = UIFont.GenericOrigin.Center;
         float LevelScreenRatio = 4f/5f;
-        DeathMessage.Pos = new Vector2(window.ClientBounds.Width * (LevelScreenRatio / 2f), window.ClientBounds.Height/2f);
+        DeathMessage.Pos = new Vector2(windowSize.X * (LevelScreenRatio / 2f), windowSize.Y/2f);
     }
 }

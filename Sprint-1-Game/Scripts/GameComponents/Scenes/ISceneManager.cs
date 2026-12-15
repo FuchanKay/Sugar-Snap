@@ -1,3 +1,5 @@
+using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace Scripts.GameComponents;
@@ -18,5 +20,6 @@ public interface ISceneManager
     void Draw(SpriteBatch sb);
 
     void ExitGame();
+    void HandleClientSizeChanged(object? sender, EventArgs e);
     public ISceneTransition SceneTransition { get; set; }
 }

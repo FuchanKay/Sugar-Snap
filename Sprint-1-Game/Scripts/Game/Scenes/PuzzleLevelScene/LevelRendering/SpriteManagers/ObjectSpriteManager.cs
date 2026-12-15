@@ -113,6 +113,17 @@ public class ObjectSpriteManager
         }
     }
 
+    public void ResizeSprites(float ratio, float oldOffsetX, float oldOffsetY, float newOffsetX, float newOffsetY)
+    {
+        var iteratingList = new Dictionary<Vector2, ISprite>(ObjectSprites);
+        foreach(var sprite in iteratingList.Values)
+        {
+            ObjectSprites.Remove(sprite.CurrentPosition);
+            sprite.ResizeSprite(ratio, oldOffsetX, oldOffsetY, newOffsetX, newOffsetY);
+            ObjectSprites.Add(sprite.CurrentPosition, sprite);
+        }
+    }
+
     private void UpdateIdleObjects(int dtMs)
     {
         foreach(var sprite in ObjectSprites.Values)

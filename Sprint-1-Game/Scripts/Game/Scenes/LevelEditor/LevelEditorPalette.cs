@@ -2,11 +2,23 @@ using Scripts.GameComponents;
 using System;
 using Gum.Forms.Controls;
 using Gum.Wireframe;
+using Microsoft.Xna.Framework;
 
 namespace Scripts.Game;
 
 public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, ShaderManager shaderManager, IAudioManager audioManager, IBrush brush)
 {
+    private const float ReferenceWidth = 1280f;
+    private const float ReferenceHeight = 720f;
+    private const float ObjectSelectorBaseScale = 0.1875f;
+    private const float TileSelectorBaseScale = 0.1875f;
+    private const int ObjectSelectorBaseX = 232;
+    private const int ObjectSelectorBaseY = 40;
+    private const int TileSelectorBaseX = 40;
+    private const int TileSelectorBaseY = 232;
+    private const int MinimumButtonWidth = 32;
+    private const int MinimumButtonHeight = 10;
+
     public LevelContext ObjectSelectorContext = new()
     {
         RawSpriteWidthPx = 256,
@@ -36,6 +48,7 @@ public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpr
     private Gum.Forms.Controls.Button LeftArrowButton;
     private int tileSelectorIndex;
     private int objectSelectorIndex;
+    private Point? LastWindowSize;
 
     public void Init()
     {
@@ -71,6 +84,90 @@ public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpr
         LeftArrowButton.Click += HandleLeftClicked;
         LevelEditorPanel.AddChild(LeftArrowButton);
     }
+
+    public void UpdateLayout(Point windowSize)
+    {
+        if (windowSize.X <= 0 || windowSize.Y <= 0
+            || LevelEditorPanel is null
+            || ObjectSelectorSpriteGrid is null
+            || TileSelectorSpriteGrid is null)
+        {
+            return;
+        }
+
+        if (LastWindowSize.HasValue && LastWindowSize.Value == windowSize)
+        {
+            return;
+        }
+
+        var scaleX = windowSize.X / ReferenceWidth;
+        var scaleY = windowSize.Y / ReferenceHeight;
+        var uniformScale = Math.Min(scaleX, scaleY);
+        var buttonScale = Math.Min(1.5f, Math.Max(0.75f, uniformScale));
+
+        UpdateSelectorLayout(
+            ObjectSelectorContext,
+            ObjectSelectorSpriteGrid,
+            ObjectSelectorGrid,
+            ObjectSelectorBaseScale,
+            ObjectSelectorBaseX,
+            ObjectSelectorBaseY,
+            scaleX,
+            scaleY,
+            uniformScale);
+        UpdateSelectorLayout(
+            TileSelectorContext,
+            TileSelectorSpriteGrid,
+            TileSelectorGrid,
+            TileSelectorBaseScale,
+            TileSelectorBaseX,
+            TileSelectorBaseY,
+            scaleX,
+            scaleY,
+            uniformScale);
+
+        UpdateButtonLayout(DownArrowButton, 37, -100, 100, 10, scaleX, scaleY, buttonScale);
+        UpdateButtonLayout(UpArrowButton, 37, 180, 100, 10, scaleX, scaleY, buttonScale);
+        UpdateButtonLayout(RightArrowButton, 205, 40, 40, 10, scaleX, scaleY, buttonScale);
+        UpdateButtonLayout(LeftArrowButton, 175, 40, 40, 10, scaleX, scaleY, buttonScale);
+
+        LastWindowSize = windowSize;
+    }
+
+    private static void UpdateSelectorLayout(
+        LevelContext context,
+        SpriteGrid spriteGrid,
+        GridPointer grid,
+        float baseScale,
+        int baseOffsetX,
+        int baseOffsetY,
+        float scaleX,
+        float scaleY,
+        float uniformScale)
+    {
+        context.GridScale = baseScale * uniformScale;
+        context.PuzzleOffsetX = (int)Math.Round(baseOffsetX * scaleX);
+        context.PuzzleOffsetY = (int)Math.Round(baseOffsetY * scaleY);
+        spriteGrid.ResizeSprites(context, grid);
+    }
+
+    private static void UpdateButtonLayout(
+        Gum.Forms.Controls.Button button,
+        int baseX,
+        int baseY,
+        int baseWidth,
+        int baseHeight,
+        float scaleX,
+        float scaleY,
+        float buttonScale)
+    {
+        button.X = baseX * scaleX;
+        button.Y = baseY * scaleY;
+        button.Width = Math.Max(MinimumButtonWidth, (int)Math.Round(baseWidth * buttonScale));
+        button.Height = Math.Max(MinimumButtonHeight, (int)Math.Round(baseHeight * buttonScale));
+    }
+
+
     private static void SetupButton(Gum.Forms.Controls.Button button, Anchor anchor, int x, int y, int width, int height, string text, bool isEnabled)
     {
         button.Anchor(anchor);

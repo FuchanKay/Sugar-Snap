@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -26,6 +27,10 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
 
         CurrentScene = NameSceneMap[SceneNames.MainMenu];
         CurrentScene.Init();
+
+        window.ClientSizeChanged -= HandleClientSizeChanged;
+        window.ClientSizeChanged += HandleClientSizeChanged;
+
         QuitConfirmation = new QuitConfirmationPopup(this, buttonInput, uIFontAtlas, window);
         QuitConfirmation.Init();
     }
@@ -118,7 +123,7 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
         var mainMenuScene = new MainMenuSceneController(this, mouseInput, audioManager, textureAtlas, window);
         NameSceneMap.TryAdd(SceneNames.MainMenu, mainMenuScene);
 
-        var levelEditorScene = new LevelEditorSceneController(this, buttonInput, mouseInput, audioManager, textureAtlas, uIFontAtlas, shaderManager);
+        var levelEditorScene = new LevelEditorSceneController(this, buttonInput, mouseInput, audioManager, textureAtlas, uIFontAtlas, shaderManager, window);
         NameSceneMap.TryAdd(SceneNames.LevelEditor, levelEditorScene);
 
         var puzzleLevelScene = new PuzzleLevelSceneController(this, buttonInput, audioManager, shaderManager, textureAtlas, uIFontAtlas, window, GameClock);
@@ -126,5 +131,11 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
 
         var gameCreditsScene = new GameCreditsSceneController(this, mouseInput, audioManager, textureAtlas, uIFontAtlas, window, GameClock);
         NameSceneMap.TryAdd(SceneNames.GameCredits, gameCreditsScene);
+    }
+
+    public void HandleClientSizeChanged(object? sender, EventArgs e)
+    {
+        var windowBounds = window.ClientBounds;
+        CurrentScene.UpdateLayout(new Point(windowBounds.Width, windowBounds.Height));
     }
 }

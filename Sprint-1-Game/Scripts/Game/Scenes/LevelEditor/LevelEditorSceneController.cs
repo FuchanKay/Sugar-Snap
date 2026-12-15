@@ -1,9 +1,10 @@
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
 
 namespace Scripts.Game;
-public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
+public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager, GameWindow window) : ISceneController
 {
     private LevelContext Context = new()
     {
@@ -17,6 +18,8 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private SpriteGrid SpriteGrid;
     private LevelEditorPalette LevelEditorPalette;
     private LevelNameTextBox LevelNameTextBox;
+    private GameLayoutManager GameLayoutManager = new();
+
     
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
@@ -33,8 +36,9 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
     public void Init()
     {
+        var windowSize = new Point(window.ClientBounds.Width, window.ClientBounds.Height);
+        GameLayoutManager.Init(windowSize);
         InitLevelEditorGrid();
-        InitUI();
 
         UndoHistory.Clear();
         UndoHistory.Add(CurrentGrid.Clone());
@@ -42,15 +46,22 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
         Brush.Init(CurrentGrid);
 
+        InitUI();
         HUD = new(uIFontAtlas);
         HUD.Init();
+        UpdateLayout(windowSize);
     }
 
     public void Init(LevelState levelState)
     {
+        var windowSize = new Point(window.ClientBounds.Width, window.ClientBounds.Height);
         CurrentGrid = levelState.GridPointer.Clone();
         Context = levelState.Context.Clone();
-        InitUI();
+        GameLayoutManager.Init(windowSize);
+        GameLayoutManager.LevelLayout(Context);
+
+        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
+        SpriteGrid.Init(CurrentGrid, Context);
 
         UndoHistory.Clear();
         UndoHistory.Add(CurrentGrid.Clone());
@@ -58,8 +69,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
         Brush.Init(CurrentGrid);
 
+        InitUI();
         HUD = new(uIFontAtlas);
         HUD.Init();
+        UpdateLayout(windowSize);
     }
 
     public void Update(int dtMs)
@@ -87,6 +100,19 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         LevelEditorPalette.TileSelectorSpriteGrid.Draw(sb);
         HUD.Draw(sb);
         LevelConfirmationHUD.Draw(sb);
+    }
+
+    public void UpdateLayout(Point windowSize)
+    {
+        GameLayoutManager.Init(windowSize);
+        GameLayoutManager.LevelLayout(Context);
+
+        SpriteGrid.ResizeSprites(Context, CurrentGrid);
+
+        LevelEditorPalette.UpdateLayout(windowSize);
+        HUD.UpdateLayout(windowSize);
+        LevelConfirmationHUD.UpdateLayout(windowSize);
+        LevelNameTextBox.UpdateLayout(windowSize);
     }
 
     private void Undo()
@@ -127,6 +153,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
         CurrentGrid = levelFileParser.CreateGrids(levelFile);
 
+        GameLayoutManager.LevelLayout(Context);
         SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
         SpriteGrid.Init(CurrentGrid, Context);
     }

@@ -1,3 +1,4 @@
+using System.Net.Quic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
@@ -14,11 +15,12 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
     public void Init()
     {
         Gum.GumService.Default.Root.Children.Clear();
+        var windowSize = new Point(window.ClientBounds.Width, window.ClientBounds.Height);
         audioManager.PlaySong(SoundNames.Song);
         ExitGameButton = new ExitGameButton(sceneManager, textureAtlas);
         ExitGameButton.Init(ExitGameButtonX, ExitGameButtonY, mouseInput, true);
-        CreditsTextInit();
-        SproutHeartInit();
+        CreditsTextInit(windowSize);
+        SproutHeartInit(windowSize);
     }
 
     public void Update(int dtMs)
@@ -34,21 +36,27 @@ public class GameCreditsSceneController(ISceneManager sceneManager, IInputManage
         SproutHeart.Draw(sb);
     }
 
-    private void CreditsTextInit()
+    public void UpdateLayout(Point windowSize)
+    {
+        CreditsTextInit(windowSize);
+        SproutHeartInit(windowSize);
+    }
+
+    private void CreditsTextInit(Point windowSize)
     {
         GameCompleteMessage.Init(FontNames.DungeonFont);
         GameCompleteMessage.Text = $"Thank you for playing!\nTotal Time Spend: {gameClock.ClockString}\n\nGame Created By:\nFuma\nMallory\nSadie\nYongan\nLucas";
-        GameCompleteMessage.Pos = new Vector2((window.ClientBounds.Width - GameCompleteMessage.Size.X) / 4f, (window.ClientBounds.Height - GameCompleteMessage.Size.Y)/4f);
+        GameCompleteMessage.Pos = new Vector2((windowSize.X - GameCompleteMessage.Size.X) / 4f, (windowSize.Y - GameCompleteMessage.Size.Y)/4f);
         GameCompleteMessage.Color = Color.Gold;
         
     }
 
-    private void SproutHeartInit()
+    private void SproutHeartInit(Point windowSize)
     {
         SproutHeart.Texture = textureAtlas.GetTexture(TextureNames.Player);
         SproutHeart.IdleName = RegionNames.Heart;
         SproutHeart.SetState(SproutHeart.IdleName);
-        Vector2 sproutPosition = new((window.ClientBounds.Width * (3f / 5f)), (window.ClientBounds.Height) / 2f);
+        Vector2 sproutPosition = new((windowSize.X * (3f / 5f)), (windowSize.Y) / 2f);
         SproutHeart.CurrentPosition = sproutPosition;
         SproutHeart.SetTargetPosition(sproutPosition);
         SproutHeart.LayerDepth = 0.95f;

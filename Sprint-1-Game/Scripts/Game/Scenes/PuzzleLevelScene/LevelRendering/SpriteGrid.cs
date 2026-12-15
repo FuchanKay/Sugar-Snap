@@ -17,6 +17,9 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
     private bool HideObjectLayer = false;
     private FogOfWarState FogOfWar;
     private bool FogOfWarOverride = false;
+    private float OldGridScale;
+    private float OldOffsetX;
+    private float OldOffsetY;
     public readonly int PushDuration = 400;
     public readonly int SlideDuration = 300;
 
@@ -27,6 +30,9 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         EffectSpriteManager.Init(context, effectSpriteFactory);
         FogOfWar = context.FogOfWar;
         Context = context;
+        OldGridScale = context.GridScale;
+        OldOffsetX = context.PuzzleOffsetX;
+        OldOffsetY = context.PuzzleOffsetY;
         SetLightedPositions(gridPointer.GetObjectPointers(ObjectIds.Firefly), context.LightsOn);
     }
 
@@ -188,5 +194,19 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         var spriteY = context.GridHeight * coord.Y + context.PuzzleOffsetY + spriteCenteringOffsetY;
 
         return new Vector2(spriteX, spriteY);
+    }
+
+    public void ResizeSprites(LevelContext context, GridPointer gridPointer)
+    {
+        var ratio = Context.GridScale / OldGridScale;
+        ObjectSpriteManager.ResizeSprites(ratio, OldOffsetX, OldOffsetY, Context.PuzzleOffsetX, Context.PuzzleOffsetY);
+        TileSpriteManager.ResizeSprites(ratio, OldOffsetX, OldOffsetY, Context.PuzzleOffsetX, Context.PuzzleOffsetY);
+        EffectSpriteManager.ResizeSprites(ratio, OldOffsetX, OldOffsetY, Context.PuzzleOffsetX, Context.PuzzleOffsetY);
+        OldGridScale = Context.GridScale;
+        OldOffsetX = Context.PuzzleOffsetX;
+        OldOffsetY = Context.PuzzleOffsetY;
+        var revealPositions = SubEventMethods.GetListOfObjectPositions(context, gridPointer.GetObjectPointers(ObjectIds.Door));
+        var togglePositions = SubEventMethods.GetListOfObjectPositions(context, gridPointer.GetObjectPointers(ObjectIds.Firefly));
+        FogManager.ResizeFog(revealPositions, togglePositions);
     }
 }

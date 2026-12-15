@@ -18,9 +18,9 @@ public class FogManager
     private const int MaxToggleables = 50;
     private readonly Vector2[] ToggleablePositions = new Vector2[MaxToggleables]; 
     private float ToggleableRadius;
-
     private Texture2D? ExploredMask;
     private Vector2? LastRecordedPosition;
+    private bool LightsOn;
 
     public void Init(ISprite playerSprite, Effect fogOfWarEffect, bool leaveTrail, List<Vector2> revealPositions, List<Vector2> toggleablePositions)
     {
@@ -93,8 +93,12 @@ public class FogManager
     public void ToggleLightedPositions(List<Vector2> togglePositions, bool lightsOn)
     {
         ToggleableCount = 0;
-        if (!lightsOn) return;
-        
+        if (!lightsOn) {
+            LightsOn = false;
+            return;
+        }
+
+        LightsOn = true;
         foreach (var pos in togglePositions)
         {
             ToggleablePositions[ToggleableCount] = pos;
@@ -106,6 +110,22 @@ public class FogManager
     {
         ExploredMask = null;
         LastRecordedPosition = null;
+    }
+
+    public void ResizeFog(List<Vector2> revealPositions, List<Vector2> togglePositions)
+    {
+        ExploredMask?.Dispose();
+        ExploredMask = null;
+        LastRecordedPosition = null;
+        Radius = 85f;
+        ToggleableRadius = 60f;
+        if(PlayerSprite != null) {
+            Radius *= PlayerSprite.Scale;
+            ToggleableRadius *= PlayerSprite.Scale;
+        }
+        FadeWidth = Radius/3f;
+        RevealPositions = revealPositions;
+        ToggleLightedPositions(togglePositions, LightsOn);
     }
 
     private void RevealPosition(Vector2 center, int width, int height)

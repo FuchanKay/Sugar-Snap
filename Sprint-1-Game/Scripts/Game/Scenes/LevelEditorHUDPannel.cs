@@ -32,6 +32,19 @@ public class LevelEditorHUDPanel(UIFontAtlas uIFontAtlas)
     public void Update(int dtMs)
     {
     }
+
+    public void UpdateLayout(Point windowSize)
+    {
+        if (windowSize.X <= 0 || windowSize.Y <= 0)
+        {
+            return;
+        }
+
+        CommandInstructions.Pos = new Vector2(
+            windowSize.X * (900f / 1280f),
+            windowSize.Y * (200f / 720f));
+    }
+
     public void Draw(SpriteBatch sb)
     {
         CommandInstructions.Draw(sb);

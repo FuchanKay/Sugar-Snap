@@ -12,10 +12,10 @@ public class GameLayoutManager
     private int CurrentSceneWidth;
     private int CurrentSceneHeight;
 
-    public void Init(GameWindow window)
+    public void Init(Point windowSize)
     {
-        CurrentSceneWidth = window.ClientBounds.Width;
-        CurrentSceneHeight = window.ClientBounds.Height;
+        CurrentSceneWidth = windowSize.X;
+        CurrentSceneHeight = windowSize.Y;
     }
 
     public void LevelLayout(LevelContext context)

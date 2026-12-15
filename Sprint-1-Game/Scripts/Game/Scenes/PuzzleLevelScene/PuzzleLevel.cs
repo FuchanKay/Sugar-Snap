@@ -165,6 +165,11 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         return SubEventStack.Count == 0;
     }
 
+    public void ResizeSprites()
+    {
+        SpriteGrid.ResizeSprites(Context, CurrentLevelState.GridPointer);
+    }
+
     private void PushCurrentLevelStateHistory()
     {
         var clone = CurrentLevelState.Clone();

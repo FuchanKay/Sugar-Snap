@@ -7,10 +7,6 @@ namespace Scripts.Game;
 
 public class MainMenuSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, GameWindow gameWindow) : ISceneController
 {
-    private Point WindowSize = Point.Zero;
-    private int PlayGameButtonX, PlayGameButtonY;
-    private int LevelEditorButtonX, LevelEditorButtonY;
-    private int ExitGameButtonX, ExitGameButtonY;
     private TitleSceneBackground TitleSceneBackground = new(textureAtlas);
     private Button PlayGameButton;
     private Button LevelEditorButton;
@@ -21,26 +17,13 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
     public void Init()
     {
         Gum.GumService.Default.Root.Children.Clear();
-        WindowSize = new Point(gameWindow.ClientBounds.Width, gameWindow.ClientBounds.Height);
-        
-        TitleSceneBackground.init(WindowSize);
-
-        PlayGameButtonX = WindowSize.X/2-100;
-        PlayGameButtonY = 300;
-        LevelEditorButtonX = WindowSize.X/2-100; 
-        LevelEditorButtonY = 400;
-        ExitGameButtonX = WindowSize.X/2-100; 
-        ExitGameButtonY = 500;
+        var WindowSize = new Point(gameWindow.ClientBounds.Width, gameWindow.ClientBounds.Height);
 
         PlayGameButton = new PlayGameButton(sceneManager, audioManager, textureAtlas);
-        PlayGameButton.Init(PlayGameButtonX, PlayGameButtonY, mouseInput, true);
-
         LevelEditorButton = new LevelEditorButton(sceneManager, textureAtlas);
-        LevelEditorButton.Init(LevelEditorButtonX, LevelEditorButtonY, mouseInput, true);
-
         ExitGameButton = new ExitGameButton(sceneManager, textureAtlas);
-        ExitGameButton.Init(ExitGameButtonX, ExitGameButtonY, mouseInput, true);
 
+        UpdateLayout(WindowSize);
     }
 
     public void Update(int dtMs)
@@ -56,5 +39,14 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
         PlayGameButton.Draw(sb);
         ExitGameButton.Draw(sb);
         LevelEditorButton.Draw(sb);
+    }
+
+    public void UpdateLayout(Point windowSize)
+    {
+        TitleSceneBackground.init(windowSize);
+
+        PlayGameButton.Init(windowSize.X / 2 - 100, 300, mouseInput, true);
+        LevelEditorButton.Init(windowSize.X / 2 - 100, 400, mouseInput, true);
+        ExitGameButton.Init(windowSize.X / 2 - 100, 500, mouseInput, true);
     }
 }

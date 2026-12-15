@@ -86,6 +86,43 @@ public class EffectSpriteManager()
         }
     }
 
+    public void ResizeSprites(float ratio, float oldOffsetX, float oldOffsetY, float newOffsetX, float newOffsetY)
+    {
+        var effectList = new Dictionary<Vector2, ISprite>(EffectSprites);
+        foreach(var sprite in effectList.Values)
+        {
+            EffectSprites.Remove(sprite.CurrentPosition);
+            sprite.ResizeSprite(ratio, oldOffsetX, oldOffsetY, newOffsetX, newOffsetY);
+            EffectSprites.Add(sprite.CurrentPosition, sprite);
+        }
+
+         var iterablesList = new Dictionary<Vector2, List<ISprite>>(IterableEffectSprites);
+        foreach(var pair in iterablesList)
+        {
+           var list = pair.Value;
+            var startPos = pair.Key;
+            foreach(var sprite in list)
+            {
+                sprite.ResizeSprite(ratio, oldOffsetX, oldOffsetY, newOffsetX, newOffsetY);
+            }
+            IterableEffectSprites.Remove(startPos);
+
+            startPos.X = newOffsetX + (startPos.X - oldOffsetX) * ratio;
+            startPos.Y = newOffsetY + (startPos.Y - oldOffsetY) * ratio;
+
+            IterableEffectSprites.Add(startPos, list);
+        }
+
+        var iteratingList = new List<List<ISprite>>(IteratingEffectSprites);
+        foreach(var list in iteratingList)
+        {
+            foreach(var sprite in list)
+            {
+                sprite.ResizeSprite(ratio, oldOffsetX, oldOffsetY, newOffsetX, newOffsetY);
+            }
+        }
+    }
+
     // private Vector2 CalculateLiteralPos(Coordinate coord)
     // {
     //     var spriteWidth = (int)(Context.RawSpriteWidthPx * Context.GridScale);

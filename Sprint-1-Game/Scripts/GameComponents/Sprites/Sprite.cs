@@ -68,4 +68,26 @@ public abstract class Sprite(ITextureAtlas textureAtlas) : ISprite
         animatedSprite.LayerDepth = LayerDepth;
         return animatedSprite;
     }
+
+    
+    public void ResizeSprite(float ratio, float oldOffsetX, float oldOffsetY, float newOffsetX, float newOffsetY)
+    {
+        
+        var newCurrentX = TransfromCoordinateValue(CurrentPosition.X, ratio, oldOffsetX, newOffsetX);
+        var newCurrentY = TransfromCoordinateValue(CurrentPosition.Y, ratio, oldOffsetY, newOffsetY);
+        var newTargetX = TransfromCoordinateValue(TargetPosition.X, ratio, oldOffsetX, newOffsetX);
+        var newTargetY = TransfromCoordinateValue(TargetPosition.Y, ratio, oldOffsetY, newOffsetY);
+        var newStartX = TransfromCoordinateValue(StartPosition.X, ratio, oldOffsetX, newOffsetX);
+        var newStartY = TransfromCoordinateValue(StartPosition.Y, ratio, oldOffsetY, newOffsetY);
+
+        CurrentPosition = new Vector2(newCurrentX, newCurrentY);
+        TargetPosition = new Vector2(newTargetX, newTargetY);
+        StartPosition = new Vector2(newStartX, newStartY);
+        Scale *= ratio;
+    }
+
+    private float TransfromCoordinateValue(float value, float ratio, float oldOffset, float newOffset)
+    {
+        return newOffset + (value - oldOffset) * ratio;
+    }
 }

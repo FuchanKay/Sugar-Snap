@@ -124,6 +124,43 @@ public class TileSpriteManager
         }
     }
 
+    public void ResizeSprites(float ratio, float oldOffsetX, float oldOffsetY, float newOffsetX, float newOffsetY)
+    {
+        var tilesList = new Dictionary<Vector2, ISprite>(TileSprites);
+        foreach(var sprite in tilesList.Values)
+        {
+            TileSprites.Remove(sprite.CurrentPosition);
+            sprite.ResizeSprite(ratio, oldOffsetX, oldOffsetY, newOffsetX, newOffsetY);
+            TileSprites.Add(sprite.CurrentPosition, sprite);
+        }
+
+        var iterablesList = new Dictionary<Vector2, List<ISprite>>(IterableTileSprites);
+        foreach(var pair in iterablesList)
+        {
+            var list = pair.Value;
+            var startPos = pair.Key;
+            foreach(var sprite in list)
+            {
+                sprite.ResizeSprite(ratio, oldOffsetX, oldOffsetY, newOffsetX, newOffsetY);
+            }
+            IterableTileSprites.Remove(startPos);
+
+            startPos.X = newOffsetX + (startPos.X - oldOffsetX) * ratio;
+            startPos.Y = newOffsetY + (startPos.Y - oldOffsetY) * ratio;
+
+            IterableTileSprites.Add(startPos, list);
+        }
+
+        var iteratingList = new List<List<ISprite>>(IteratingTileSprites);
+        foreach(var list in iteratingList)
+        {
+            foreach(var sprite in list)
+            {
+                sprite.ResizeSprite(ratio, oldOffsetX, oldOffsetY, newOffsetX, newOffsetY);
+            }
+        }
+    }
+
     private void UpdateNonIdleAnimations(int dtMs)
     {
         foreach (var sprite in NonIdleTileSprites)

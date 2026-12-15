@@ -2,6 +2,7 @@ using Scripts.GameComponents;
 using System;
 using Gum.Forms.Controls;
 using Gum.Wireframe;
+using Microsoft.Xna.Framework;
 
 namespace Scripts.Game;
 
@@ -39,6 +40,17 @@ public class LevelNameTextBox()
             }
         };
     }  
+
+    public void UpdateLayout(Point windowSize)
+    {
+        if (windowSize.X <= 0 || windowSize.Y <= 0)
+        {
+            return;
+        }
+
+        TextBoxPanel.X = windowSize.X * (panelXPos / 1280f);
+        TextBoxPanel.Y = windowSize.Y * (panelYPos / 720f);
+    }
 
     public bool IsFocused()
     {
