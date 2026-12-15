@@ -1,6 +1,7 @@
 using Gum.Forms.Controls;
 using Gum.Wireframe;
 using Scripts.Game;
+using System.Linq;
 
 namespace Scripts.GameComponents;
 
@@ -51,6 +52,58 @@ public class GumHelper
         panel.Y = yLevel;
 
         return panel;
+    }
+
+    public static Panel MakeStackPanel(Dock dock, int yLevel, int spacing, bool isVisible, Orientation orientation)
+    {
+        var panel = new StackPanel();
+        panel.Dock(dock);
+        panel.Y = yLevel;
+        panel.Spacing = spacing;
+        panel.IsVisible = isVisible;
+        panel.Orientation = orientation;
+
+        return panel;
+    }
+
+    public static Label MakeLabel(Anchor anchor, string labelText, int x, int y)
+    {
+        var label = new Label();
+        label.Anchor(anchor);
+        label.Text = labelText;
+        label.X = x;
+        label.Y = y;
+
+        return label;
+    }
+
+    public static TextBox MakeTextBox(Anchor anchor, int x, int y, int width, int maxLength, string placeholderText, bool acceptsReturn)
+    {
+        var textBox = new TextBox();
+        textBox.Anchor(anchor);
+        textBox.X = x;
+        textBox.Y = y;
+        textBox.Width = width;
+        textBox.MaxLength = maxLength;
+        textBox.Placeholder = placeholderText;
+        textBox.AcceptsReturn = acceptsReturn;
+
+        return textBox;
+    }
+
+    public static TextBox MakeIntOnlyTextBox(Anchor anchor, int x, int y, int width, int maxLength, string placeholderText, bool acceptsReturn)
+    {
+        var textBox = MakeTextBox(anchor, x, y, width, maxLength, placeholderText, acceptsReturn);
+
+        textBox.PreviewTextInput += (sender, args) =>
+        {
+            if (args.Text.Any(item => !char.IsDigit(item)))
+            {
+                args.Handled = true;
+            }
+        };
+
+        return textBox;
     }
 
     private static void HandleReturnToMenuClick(ISceneManager sm, IAudioManager am)
