@@ -4,10 +4,14 @@ using Scripts.GameComponents;
 using Gum.Forms.Controls;
 using Gum.Wireframe;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
+using Gum.ExtensionMethods;
 
 namespace Scripts.Game;
 
-public class MainMenuSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, GameWindow gameWindow) : ISceneController
+public class MainMenuSceneController(SceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, GameWindow gameWindow) : ISceneController
 {
     private Point WindowSize = Point.Zero;
     private TitleSceneBackground TitleSceneBackground = new(textureAtlas);
@@ -17,13 +21,9 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
     private Button CustomLevelSelectorButton;
     private Panel ButtonPanel;
 
-    private int ButtonX = (ScreenWidth - ButtonWidth) / 2; 
-    private int ButtonY = 300;
     private Panel GameLevelsPanel;
     private Panel CustomLevelsPanel;
     private Panel LevelEditorPanel;
-    private Panel CreateNewLevelPanel;
-    private Panel EditExistingLevelPanel;
     private static readonly int ScreenWidth = 1280;
     private static readonly int ScreenHeight = 720;
     private static readonly int ButtonWidth = 200;
@@ -38,8 +38,6 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
     {
         Gum.GumService.Default.Root.Children.Clear();
         WindowSize = new Point(gameWindow.ClientBounds.Width, gameWindow.ClientBounds.Height);
-
-        ButtonX = (WindowSize.X - ButtonWidth)/2;
         
         TitleSceneBackground.init(WindowSize);
         UISetup();
@@ -65,19 +63,22 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
 
     private void ButtonPanelSetup()
     {
-        ButtonPanel = GumHelper.MakePanel(Dock.Fill, 0, true);
+        ButtonPanel = GumHelper.MakeStackPanel(Dock.FillHorizontally, 300, 50, true, Orientation.Vertical);
         ButtonPanel.AddToRoot();
 
-        PlayGameButton = GumHelper.MakeButton(Anchor.TopLeft, ButtonX, ButtonY, ButtonWidth, ButtonHeight, "Play Game", true);
-        PlayGameButton.Click += (_, _) => HandleClicked(GameLevelsPanel);
+        PlayGameButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Play Game", true);
+        PlayGameButton.Click += (_, _) => HandleNavigationClicked(ButtonPanel, GameLevelsPanel);
 
-        CustomLevelSelectorButton = GumHelper.MakeButton(Anchor.TopLeft, ButtonX, ButtonY + 50, ButtonWidth, ButtonHeight, "Play Custom Level", true);
-        CustomLevelSelectorButton.Click += (_, _) => HandleClicked(CustomLevelsPanel);
+        CustomLevelSelectorButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Play Custom Level", true);
+        CustomLevelSelectorButton.Click += (_, _) => HandleNavigationClicked(ButtonPanel, CustomLevelsPanel);
 
-        LevelEditorButton = GumHelper.MakeButton(Anchor.TopLeft, ButtonX, ButtonY + 100, ButtonWidth, ButtonHeight, "Level Editor", true);
-        LevelEditorButton.Click += (_, _) => HandleClicked(LevelEditorPanel);
+        LevelEditorButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Level Editor", true);
+        LevelEditorButton.Click += (_, _) =>  {
+            HandleNavigationClicked(ButtonPanel, LevelEditorPanel);
+            ShowRightEditorPanel(CreateNewLevelPanel);
+        };
 
-        ExitGameButton = GumHelper.MakeButton(Anchor.TopLeft, ButtonX, ButtonY + 150, ButtonWidth, ButtonHeight, "Exit", true);
+        ExitGameButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Exit", true);
         ExitGameButton.Click += (_, _) => sceneManager.ExitGame();
 
         ButtonPanel.AddChild(PlayGameButton);
@@ -95,22 +96,18 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
         GameLevelsPanel.AddChild(levelsScroll);
         GameLevelsPanel.AddChild(MakeReturnButton());
 
-        // change to be number of levels in folder
-        for (int i = 0; i < 13; i++)
+        foreach (var path in FileNames.LevelFileNames)
         {
             var button = new Button();
             levelsScroll.AddChild(button);
-            // change to levelname in custom levels folder
-            button.Text = "Level " + (i + 1);
-            var levelIndex = i;
-            button.Click += (_, _) => GoToLevel(levelIndex);
-        }
-    }
 
-    private void GoToLevel(int levelIndex)
-    {
-        //sceneManager.GoToLevel(levelIndex);
-        audioManager.PlaySound(SoundNames.Snap);
+            var name = Path.GetFileName(path).Replace(".csv", "");
+            button.Text = name;
+            button.Click += (_, _) => {
+                sceneManager.GoToGameLevel(FileNames.LevelFileNames.IndexOf(path));
+                audioManager.PlaySound(SoundNames.Snap);
+            };
+        }
     }
 
     private void PlayCustomLevelSetup()
@@ -122,49 +119,136 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
         CustomLevelsPanel.AddChild(customScroll);
         CustomLevelsPanel.AddChild(MakeReturnButton());
 
-        for (int i = 0; i < 5; i++)
-        {
+        foreach (var path in FileNames.CustomLevelFileNames) {
             var button = new Button();
             customScroll.AddChild(button);
-            // change to levelName in custom levels folder
-            button.Text = "Level " + (i + 1);
-            var levelIndex = i;
-            button.Click += (_, _) => GoToLevel(levelIndex);
+
+            var name = Path.GetFileName(path).Replace(".csv", "");
+            button.Text = name;
+            button.Click += (_, _) => {
+                sceneManager.PlayCustomLevel(FileNames.CustomLevelFileNames.IndexOf(path));
+                audioManager.PlaySound(SoundNames.Snap);
+            };
         }
     }
+
+    private Panel LeftEditorPanel;
+    private Panel RightEditorPanel;
+    private Panel CreateNewLevelPanel;
+    private Panel EditExistingLevelPanel;
 
     private void LevelEditorSetup()
     {
         LevelEditorPanel = GumHelper.MakePanel(Dock.Fill, 0, false);
         LevelEditorPanel.AddToRoot();
 
-        var createNewLevelButton = GumHelper.MakeButton(Anchor.TopLeft, ButtonX, ButtonY, ButtonWidth, ButtonHeight, "Create New Level", true);
-        createNewLevelButton.Click += (_, _) => HandleClicked(CreateNewLevelPanel);
-        LevelEditorPanel.AddChild(createNewLevelButton);
+        LeftEditorPanel = GumHelper.MakePanel(Dock.Left, 0, true);
+        LeftEditorPanel.Width = ScreenWidth / 2;
+        RightEditorPanel = GumHelper.MakePanel(Dock.Right, 0, true);
+        RightEditorPanel.Width = ScreenWidth / 2;
 
-        var editExistingLevelButton = GumHelper.MakeButton(Anchor.TopLeft, ButtonX, ButtonY + 50, ButtonWidth, ButtonHeight, "Edit Existing Level", true);
-        editExistingLevelButton.Click += (_, _) => HandleClicked(EditExistingLevelPanel);
-        LevelEditorPanel.AddChild(editExistingLevelButton);
-        LevelEditorPanel.AddChild(MakeReturnButton());
+        LevelEditorPanel.AddChild(LeftEditorPanel);
+        LevelEditorPanel.AddChild(RightEditorPanel);
 
+        AddLeftPanelContent();
 
-        /*
-        MAKE CREATE NEW LEVEL PANEL:
-                text boxes for width, height
-                scroll select for base tile
-                submit button to go to level editor
-        */
+        CreateNewLevelSetup();
+        EditExistingLevelSetup();
+    }
 
-        CreateNewLevelPanel = GumHelper.MakePanel(Dock.Fill, 0, false);
-        CreateNewLevelPanel.AddToRoot();
+    private void AddLeftPanelContent()
+    {
+        var leftStackPanel = GumHelper.MakeStackPanel(Dock.SizeToChildren, 0, 50, true, Orientation.Vertical);
+        leftStackPanel.Anchor(Anchor.Center);
+        LeftEditorPanel.AddChild(leftStackPanel);
 
-        /*
-        MAKE EDIT EXISTING LEVEL PANEL:
-                scroll to select custom level to edit
-        */
+        var createNewLevelButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Create New Level", true);
+        createNewLevelButton.Click += (_, _) => ShowRightEditorPanel(CreateNewLevelPanel);
 
-        EditExistingLevelPanel = GumHelper.MakePanel(Dock.Fill, 0, false);
+        var editExistingLevelButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Edit Existing Level", true);
+        editExistingLevelButton.Click += (_, _) => ShowRightEditorPanel(EditExistingLevelPanel);
 
+        var returnButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Return to Menu", true);
+        returnButton.Click += HandleReturnClicked;
+
+        leftStackPanel.AddChild(createNewLevelButton);
+        leftStackPanel.AddChild(editExistingLevelButton);
+        leftStackPanel.AddChild(returnButton);
+    }
+
+    private TextBox WidthBox;
+    private TextBox HeightBox;
+    private List<RadioButton> TileOptions = [];
+    private Label ErrorLabel;
+    private void CreateNewLevelSetup()
+    {
+        CreateNewLevelPanel = GumHelper.MakeStackPanel(Dock.SizeToChildren, 0, 10, false, Orientation.Vertical);
+        CreateNewLevelPanel.Anchor(Anchor.Center);
+        RightEditorPanel.AddChild(CreateNewLevelPanel);
+
+        var widthLabel = GumHelper.MakeLabel(Anchor.Top, "Enter level width: ", 0, 0);
+        var heightLabel = GumHelper.MakeLabel(Anchor.Top, "Enter level height: ", 0, 0);
+        var tileSelectLabel = GumHelper.MakeLabel(Anchor.Top, "Select a fill tile: ", 0, 0);
+        WidthBox = GumHelper.MakeIntOnlyTextBox(Anchor.Top, 0, 0, 200, 2, "0", false);
+        HeightBox = GumHelper.MakeIntOnlyTextBox(Anchor.Top, 0, 0, 200, 2, "0", false);
+        var scrollViewer = GumHelper.MakeScrollViewer(0, 0, ScrollWidth, ScrollWidth, 2);
+        scrollViewer.Anchor(Anchor.Top);
+
+        string[] tiles = ["Dirt", "Grass", "Brick", "MossyBrick", "VineSeed", "PumpkinSeed", "Pit", "Lava",
+                "Water", "Ice", "Bug", "CCBug", "PitBoulder", "WaterBoulder", "PitPumpkin", "WaterPumpkin", "VineStart", "Vine"];
+        foreach (var tile in tiles)
+        {
+            var button = new RadioButton() { Text = tile, Width = ScrollWidth };
+            scrollViewer.AddChild(button);
+            TileOptions.Add(button);
+        }
+
+        var submitButton = GumHelper.MakeButton(Anchor.Top, 0, 0, ButtonWidth, ButtonHeight, "Submit", true);
+        submitButton.Click += (_, _) => HandleCreateNewLevelSubmit();
+        ErrorLabel = GumHelper.MakeLabel(Anchor.Top, "Click Submit when selections made ", 0, 0);
+
+        CreateNewLevelPanel.AddChild(widthLabel);
+        CreateNewLevelPanel.AddChild(WidthBox);
+        CreateNewLevelPanel.AddChild(heightLabel);
+        CreateNewLevelPanel.AddChild(HeightBox);
+        CreateNewLevelPanel.AddChild(tileSelectLabel);
+        CreateNewLevelPanel.AddChild(scrollViewer);
+        CreateNewLevelPanel.AddChild(submitButton);
+        CreateNewLevelPanel.AddChild(ErrorLabel);
+    }
+
+    private void EditExistingLevelSetup()
+    {
+        EditExistingLevelPanel = GumHelper.MakeStackPanel(Dock.SizeToChildren, 0, 10, false, Orientation.Vertical);
+        EditExistingLevelPanel.Anchor(Anchor.Center);
+        RightEditorPanel.AddChild(EditExistingLevelPanel);
+
+        var levelSelectLabel = GumHelper.MakeLabel(Anchor.Top, "Select a level to edit: ", 0, 0);
+        var scrollViewer = GumHelper.MakeScrollViewer(0, 0, ScrollWidth, ScrollWidth, 2);
+        scrollViewer.Anchor(Anchor.Top);
+
+        foreach (var path in FileNames.CustomLevelFileNames) {
+            var button = new Button();
+            scrollViewer.AddChild(button);
+
+            var name = Path.GetFileName(path).Replace(".csv", "");
+            button.Text = name;
+            button.Click += (_, _) => {
+                sceneManager.EditLevel(FileNames.CustomLevelFileNames.IndexOf(path));
+                audioManager.PlaySound(SoundNames.Snap);
+            };
+        }
+
+        EditExistingLevelPanel.AddChild(levelSelectLabel);
+        EditExistingLevelPanel.AddChild(scrollViewer);
+    }
+
+    private void ShowRightEditorPanel(Panel panelToShow)
+    {
+        CreateNewLevelPanel.IsVisible = false;
+        EditExistingLevelPanel.IsVisible = false;
+        panelToShow.IsVisible = true;
+        audioManager.PlaySound(SoundNames.Pickup);
     }
 
     private Button MakeReturnButton()
@@ -180,20 +264,39 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
         GameLevelsPanel.IsVisible = false;
         CustomLevelsPanel.IsVisible = false;
         LevelEditorPanel.IsVisible = false;
-        CreateNewLevelPanel.IsVisible = false;
-        EditExistingLevelPanel.IsVisible = false;
         ButtonPanel.IsVisible = true;
+        audioManager.PlaySound(SoundNames.Pickup);
     }
 
-    private void HandleClicked(Panel nextPanel)
+    private void HandleNavigationClicked(Panel prevPanel, Panel nextPanel)
     {
-        ButtonPanel.IsVisible = false;
+        prevPanel.IsVisible = false;
         nextPanel.IsVisible = true;
+        audioManager.PlaySound(SoundNames.Pickup);
     }
 
-    private void HandleButtonClicked(string sceneName)
+    private void HandleCreateNewLevelSubmit()
     {
-        sceneManager.SceneTransition.StartSceneTransition(sceneName);
+        var max = 30;
+        var strWidth = WidthBox.Text;
+        var strHeight = HeightBox.Text;
+
+        var selectedTile = TileOptions.FirstOrDefault(r => r.IsChecked == true);
+        var chosenTile = selectedTile?.Text ?? "None";
+
+        if(!int.TryParse(strWidth, out var width) || !int.TryParse(strHeight, out var height) || width > max || height > max)
+        {
+            ErrorLabel.Text = "Width and height must be 30 or less";
+            return;
+        }
+
+        if(chosenTile == "None")
+        {
+            ErrorLabel.Text = "Must select a base tile";
+            return;
+        }
+
+        sceneManager.EditLevel(width, height, chosenTile);
         audioManager.PlaySound(SoundNames.Snap);
     }
 }
