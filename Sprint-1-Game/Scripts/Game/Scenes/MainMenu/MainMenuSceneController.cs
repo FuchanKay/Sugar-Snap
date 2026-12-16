@@ -10,7 +10,7 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager bu
     private readonly TitleSceneBackground TitleSceneBackground = new(textureAtlas);
     private readonly MainMenuUI MainMenuUI = new(sceneManager, audioManager);
     private int AFKTime = 0;
-    private const int TutorialThreshold = 10000;
+    private const int TutorialThreshold = 20000;
 
 
 
