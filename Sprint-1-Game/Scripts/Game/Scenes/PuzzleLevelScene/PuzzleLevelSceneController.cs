@@ -45,12 +45,12 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         InitDeathMessage();   
     }
 
-    public void Init(GridPointer grid, LevelContext level)
+    public void Init(GridPointer grid, LevelContext context)
     {
         Gum.GumService.Default.Root.Children.Clear();
         GameLayoutManager.Init(window);
         Level = new PuzzleLevel(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, LevelFileParser, AudioManager, ShaderManager, GameLayoutManager);
-        Level.Init(grid, level);
+        Level.Init(grid, context);
         LevelTransition = new WipeTransition(Level);
         Screen = ObjectFinder.Self.GumProjectSave.Screens[0].ToGraphicalUiElement();
         Screen.AddToRoot();
