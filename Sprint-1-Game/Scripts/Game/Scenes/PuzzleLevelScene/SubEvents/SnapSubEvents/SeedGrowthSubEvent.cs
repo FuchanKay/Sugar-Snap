@@ -38,14 +38,16 @@ public class SeedGrowthSubEvent : ILevelSubEvent
         var dirCoord = Coordinate.ToCoordinate(direction);
         var nextCoord = seedCoord + dirCoord;
         var tile = gridPointer.GetTile(nextCoord);
+        var obj = gridPointer.GetObject(nextCoord);
         var vineTile = TileFactory.CreateVineTile();
 
-        while (!(tile is IWalkable))
+        while (!(tile is IWalkable) && obj.Id != ObjectIds.Wall)
         {
             SubEventMethods.AddIterableTileSprite(gridPointer, spriteGrid, seedCoord, nextCoord, direction, vineRotation, vineTile);
 
             nextCoord += dirCoord;
             tile = gridPointer.GetTile(nextCoord);
+            obj = gridPointer.GetObject(nextCoord);
         }
 
         var oppositeDirection = Utilities.Rotate180(direction);
