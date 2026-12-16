@@ -65,8 +65,8 @@ public class LevelConfirmationHUD(UIFontAtlas uIFontAtlas)
         }
 
 
-        var topAndBottomWallsValid = CheckWalls(gridPointer, context.LevelWidth);
-        var leftAndRightWallsValid = CheckWalls(gridPointer, context.LevelHeight);
+        var topAndBottomWallsValid = CheckWalls(gridPointer, context.LevelWidth, true);
+        var leftAndRightWallsValid = CheckWalls(gridPointer, context.LevelHeight, false);
         
         return topAndBottomWallsValid && leftAndRightWallsValid;
     }
@@ -76,15 +76,23 @@ public class LevelConfirmationHUD(UIFontAtlas uIFontAtlas)
         return ErrorMessage;
     }
 
-    public bool CheckWalls(GridPointer gridPointer, int dimension)
+    public bool CheckWalls(GridPointer gridPointer, int dimension, bool isWidth)
     {
+        Coordinate topCoord;
+        Coordinate bottomCoord;
         for (int i = 0; i < dimension; i++)
         {
-            var topCoord = new Coordinate(i, 0);
-            var bottomCoord = new Coordinate(i, dimension - 1);
+            if(isWidth) {
+                topCoord = new Coordinate(i, 0);
+                bottomCoord = new Coordinate(i, dimension - 1);
+            } else
+            {
+                topCoord = new Coordinate(0, i);
+                bottomCoord = new Coordinate(dimension - 1, i);
+            }
             var topObj = gridPointer.GetObject(topCoord);
             var bottomObj = gridPointer.GetObject(bottomCoord);
-            if(topObj.Id != ObjectIds.Wall || topObj.Id != ObjectIds.Door || bottomObj.Id != ObjectIds.Wall || bottomObj.Id != ObjectIds.Door )
+            if((topObj.Id != ObjectIds.Wall && topObj.Id != ObjectIds.Door) || (bottomObj.Id != ObjectIds.Wall && bottomObj.Id != ObjectIds.Door))
             {
                 ErrorMessage = "Need walls at permimeter";
                 return false;
