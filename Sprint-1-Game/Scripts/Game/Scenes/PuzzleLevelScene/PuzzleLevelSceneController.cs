@@ -82,6 +82,7 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         }
         else if (sceneManager.SceneTransition.IsActive)
         {
+            Level.EventQueue.Clear();
             Level.Update(dtMs);
             return;
         }
