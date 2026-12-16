@@ -92,7 +92,7 @@ public class LevelConfirmationHUD(UIFontAtlas uIFontAtlas)
             }
             var topObj = gridPointer.GetObject(topCoord);
             var bottomObj = gridPointer.GetObject(bottomCoord);
-            if((topObj.Id != ObjectIds.Wall && topObj.Id != ObjectIds.Door) || (bottomObj.Id != ObjectIds.Wall && bottomObj.Id != ObjectIds.Door))
+            if(!(topObj.Id == ObjectIds.Wall || topObj.Id == ObjectIds.Door) || !(bottomObj.Id == ObjectIds.Wall || bottomObj.Id == ObjectIds.Door))
             {
                 ErrorMessage = "Need walls at permimeter";
                 return false;
