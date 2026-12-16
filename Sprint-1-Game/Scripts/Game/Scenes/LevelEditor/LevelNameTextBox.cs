@@ -1,7 +1,4 @@
-using Scripts.GameComponents;
-using System;
 using Gum.Forms.Controls;
-using Gum.Wireframe;
 
 namespace Scripts.Game;
 
@@ -17,16 +14,20 @@ public class LevelNameTextBox()
 
     public void CreateLevelNameTextBox()
     {
-        TextBoxPanel = new Panel();
-        TextBoxPanel.X = panelXPos;
-        TextBoxPanel.Y = panelYPos;
-        TextBoxPanel.Width = BoxWidth + 20;
-        TextBoxPanel.Height = PanelHeight;
+        TextBoxPanel = new Panel()
+        {
+            X = panelXPos,
+            Y = panelYPos,
+            Width = BoxWidth + 20,
+            Height = PanelHeight
+        };
         TextBoxPanel.AddToRoot();
 
-        TextBox = new TextBox();
-        TextBox.Width = BoxWidth;
-        TextBox.Placeholder = "Enter level name...";
+        TextBox = new TextBox()
+        {
+            Width = BoxWidth,
+            Placeholder = "Enter level name..."
+        };
         TextBoxPanel.AddChild(TextBox);
         TextBox.AcceptsReturn = false;
 

@@ -174,8 +174,17 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void Save()
     {
         Context.LevelName = LevelNameTextBox.GetLevelName();
-        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
-        LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
+        string message;
+        if(LevelConfirmationHUD.IsValidLevel(CurrentGrid, Context))
+        {
+            LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+            message = "Level Saved Successfully!";
+        } else
+        {
+            message = LevelConfirmationHUD.GetErrorMessage();;
+        }
+
+        LevelConfirmationHUD.SetText(message);
         LevelNameTextBox.ClearLevelName();
     }
 
