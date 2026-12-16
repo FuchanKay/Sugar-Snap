@@ -1,10 +1,8 @@
 using System.IO;
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
-using System.Linq;
 namespace Scripts.Game;
 
 public class Setup(ContentManager content, GameWindow window)
