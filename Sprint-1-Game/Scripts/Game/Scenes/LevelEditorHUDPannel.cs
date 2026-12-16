@@ -9,13 +9,13 @@ using Scripts.GameComponents;
 
 public class LevelEditorHUDPanel(UIFontAtlas uIFontAtlas)
 {
-    public Vector2 PannelCornerPos { get; set; }
+    public Vector2 PannelCornerPos = new Vector2(900, 200);
     private UIFont CommandInstructions = new(uIFontAtlas);
 
     public void Init()
     {
         CommandInstructions.Init(FontNames.DungeonFont);
-        CommandInstructions.Pos = new Vector2(900, 200);
+        CommandInstructions.Pos = PannelCornerPos;
         CommandInstructions.Color = Color.Gold;
         CommandInstructions.Text = "Object Paint Mode: P\n"
                                     + "Tile Paint Mode: T\n"

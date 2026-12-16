@@ -15,7 +15,7 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
     private readonly EffectSpriteFactory EffectSpriteFactory = new(textureAtlas);
-    private GameLayoutManager GameLayoutManager = new();
+    private PuzzleLevelLayoutManager GameLayoutManager = new();
     private readonly IAudioManager AudioManager = audioManager;
     private readonly ShaderManager ShaderManager = shaderManager;
     private ILevelTransition LevelTransition;
@@ -82,6 +82,7 @@ public class PuzzleLevelSceneController(SceneManager sceneManager, IInputManager
         }
         else if (sceneManager.SceneTransition.IsActive)
         {
+            Level.EventQueue.Clear();
             Level.Update(dtMs);
             return;
         }
