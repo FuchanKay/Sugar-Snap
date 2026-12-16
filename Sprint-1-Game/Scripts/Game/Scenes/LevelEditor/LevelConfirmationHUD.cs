@@ -58,7 +58,7 @@ public class LevelConfirmationHUD(UIFontAtlas uIFontAtlas)
             ErrorMessage = "Need one door";
             return false;
         }
-        if(warlock.Count != 1)
+        if(warlock.Count > 1)
         {
             ErrorMessage = "One warlock per level";
             return false;
