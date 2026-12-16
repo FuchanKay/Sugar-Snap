@@ -1,7 +1,9 @@
 using Gum.Forms.Controls;
+using Gum.Forms.DefaultVisuals.V3;
 using Gum.Wireframe;
 using Scripts.Game;
 using System.Linq;
+using Microsoft.Xna.Framework;
 
 namespace Scripts.GameComponents;
 
@@ -73,6 +75,9 @@ public class GumHelper
         label.Text = labelText;
         label.X = x;
         label.Y = y;
+
+        var labelVisual = (LabelVisual)label.Visual;
+        labelVisual.Color = Color.DarkSlateGray;
 
         return label;
     }
