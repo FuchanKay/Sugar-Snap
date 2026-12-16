@@ -5,7 +5,7 @@ using Scripts.GameComponents;
 
 namespace Scripts.Game;
 
-public class MainMenuSceneController(ISceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, GameWindow gameWindow) : ISceneController
+public class MainMenuSceneController(ISceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, GameWindow gameWindow) : ISceneController
 {
     private Point WindowSize = Point.Zero;
     private int PlayGameButtonX, PlayGameButtonY;
@@ -49,6 +49,8 @@ public class MainMenuSceneController(ISceneManager sceneManager, IInputManager m
     {
         if(sceneManager.SceneTransition.IsActive) return;
         AFKTime += dtMs;
+        if(mouseInput.IsAnyPressed() || buttonInput.IsAnyPressed()) AFKTime = 0;
+
         if(AFKTime >= TutorialThreshold)
         {
             AFKTime = 0;

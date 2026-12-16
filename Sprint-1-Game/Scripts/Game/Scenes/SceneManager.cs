@@ -115,7 +115,7 @@ public class SceneManager(IInputManager buttonInput, IInputManager mouseInput, I
 
     private void AddScenesToMap()
     {
-        var mainMenuScene = new MainMenuSceneController(this, mouseInput, audioManager, textureAtlas, window);
+        var mainMenuScene = new MainMenuSceneController(this, buttonInput, mouseInput, audioManager, textureAtlas, window);
         NameSceneMap.TryAdd(SceneNames.MainMenu, mainMenuScene);
 
         var levelEditorScene = new LevelEditorSceneController(this, buttonInput, mouseInput, audioManager, textureAtlas, uIFontAtlas, shaderManager);
