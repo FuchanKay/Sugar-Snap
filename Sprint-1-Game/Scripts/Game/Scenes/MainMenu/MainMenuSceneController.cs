@@ -1,21 +1,18 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
-using Gum.Forms.Controls;
-using Gum.Wireframe;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.IO;
-using Gum.ExtensionMethods;
 
 namespace Scripts.Game;
 
 public class MainMenuSceneController(SceneManager sceneManager, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, GameWindow gameWindow) : ISceneController
 {
     private Point WindowSize = Point.Zero;
-    private TitleSceneBackground TitleSceneBackground = new(textureAtlas);
-    private MainMenuUI MainMenuUI = new(sceneManager, audioManager);
+    private readonly TitleSceneBackground TitleSceneBackground = new(textureAtlas);
+    private readonly MainMenuUI MainMenuUI = new(sceneManager, audioManager);
+    private int AFKTime = 0;
+    private const int TutorialThreshold = 10000;
+
+
 
     public void Init()
     {
@@ -30,6 +27,13 @@ public class MainMenuSceneController(SceneManager sceneManager, IInputManager mo
     public void Update(int dtMs)
     {
         
+        if(sceneManager.SceneTransition.IsActive) return;
+        AFKTime += dtMs;
+        if(AFKTime >= TutorialThreshold)
+        {
+            AFKTime = 0;
+            sceneManager.SceneTransition.StartSceneTransition(SceneNames.Tutorial);
+        }
     }
 
     public void Draw(SpriteBatch sb)

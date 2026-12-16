@@ -12,6 +12,7 @@ public interface IAudioManager
     void SoundVolumeDown();
     void SongVolumeUp();
     void SongVolumeDown();
+    void SetMute(bool mute);
     void MapSound(string soundName, SoundEffect soundEffect, float baseVolume);
     void MapSong(string songName, Song song, float baseVolume);
 }
