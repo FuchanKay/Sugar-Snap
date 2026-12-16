@@ -23,23 +23,23 @@ public class FileNames
     public readonly static string FontTexture = "Images/hud_font_sheet";
     public readonly static string GameTitle = "Images/GameTitle";
     public readonly static string TitleSceneBackground = "Images/TitleSceneBackground";
-    public readonly static string[] LevelFileNames = ["Content/Levels/level1.csv", 
-    "Content/Levels/level2.csv", 
-    "Content/Levels/level3.csv", 
-    "Content/Levels/level4.csv", 
-    "Content/Levels/level5.csv", 
-    "Content/Levels/level6.csv", 
-    "Content/Levels/level7.csv", 
-    "Content/Levels/level8.csv",
-    "Content/Levels/level9.csv",
-    "Content/Levels/level10.csv",
-    "Content/Levels/level11.csv",
-    "Content/Levels/level12.csv",
-    "Content/Levels/level13.csv",
-    "Content/Levels/level14.csv",
-    "Content/Levels/level15.csv",
-    "Content/Levels/level16.csv",
-    "Content/Levels/level17.csv"
+    public readonly static string[] LevelFileNames = ["Content/Levels/Test Level.csv", 
+    "Content/Levels/Dark Maze.csv", 
+    "Content/Levels/Bombs Away.csv", 
+    "Content/Levels/Dangerous Maze.csv", 
+    "Content/Levels/Magic Trick.csv", 
+    "Content/Levels/Target Practice.csv", 
+    "Content/Levels/Slippery Situation.csv", 
+    "Content/Levels/Bowling.csv",
+    "Content/Levels/Uh Oh.csv",
+    "Content/Levels/Frog Friends.csv",
+    "Content/Levels/Build a Bridge Sim.csv",
+    "Content/Levels/Crossy Road.csv",
+    "Content/Levels/Around the World.csv",
+    "Content/Levels/Use It Wisely.csv",
+    "Content/Levels/With Great Power.csv",
+    "Content/Levels/Swaptastic.csv",
+    "Content/Levels/Feet Finder.csv"
     ];
 
     public readonly static List<string> CustomLevelFileNames = [];
