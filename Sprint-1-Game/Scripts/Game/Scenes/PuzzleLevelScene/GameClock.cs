@@ -9,7 +9,5 @@ public class GameClock
     {
         MsClock += dtMs;
         FormattedClock = TimeSpan.FromMilliseconds(MsClock);
-    }
-    
-            
+    }    
 }
