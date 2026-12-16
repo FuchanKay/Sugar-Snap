@@ -92,6 +92,11 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         }
     }
 
+    public void ToggleFogOverride()
+    {
+        SpriteGrid.ToggleFogOverride();
+    }
+
     private void TryExecuteEvent()
     {
         if (!SpriteGrid.IsIdle() || Context.PlayerIsDead) return;

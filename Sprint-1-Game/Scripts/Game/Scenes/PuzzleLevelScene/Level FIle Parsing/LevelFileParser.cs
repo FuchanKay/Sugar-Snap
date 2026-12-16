@@ -104,7 +104,7 @@ public class LevelFileParser()
         {
             "_" => TileFactory.CreateEmptyTile(),
             "Dirt" => TileFactory.CreateDirtTile(),
-            "Grass" => TileFactory.CreateGrassTile(),
+            AnimationNames.GrassTileIdle => TileFactory.CreateGrassTile(),
             "Brick" => TileFactory.CreateBrickTile(),
             "MossyBrick" => TileFactory.CreateMossyBrickTile(),
             "VineSeed" => TileFactory.CreateVineSeedTile(),
@@ -116,11 +116,11 @@ public class LevelFileParser()
             "Bug" => TileFactory.CreateBugTile(),
             "CCBug" => TileFactory.CreateCCBugTile(),
             "PitBoulder" => TileFactory.CreatePitBoulderTile(),
-            "WaterBoulder" => TileFactory.CreateWaterBoulderTile(),
+            AnimationNames.WaterBoulderIdle => TileFactory.CreateWaterBoulderTile(),
             "PitPumpkin" => TileFactory.CreatePitPumpkinTile(),
-            "WaterPumpkin" => TileFactory.CreateWaterPumpkinTile(),
-            "VineStart" => TileFactory.CreateVineStartTile(),
-            "Vine" => TileFactory.CreateVineTile(),
+            AnimationNames.WaterPumpkinIdle => TileFactory.CreateWaterPumpkinTile(),
+            "VineStart" => TileFactory.CreateVineStartTile(direction),
+            "Vine" => TileFactory.CreateVineTile(direction),
             _ => throw new Exception($"Unknown tile value: {tileValue} at position ({x}, {y})")
         };
         return tile;
@@ -163,17 +163,17 @@ public class LevelFileParser()
             RegionNames.WallTop => ObjectFactory.CreateTopOfWall(direction),
             RegionNames.Bomb => ObjectFactory.CreateBomb(),
             RegionNames.ClosedDoor => ObjectFactory.CreateClosedDoor(),
-            RegionNames.OpenDoor => ObjectFactory.CreateOpenDoor(),
-            RegionNames.Key => ObjectFactory.CreateKey(),
+            AnimationNames.OpenDoorIdle => ObjectFactory.CreateOpenDoor(),
+            AnimationNames.KeyIdle => ObjectFactory.CreateKey(),
             RegionNames.TimedBomb => ObjectFactory.CreateTimedBomb(),
             RegionNames.Skeleton => ObjectFactory.CreateSkeleton(),
-            RegionNames.Warlock => ObjectFactory.CreateWarlock(),
+            AnimationNames.WarlockIdle => ObjectFactory.CreateWarlock(),
             RegionNames.BlueLizard => ObjectFactory.CreateBlueLizard(direction),
             RegionNames.RedLizard => ObjectFactory.CreateRedLizard(direction),
             RegionNames.Bat => ObjectFactory.CreateBat(),
             RegionNames.Frog => ObjectFactory.CreateFrog(),
             RegionNames.Zombie => ObjectFactory.CreateZombie(),
-            RegionNames.Firefly => ObjectFactory.CreateFirefly(),
+            AnimationNames.FireflyIdle => ObjectFactory.CreateFirefly(),
             _ => throw new Exception($"Unknown object value: {objectValue} at position ({x}, {y})")
         };
         return obj;

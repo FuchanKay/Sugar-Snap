@@ -22,7 +22,7 @@ public class RedLizard : IEnemy, IPushable, IRotatable
     public ObjectIds Id => ObjectIds.RedLizard;
     public Directions Direction { get; set; } = Directions.South;
     public Coordinate Position { get; set; }
-    public string RegionName => RegionNames.ToIdleRegionName(Directions.South);
+    public string RegionName => RegionNames.RedLizard;
 
     public int Health { get; set; } = 1;
 }

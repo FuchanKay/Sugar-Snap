@@ -19,7 +19,7 @@ Wall.3,_,_,_,SingleStandaloneWall.1,_,_,_,Wall.1,WallTop.1,WallTop.1
 Wall.3,_,_,_,_,_,Wall.1,_,Wall.1,WallTop.1,WallTop.1
 Wall.3,_,_,_,_,_,ICornerWall.2,_,Wall.1,WallTop.1,WallTop.1
 Wall.3,_,Wall.3,_,_,_,_,_,Wall.1,WallTop.1,WallTop.1
-Wall.3,_,_,_,_,_,_,_,_,_,OpenDoor
+Wall.3,_,_,_,_,_,_,_,_,_,-OpenDoorIdle
 Wall.3,_,ICornerWall.3,ICornerWall,_,_,_,_,Wall.1,WallTop.1,WallTop.1
 Wall.3,_,ICornerWall.2,ICornerWall.1,_,_,_,_,Wall.1,WallTop.1,WallTop.1
 Wall.3,_,_,_,_,Wall.1,_,_,Wall.1,WallTop.1,WallTop.1

@@ -13,7 +13,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     {
         RawSpriteWidthPx = 256,
         RawSpriteHeightPx = 256,
-        GridScale = 0.1875f,
+        GridScale = 0.1f,
         PuzzleOffsetX = 160,
         PuzzleOffsetY = 160,
     };

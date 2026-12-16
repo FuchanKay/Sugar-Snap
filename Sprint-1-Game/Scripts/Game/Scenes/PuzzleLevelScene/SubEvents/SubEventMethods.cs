@@ -94,17 +94,18 @@ public class SubEventMethods()
         obj.Direction = nextDirection;
 
         var sprite = spriteGrid.GetObjectSprite(coord);
-        sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateClockwiseFrom(currDirection));
+        if(clockwise) sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateClockwiseFrom(currDirection));
+        else sprite = sprite.ConvertToAnimated(AnimationNames.ObjectRotateCounterclockwiseFrom(currDirection));
         sprite.IdleName = RegionNames.ToIdleRegionName(nextDirection);
         spriteGrid.SetObjectSprite(coord, sprite);
         spriteGrid.StartObjectAnimation(coord);
     }
 
-    public static void AddIterableTileSprite(GridPointer gridPointer, SpriteGrid spriteGrid, Coordinate keyCoord, Coordinate currCoord, Directions direction, float rotation, ITile tile)
+    public static void AddIterableTileSprite(GridPointer gridPointer, SpriteGrid spriteGrid, Coordinate keyCoord, Coordinate currCoord, Directions direction, ITile tile)
     {
         tile.Direction = direction;
         gridPointer.SetTile(currCoord, tile);
-        spriteGrid.AddIterableTileSprite(tile, keyCoord, currCoord, rotation);
+        spriteGrid.AddIterableTileSprite(tile, keyCoord, currCoord);
     }
 
     public static void SetSpriteState(SpriteGrid spriteGrid, Coordinate coord, string state, bool isObject)

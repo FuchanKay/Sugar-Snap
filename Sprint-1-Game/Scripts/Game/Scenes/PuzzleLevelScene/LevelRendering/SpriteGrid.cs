@@ -16,6 +16,7 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
     private LevelContext Context;
     private bool HideObjectLayer = false;
     private FogOfWarState FogOfWar;
+    private bool FogOfWarOverride = false;
     public readonly int PushDuration = 400;
     public readonly int SlideDuration = 300;
 
@@ -100,9 +101,9 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         TileSpriteManager.StartTileAnimation(coord);
     }
 
-    public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord, float rotation)
+    public void AddIterableTileSprite(ITile tile, Coordinate startCoord, Coordinate currentCoord)
     {
-        TileSpriteManager.AddIterableTileSprite(tile, startCoord, currentCoord, rotation);
+        TileSpriteManager.AddIterableTileSprite(tile, startCoord, currentCoord);
     }
 
     public void StartIterableTile(Coordinate startCoord)
@@ -144,12 +145,17 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         if(FogOfWar != FogOfWarState.None) FogManager.Update(ObjectSpriteManager.PlayerSprite);
     }
 
+    public void UpdatePlayerSprite(ISprite playerSprite)
+    {
+        ObjectSpriteManager.PlayerSprite = playerSprite;
+    }
+
     public void Draw(SpriteBatch sb)
     {
         TileSpriteManager.Draw(sb);
         if (!HideObjectLayer) ObjectSpriteManager.Draw(sb);
         EffectSpriteManager.Draw(sb);
-        if(FogOfWar != FogOfWarState.None) FogManager.Draw(sb);
+        if(!FogOfWarOverride && FogOfWar != FogOfWarState.None) FogManager.Draw(sb);
     }
 
     public bool IsIdle()
@@ -161,12 +167,17 @@ public class SpriteGrid(ObjectSpriteFactory objectSpriteFactory, TileSpriteFacto
         bool iteratingEffectsEmpty = EffectSpriteManager.IteratingEffectSprites.Count == 0;
         bool iteratingTilesEmpty = TileSpriteManager.IteratingTileSprites.Count == 0;
 
-        return animObjEmpty && animTileEmpty && animEffectsEmpty && iteratingEffectsEmpty && iteratingTilesEmpty;
+    return animObjEmpty && animTileEmpty && animEffectsEmpty && iteratingEffectsEmpty && iteratingTilesEmpty;
     }
 
     public void ToggleObjectLayerHide()
     {
         HideObjectLayer = !HideObjectLayer;
+    }
+
+    public void ToggleFogOverride()
+    {
+        FogOfWarOverride = !FogOfWarOverride;
     }
 
     public static Vector2 CalculateLiteralPos(LevelContext context, Coordinate coord)
