@@ -4,7 +4,7 @@ using Scripts.GameComponents;
 
 namespace Scripts.Game;
 
-public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, LevelFileParser levelFileParser, IAudioManager audioManager, ShaderManager shaderManager, GameLayoutManager gameLayoutManager)
+public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, LevelFileParser levelFileParser, IAudioManager audioManager, ShaderManager shaderManager, PuzzleLevelLayoutManager gameLayoutManager)
 {
     public readonly List<ILevelEvent> EventQueue = [];
     private readonly Stack<ILevelSubEvent> SubEventStack = [];

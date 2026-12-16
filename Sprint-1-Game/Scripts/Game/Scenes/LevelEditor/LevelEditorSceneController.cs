@@ -1,10 +1,13 @@
+using System;
 using System.Collections.Generic;
+using Gum.Forms;
 using Microsoft.Xna.Framework.Graphics;
 using Scripts.GameComponents;
 
 namespace Scripts.Game;
 public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
 {
+
     /*
     TODO: IMPLEMENT DYNAMIC SCALING FOR DIFFERENT LEVEL SIZES
     */
@@ -13,15 +16,13 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     {
         RawSpriteWidthPx = 256,
         RawSpriteHeightPx = 256,
-        GridScale = 0.1f,
-        PuzzleOffsetX = 160,
-        PuzzleOffsetY = 160,
     };
     private GridPointer CurrentGrid = new();
     private SpriteGrid SpriteGrid;
     private LevelEditorPalette LevelEditorPalette;
     private LevelNameTextBox LevelNameTextBox;
     private readonly LevelFileParser LevelFileParser = new();
+    private readonly LevelEditorGridLayoutManager LevelEditorGridLayoutManager = new();
     
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
@@ -41,6 +42,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         InitLevelEditorGrid();
         InitUI();
 
+        LevelEditorGridLayoutManager.Init((int)HUD.PannelCornerPos.X);
+        LevelEditorGridLayoutManager.LevelLayout(Context);
+        InitSpriteGrid();
+
         UndoHistory.Clear();
         UndoHistory.Add(CurrentGrid.Clone());
 
@@ -57,6 +62,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
         Context.LevelWidth = width;
         Context.LevelHeight = height;
+
+        LevelEditorGridLayoutManager.Init((int)HUD.PannelCornerPos.X);
+        LevelEditorGridLayoutManager.LevelLayout(Context);
+
         CurrentGrid.Init();
 
         var tile = LevelFileParser.ProcessTile(tileType, 0, 0);
@@ -90,8 +99,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
             CurrentGrid.SetObject(new Coordinate(width - 1, i), ObjectFactory.CreateWall(Directions.East));
         }
         
-        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
-        SpriteGrid.Init(CurrentGrid, Context);
+        InitSpriteGrid();
 
         UndoHistory.Clear();
         UndoHistory.Add(CurrentGrid.Clone());
@@ -114,6 +122,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         CurrentGrid = levelState.GridPointer.Clone();
         Context = levelState.Context.Clone();
         InitUI();
+
+        LevelEditorGridLayoutManager.Init((int)HUD.PannelCornerPos.X);
+        LevelEditorGridLayoutManager.LevelLayout(Context);
+        InitSpriteGrid();
 
         UndoHistory.Clear();
         UndoHistory.Add(CurrentGrid.Clone());
@@ -198,6 +210,10 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         Context.LevelHeight = LevelFileParser.GetLevelHeight(levelFile);
         CurrentGrid = LevelFileParser.CreateGrids(levelFile);
 
+    }
+
+    private void InitSpriteGrid()
+    {
         SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
         SpriteGrid.Init(CurrentGrid, Context);
     }

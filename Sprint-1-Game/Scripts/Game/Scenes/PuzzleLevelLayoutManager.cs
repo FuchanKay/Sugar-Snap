@@ -4,10 +4,9 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Scripts.Game;
 
-public class GameLayoutManager
+public class PuzzleLevelLayoutManager
 {
     private const float LevelSceneRatio = 4f / 5f;
-    private const float HUDSceneRatio = 1f / 5f;
     private LevelContext LevelContext;
     private int CurrentSceneWidth;
     private int CurrentSceneHeight;
