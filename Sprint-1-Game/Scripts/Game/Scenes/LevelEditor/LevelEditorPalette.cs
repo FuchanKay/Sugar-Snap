@@ -5,7 +5,7 @@ using Gum.Wireframe;
 
 namespace Scripts.Game;
 
-public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, ShaderManager shaderManager, IAudioManager audioManager, IBrush brush)
+public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpriteFactory tileSpriteFactory, EffectSpriteFactory effectSpriteFactory, ShaderManager shaderManager, IAudioManager audioManager, ISceneManager sceneManager)
 {
     public LevelContext ObjectSelectorContext = new()
     {
@@ -30,10 +30,10 @@ public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpr
     public SpriteGrid TileSelectorSpriteGrid;
 
     private Panel LevelEditorPanel;
-    private Gum.Forms.Controls.Button DownArrowButton;
-    private Gum.Forms.Controls.Button UpArrowButton;
-    private Gum.Forms.Controls.Button RightArrowButton;
-    private Gum.Forms.Controls.Button LeftArrowButton;
+    private Button DownArrowButton;
+    private Button UpArrowButton;
+    private Button RightArrowButton;
+    private Button LeftArrowButton;
     private int tileSelectorIndex;
     private int objectSelectorIndex;
 
@@ -51,35 +51,25 @@ public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpr
         LevelEditorPanel.Dock(Dock.Fill);
         LevelEditorPanel.AddToRoot();
 
-        DownArrowButton = new Gum.Forms.Controls.Button();
-        SetupButton(DownArrowButton, Anchor.BottomLeft, 37, -100, 100, 10, "Next", true);
+        DownArrowButton = GumHelper.MakeButton(Anchor.BottomLeft, 37, -100, 100, 10, "Next", true);
         DownArrowButton.Click += HandleDownClicked;
-        LevelEditorPanel.AddChild(DownArrowButton);
 
-        UpArrowButton = new Gum.Forms.Controls.Button();
-        SetupButton(UpArrowButton, Anchor.TopLeft, 37, 180, 100, 10, "Prev", false);
+        UpArrowButton = GumHelper.MakeButton(Anchor.TopLeft, 37, 180, 100, 10, "Prev", false);
         UpArrowButton.Click += HandleUpClicked;
-        LevelEditorPanel.AddChild(UpArrowButton);
 
-        RightArrowButton = new Gum.Forms.Controls.Button();
-        SetupButton(RightArrowButton, Anchor.Top, 205, 40, 40, 10, "N\ne\nx\nt", false);
+        RightArrowButton = GumHelper.MakeButton(Anchor.Top, 205, 40, 40, 10, "N\ne\nx\nt", false);
         RightArrowButton.Click += HandleRightClicked;
-        LevelEditorPanel.AddChild(RightArrowButton);
 
-        LeftArrowButton = new Gum.Forms.Controls.Button();
-        SetupButton(LeftArrowButton, Anchor.TopLeft, 175, 40, 40, 10, "P\nr\ne\nv", false);
+        LeftArrowButton = GumHelper.MakeButton(Anchor.TopLeft, 175, 40, 40, 10, "P\nr\ne\nv", false);
         LeftArrowButton.Click += HandleLeftClicked;
+
+        var returnToMenuButton = GumHelper.MakeReturnToMenuButton(sceneManager, audioManager, Anchor.TopRight, -180, 40, 200, 10);
+
+        LevelEditorPanel.AddChild(DownArrowButton);
+        LevelEditorPanel.AddChild(UpArrowButton);
+        LevelEditorPanel.AddChild(RightArrowButton);
         LevelEditorPanel.AddChild(LeftArrowButton);
-    }
-    private static void SetupButton(Gum.Forms.Controls.Button button, Anchor anchor, int x, int y, int width, int height, string text, bool isEnabled)
-    {
-        button.Anchor(anchor);
-        button.X = x;
-        button.Y = y;
-        button.Width = width;
-        button.Height = height;
-        button.Text = text;
-        button.IsEnabled = isEnabled;
+        LevelEditorPanel.AddChild(returnToMenuButton);
     }
 
     private void HandleDownClicked(object sender, EventArgs e)
@@ -123,7 +113,7 @@ public class LevelEditorPalette(ObjectSpriteFactory objectSpriteFactory, TileSpr
         UpdateObjectSelectorGrid();
     }
 
-    private void UpdateEnable(int index, Gum.Forms.Controls.Button prevButton, Gum.Forms.Controls.Button nextButton, string[] fileArray)
+    private static void UpdateEnable(int index, Button prevButton, Button nextButton, string[] fileArray)
     {
         prevButton.IsEnabled = index > 0;
         nextButton.IsEnabled = index < fileArray.Length - 1;

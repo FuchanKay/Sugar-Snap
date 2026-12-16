@@ -1,11 +1,11 @@
+using System.Collections.Generic;
+using System.IO;
+using System;
+
 namespace Scripts.Game;
 
 public class FileNames
 {
-    public readonly static string PlayGameButtonTexture = "Images/play-button";
-    public readonly static string ExitGameButtonTexture = "Images/exit-button";
-    public readonly static string LevelEditorButtonTexture = "Images/level-editor-button";
-
     public readonly static string TileTextures = "Images/tile-sprites";
     public readonly static string ObjectTextures = "Images/object-sprites";
     public readonly static string EffectTextures = "Images/effect-sprites";
@@ -42,6 +42,8 @@ public class FileNames
     "Content/Levels/level17.csv"
     ];
 
+    public readonly static List<string> CustomLevelFileNames = [];
+
     public readonly static string[] ObjectSelectorFileNames = 
     [
     "Content/PaletteGrids/object-grid-1.csv",
@@ -71,4 +73,12 @@ public class FileNames
     public readonly static string IceSlideAudio = "audio/iceSlide";
     public readonly static string FogOfWarEffect = "Effects/FogOfWarEffect";
 
+    public static string GetProjectDirectory()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null && dir.GetFiles("*.csproj").Length == 0)
+            dir = dir.Parent;
+
+        return dir?.FullName ?? AppContext.BaseDirectory;
+    }
 }

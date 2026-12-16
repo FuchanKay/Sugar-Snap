@@ -5,6 +5,10 @@ using Scripts.GameComponents;
 namespace Scripts.Game;
 public class LevelEditorSceneController(SceneManager sceneManager, IInputManager buttonInput, IInputManager mouseInput, IAudioManager audioManager, ITextureAtlas textureAtlas, UIFontAtlas uIFontAtlas, ShaderManager shaderManager) : ISceneController
 {
+    /*
+    TODO: IMPLEMENT DYNAMIC SCALING FOR DIFFERENT LEVEL SIZES
+    */
+    public int CurrentLevelIndex = 0;
     private LevelContext Context = new()
     {
         RawSpriteWidthPx = 256,
@@ -17,6 +21,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private SpriteGrid SpriteGrid;
     private LevelEditorPalette LevelEditorPalette;
     private LevelNameTextBox LevelNameTextBox;
+    private readonly LevelFileParser LevelFileParser = new();
     
     private readonly ObjectSpriteFactory ObjectSpriteFactory = new(textureAtlas);
     private readonly TileSpriteFactory TileSpriteFactory = new(textureAtlas);
@@ -44,6 +49,64 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
 
         HUD = new(uIFontAtlas);
         HUD.Init();
+    }
+
+    public void Init(int width, int height, string tileType)
+    {
+        InitUI();
+
+        Context.LevelWidth = width;
+        Context.LevelHeight = height;
+        CurrentGrid.Init();
+
+        var tile = LevelFileParser.ProcessTile(tileType, 0, 0);
+        var obj = ObjectFactory.CreateEmpty();
+        for(int i = 0; i < width; i++)
+        {
+            for(int j = 0; j < height; j++)
+            {
+                var grid = new Grid()
+                {
+                    Tile = tile,
+                    Object = obj
+                };
+                CurrentGrid.SetGrid(new Coordinate(i, j), grid);
+            }
+        }
+        
+        CurrentGrid.SetObject(new Coordinate(0, 0), ObjectFactory.CreateCornerWall(Directions.North));
+        CurrentGrid.SetObject(new Coordinate(width - 1, 0), ObjectFactory.CreateCornerWall(Directions.East));
+        CurrentGrid.SetObject(new Coordinate(width - 1, height - 1), ObjectFactory.CreateCornerWall(Directions.South));
+        CurrentGrid.SetObject(new Coordinate(0, height - 1), ObjectFactory.CreateCornerWall(Directions.West));
+
+        for (int i = 1; i < width - 1; i++)
+        {
+            CurrentGrid.SetObject(new Coordinate(i, 0), ObjectFactory.CreateWall(Directions.North));
+            CurrentGrid.SetObject(new Coordinate(i, height - 1), ObjectFactory.CreateWall(Directions.South));
+        }
+        for (int i = 1; i < height - 1; i++)
+        {
+            CurrentGrid.SetObject(new Coordinate(0, i), ObjectFactory.CreateWall(Directions.West));
+            CurrentGrid.SetObject(new Coordinate(width - 1, i), ObjectFactory.CreateWall(Directions.East));
+        }
+        
+        SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
+        SpriteGrid.Init(CurrentGrid, Context);
+
+        UndoHistory.Clear();
+        UndoHistory.Add(CurrentGrid.Clone());
+
+        Brush = new EraserBrush(mouseInput, SpriteGrid, Context, UndoHistory, RedoHistory);
+        Brush.Init(CurrentGrid);
+
+        HUD = new(uIFontAtlas);
+        HUD.Init();
+    }
+
+    public void Init(int index)
+    {
+        CurrentLevelIndex = index;
+        Init();
     }
 
     public void Init(LevelState levelState)
@@ -111,21 +174,29 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void Save()
     {
         Context.LevelName = LevelNameTextBox.GetLevelName();
-        LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
-        LevelConfirmationHUD.SetConfirmationText("Level saved successfully!");
+        string message;
+        if(LevelConfirmationHUD.IsValidLevel(CurrentGrid, Context))
+        {
+            LevelFileWriter.WriteLevelFile(CurrentGrid, Context);
+            message = "Level Saved Successfully!";
+        } else
+        {
+            message = LevelConfirmationHUD.GetErrorMessage();;
+        }
+
+        LevelConfirmationHUD.SetText(message);
         LevelNameTextBox.ClearLevelName();
     }
 
     private void InitLevelEditorGrid()
     {
         CurrentGrid.Init();
-        var levelFileName = FileNames.LevelFileNames[16];
+        var levelFileName = FileNames.CustomLevelFileNames[CurrentLevelIndex];
         string[] levelFile = LevelFileParser.ParseLevelFile(levelFileName);
-        LevelFileParser levelFileParser = new();
-        Context.LevelName = levelFileParser.GetLevelName(levelFile);
-        Context.LevelWidth = levelFileParser.GetLevelWidth(levelFile);
-        Context.LevelHeight = levelFileParser.GetLevelHeight(levelFile);
-        CurrentGrid = levelFileParser.CreateGrids(levelFile);
+        Context.LevelName = LevelFileParser.GetLevelName(levelFile);
+        Context.LevelWidth = LevelFileParser.GetLevelWidth(levelFile);
+        Context.LevelHeight = LevelFileParser.GetLevelHeight(levelFile);
+        CurrentGrid = LevelFileParser.CreateGrids(levelFile);
 
         SpriteGrid = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager);
         SpriteGrid.Init(CurrentGrid, Context);
@@ -134,7 +205,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
     private void InitUI()
     {
         Gum.GumService.Default.Root.Children.Clear();
-        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, Brush);
+        LevelEditorPalette = new(ObjectSpriteFactory, TileSpriteFactory, EffectSpriteFactory, shaderManager, audioManager, sceneManager);
         LevelEditorPalette.Init();
         LevelEditorPalette.CreateLevelEditorPanel();
         LevelNameTextBox = new();
@@ -208,7 +279,7 @@ public class LevelEditorSceneController(SceneManager sceneManager, IInputManager
         }
         else if (buttonInput.IsPressed(InputNames.PlayLevel))
         {
-            sceneManager.PlayLevel(CurrentGrid, Context);
+            sceneManager.PlayEditorLevel(CurrentGrid, Context);
         }
         else if (buttonInput.IsPressed(InputNames.Save))
         {

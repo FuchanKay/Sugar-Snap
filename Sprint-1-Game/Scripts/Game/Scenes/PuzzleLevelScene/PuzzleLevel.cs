@@ -16,6 +16,7 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
     private readonly int UndoHistoryMaxLength = 200;
     public readonly SpriteGrid SpriteGrid = new(objectSpriteFactory, tileSpriteFactory, effectSpriteFactory, shaderManager);
     private readonly int MaxEventsQueued = 2;
+    private bool CustomLevelMode = false;
     public ILevelEvent CurrentEvent = new MovePlayerEvent(Directions.East, false);
     private string[] LevelFile;
     public LevelState LevelStart { get; private set; }
@@ -36,9 +37,11 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
             PlayerIsDead = false,
             LevelIsCompleted = false,
             LevelEditorMode = false,
+            CustomLevelMode = CustomLevelMode
         };
-
-        var levelFileName = FileNames.LevelFileNames[levelIndex];
+        string levelFileName;
+        if(!Context.CustomLevelMode) levelFileName = FileNames.LevelFileNames[levelIndex];
+        else levelFileName = FileNames.CustomLevelFileNames[levelIndex];
         LevelFile = LevelFileParser.ParseLevelFile(levelFileName);
         Context.LevelName = levelFileParser.GetLevelName(LevelFile);
         Context.LevelWidth = levelFileParser.GetLevelWidth(LevelFile);
@@ -50,6 +53,12 @@ public class PuzzleLevel(ObjectSpriteFactory objectSpriteFactory, TileSpriteFact
         SpriteGrid.Init(CurrentLevelState.GridPointer, Context);
         SpriteGrid.FogOfWarInit(CurrentLevelState.GridPointer, Context);
         StartAmbientNoise();
+    }
+
+    public void Init(int levelIndex, bool isCustomLevelMode)
+    {
+        CustomLevelMode = isCustomLevelMode;
+        Init(levelIndex);
     }
 
     public void Init(GridPointer grid, LevelContext context)
