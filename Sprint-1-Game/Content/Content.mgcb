@@ -343,47 +343,56 @@
 /processorParam:Version=3.8.5.1
 /build:Images/zombie.png
 
-#begin Levels/Level1.csv
-/copy:Levels/Level1.csv
+#begin Levels/Around the World.csv
+/copy:Levels/Around the World.csv
 
-#begin Levels/Level10.csv
-/copy:Levels/Level10.csv
+#begin Levels/Bombs Away.csv
+/copy:Levels/Bombs Away.csv
 
-#begin Levels/Level11.csv
-/copy:Levels/Level11.csv
+#begin Levels/Bowling.csv
+/copy:Levels/Bowling.csv
 
-#begin Levels/Level12.csv
-/copy:Levels/Level12.csv
+#begin Levels/Build a Bridge Sim.csv
+/copy:Levels/Build a Bridge Sim.csv
 
-#begin Levels/Level13.csv
-/copy:Levels/Level13.csv
+#begin Levels/Crossy Road.csv
+/copy:Levels/Crossy Road.csv
 
-#begin Levels/Level2.csv
-/copy:Levels/Level2.csv
+#begin Levels/Dangerous Maze.csv
+/copy:Levels/Dangerous Maze.csv
 
-#begin Levels/Level3.csv
-/copy:Levels/Level3.csv
+#begin Levels/Dark Maze.csv
+/copy:Levels/Dark Maze.csv
 
-#begin Levels/Level4.csv
-/copy:Levels/Level4.csv
+#begin Levels/Feet Finder.csv
+/copy:Levels/Feet Finder.csv
 
-#begin Levels/Level5.csv
-/copy:Levels/Level5.csv
+#begin Levels/Frog Friends.csv
+/copy:Levels/Frog Friends.csv
 
-#begin Levels/Level6.csv
-/copy:Levels/Level6.csv
+#begin Levels/Magic Trick.csv
+/copy:Levels/Magic Trick.csv
 
-#begin Levels/Level7.csv
-/copy:Levels/Level7.csv
+#begin Levels/Slippery Situation.csv
+/copy:Levels/Slippery Situation.csv
 
-#begin Levels/Level8.csv
-/copy:Levels/Level8.csv
+#begin Levels/SwapTastic.csv
+/copy:Levels/SwapTastic.csv
 
-#begin Levels/Level9.csv
-/copy:Levels/Level9.csv
+#begin Levels/Target Practice.csv
+/copy:Levels/Target Practice.csv
 
-#begin Levels/Level15.csv
-/copy:Levels/Level15.csv
+#begin Levels/Test Level.csv
+/copy:Levels/Test Level.csv
+
+#begin Levels/Uh Oh.csv
+/copy:Levels/Uh Oh.csv
+
+#begin Levels/Use It Wisely.csv
+/copy:Levels/Use It Wisely.csv
+
+#begin Levels/With Great Power.csv
+/copy:Levels/With Great Power.csv
 
 #begin PaletteGrids/object-grid-1.csv
 /copy:PaletteGrids/object-grid-1.csv
