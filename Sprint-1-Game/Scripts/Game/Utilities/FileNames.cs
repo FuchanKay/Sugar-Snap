@@ -38,7 +38,7 @@ public class FileNames
     "Content/Levels/Around the World.csv",
     "Content/Levels/Use It Wisely.csv",
     "Content/Levels/With Great Power.csv",
-    "Content/Levels/Swaptastic.csv",
+    "Content/Levels/SwapTastic.csv",
     "Content/Levels/Feet Finder.csv"
     ];
 
